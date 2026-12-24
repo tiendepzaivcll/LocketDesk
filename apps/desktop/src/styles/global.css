@@ -1,0 +1,271 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "./tokens.css";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  caret-color: var(--accent-amber);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(255, 184, 0, 0.28);
+  color: var(--text-primary);
+}
+
+/* Widget route needs a truly transparent root background */
+html.is-widget-route,
+html.is-widget-route body,
+html.is-widget-route #root {
+  background: transparent !important;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle specular darkroom card elevation */
+.kf-surface {
+  box-shadow: var(--surface-sheen), var(--shadow-card);
+}
+
+.kf-floating {
+  box-shadow: var(--surface-sheen), var(--shadow-modal);
+}
+
+/* Shimmer placeholder for media loading & skeleton states (compositor-only transform, zero CPU paint) */
+@keyframes kfShimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.kf-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-elevated);
+}
+
+.kf-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.07) 48%,
+    transparent 72%
+  );
+  animation: kfShimmer 1.45s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+/* Offscreen grid card virtualization: skip layout/paint/GPU tiles outside viewport */
+.kf-grid-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
+@keyframes locketModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.locket-modal-in {
+  animation: locketModalIn 210ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes kfToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.kf-toast-in {
+  animation: kfToastIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes locketEmojiPop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.5);
+  }
+  28% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.16);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(0.9);
+  }
+}
+
+.locket-emoji-pop {
+  animation: locketEmojiPop 1050ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes kfAperturePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+.kf-aperture-pulse {
+  animation: kfAperturePulse 1.8s ease-in-out infinite;
+}
+
+/* Noel Ấm Áp — Lightweight pure-transform snowfall (auto-paused when hidden/unfocused) */
+@keyframes kfSnowFall {
+  0% {
+    transform: translate3d(0, -12px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 10px), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 10px) * -0.4), 104vh, 0);
+  }
+}
+
+.kf-snowflake {
+  animation-name: kfSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes kfSnowDriftTop {
+  0% {
+    transform: translate3d(0, -8px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.32;
+  }
+  85% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: translate3d(12px, 68px, 0);
+    opacity: 0;
+  }
+}
+
+.kf-snowflake-top {
+  animation-name: kfSnowDriftTop;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Pause all continuous GPU animations when window is hidden, minimized, or unfocused */
+html.kf-anim-paused .kf-snowflake,
+html.kf-anim-paused .kf-snowflake-top,
+html.kf-anim-paused .kf-shimmer::after,
+html.kf-anim-paused .kf-aperture-pulse {
+  animation-play-state: paused !important;
+}
+
+/* Subtle evergreen frost aura on elevated surfaces & modals in Noel mode */
+[data-theme="noel"] .kf-surface {
+  box-shadow: inset 0 1px 0 rgba(228, 241, 255, 0.12), 0 12px 30px -14px rgba(3, 10, 8, 0.78);
+}
+
+[data-theme="noel"] .kf-floating {
+  border-color: rgba(222, 238, 252, 0.22);
+  box-shadow: inset 0 1px 0 rgba(235, 245, 255, 0.16), 0 28px 64px -16px rgba(2, 9, 7, 0.88);
+}
+
+/* Hide scrollbars cleanly for horizontal friend/filmstrip rails */
+.kf-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.kf-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide visual scrollbars cleanly while keeping wheel/trackpad/keyboard scrolling intact */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent-amber);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

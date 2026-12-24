@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/tiendepzaivcll/LocketDesk/blob/main/SECURITY.md
+    about: Please report security issues responsibly rather than in a public issue.
+  - name: Firebase API Key (BYOK) Setup Guide
+    url: https://github.com/tiendepzaivcll/LocketDesk/blob/main/docs/SETUP_API_KEY.md
+    about: Step-by-step guide for configuring your own client key locally.
+  - name: Latest Releases (Windows & Ubuntu)
+    url: https://github.com/tiendepzaivcll/LocketDesk/releases/latest
+    about: Download official NSIS/MSI/DEB/AppImage packages with SHA-256 checksums.

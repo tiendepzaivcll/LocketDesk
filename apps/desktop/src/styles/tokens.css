@@ -1,0 +1,128 @@
+:root,
+[data-theme="dark"],
+[data-theme="obsidian"] {
+  --bg-canvas: #08080a;
+  --bg-surface: #111116;
+  --bg-panel: #16161d;
+  --bg-elevated: #1f1f29;
+  --bg-hover: #292936;
+  --bg-floating: #1c1c25;
+  --bg-input: #0c0c11;
+  --bg-glass: rgba(16, 16, 22, 0.84);
+
+  --text-primary: #faf9f6;
+  --text-secondary: #cbc9d4;
+  --text-muted: #9491a1;
+
+  --accent-amber: #ffb800;
+  --accent-amber-hover: #ffc933;
+  --accent-amber-soft: rgba(255, 184, 0, 0.15);
+  --accent-ink: #120f04;
+
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.15);
+  --info: #60a5fa;
+  --info-soft: rgba(96, 165, 250, 0.15);
+
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --border-amber: rgba(255, 184, 0, 0.48);
+
+  --surface-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  --shadow-card: 0 10px 28px -12px rgba(0, 0, 0, 0.65);
+  --shadow-modal: 0 28px 64px -16px rgba(0, 0, 0, 0.82);
+
+  --font-display: "Plus Jakarta Sans Variable", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-card: 22px;
+  --radius-frame: 26px;
+  --radius-widget: 34px;
+  --radius-pill: 9999px;
+}
+
+/* Warm Graphite Studio — softer charcoal contrast for long evening browsing */
+[data-theme="graphite"] {
+  --bg-canvas: #121215;
+  --bg-surface: #1a1a1f;
+  --bg-panel: #212127;
+  --bg-elevated: #2a2a32;
+  --bg-hover: #34343e;
+  --bg-floating: #26262e;
+  --bg-input: #16161b;
+  --bg-glass: rgba(26, 26, 31, 0.88);
+
+  --text-primary: #fbfaf7;
+  --text-secondary: #d4d1cb;
+  --text-muted: #9f9b95;
+
+  --accent-amber: #ffbe1a;
+  --accent-amber-hover: #ffcf4d;
+  --accent-amber-soft: rgba(255, 190, 26, 0.16);
+  --accent-ink: #141004;
+
+  --border-hairline: rgba(255, 252, 245, 0.095);
+  --border-strong: rgba(255, 252, 245, 0.18);
+  --border-amber: rgba(255, 190, 26, 0.5);
+  --surface-sheen: inset 0 1px 0 rgba(255, 250, 240, 0.06);
+}
+
+/* Midnight Amber — ultra-deep OLED black with subtle warm espresso surfaces */
+[data-theme="midnight"] {
+  --bg-canvas: #050506;
+  --bg-surface: #0d0c0e;
+  --bg-panel: #141215;
+  --bg-elevated: #1e1b20;
+  --bg-hover: #28242b;
+  --bg-floating: #1a171c;
+  --bg-input: #09080a;
+  --bg-glass: rgba(13, 12, 14, 0.88);
+
+  --text-primary: #fcfaf5;
+  --text-secondary: #d4cdc2;
+  --text-muted: #9d9488;
+
+  --accent-amber: #ffb000;
+  --accent-amber-hover: #ffc533;
+  --accent-amber-soft: rgba(255, 176, 0, 0.16);
+  --accent-ink: #120d02;
+
+  --border-hairline: rgba(255, 238, 210, 0.09);
+  --border-strong: rgba(255, 238, 210, 0.17);
+  --border-amber: rgba(255, 176, 0, 0.52);
+  --surface-sheen: inset 0 1px 0 rgba(255, 238, 210, 0.055);
+}
+
+/* Noel Ấm Áp — Cozy evergreen pine night with warm candlelight gold & subtle holly crimson */
+[data-theme="noel"] {
+  --bg-canvas: #0c1412;
+  --bg-surface: #121d1a;
+  --bg-panel: #172420;
+  --bg-elevated: #20302b;
+  --bg-hover: #293c36;
+  --bg-floating: #192622;
+  --bg-input: #09100e;
+  --bg-glass: rgba(18, 29, 26, 0.88);
+
+  --text-primary: #faf6ef;
+  --text-secondary: #d2dcd6;
+  --text-muted: #96a59d;
+
+  --accent-amber: #f5b942;
+  --accent-amber-hover: #ffc95c;
+  --accent-amber-soft: rgba(245, 185, 66, 0.16);
+  --accent-ink: #1a1204;
+
+  --noel-berry: #c94c4c;
+  --noel-snow: #f6f2e9;
+  --noel-frost-border: rgba(220, 236, 252, 0.2);
+  --noel-frost-glow: rgba(212, 232, 252, 0.14);
+
+  --border-hairline: rgba(235, 244, 248, 0.11);
+  --border-strong: rgba(235, 244, 248, 0.19);
+  --border-amber: rgba(245, 185, 66, 0.52);
+  --surface-sheen: inset 0 1px 0 rgba(226, 240, 255, 0.11);
+}

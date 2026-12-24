@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@keepframe/core": ["./packages/core/src/index.ts"],
+      "@keepframe/core/node": ["./packages/core/src/node.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/tests/**/*.ts",
+    "apps/cli/src/**/*.ts",
+    "apps/cli/tests/**/*.ts"
+  ]
+}

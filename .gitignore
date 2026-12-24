@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+target/
+apps/desktop/src-tauri/gen/
+.env
+.env.*
+!.env.example
+*.session.json
+.locket-session.json
+.keepframe-session.json
+*.apk
+*.xapk
+*.apkm
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+{
+  "name": "@keepframe/cli",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@keepframe/core": "workspace:*"
+  }
+}

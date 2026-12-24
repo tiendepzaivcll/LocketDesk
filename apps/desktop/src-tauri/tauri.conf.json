@@ -1,0 +1,80 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "LocketDesk",
+  "version": "2.1.0",
+  "identifier": "com.mtien.locketdesk",
+  "build": {
+    "beforeDevCommand": "bun run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "bun run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "LocketDesk",
+        "width": 1180,
+        "height": 780,
+        "minWidth": 920,
+        "minHeight": 640,
+        "center": true,
+        "decorations": true,
+        "backgroundColor": "#09090B"
+      },
+      {
+        "label": "widget",
+        "url": "index.html#/widget",
+        "title": "LocketDesk Widget",
+        "width": 356,
+        "height": 384,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "skipTaskbar": true,
+        "alwaysOnTop": false,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data: kfmedia: http://kfmedia.localhost https://kfmedia.localhost https://firebasestorage.googleapis.com https://storage.googleapis.com https://*.googleusercontent.com https://locketcamera.com https://*.locketcamera.com https://i.scdn.co https://*.mzstatic.com; media-src 'self' blob: kfmedia: http://kfmedia.localhost https://kfmedia.localhost https://firebasestorage.googleapis.com https://storage.googleapis.com https://*.googleusercontent.com https://locketcamera.com https://*.locketcamera.com; connect-src 'self' blob: ipc: http://ipc.localhost https://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+      "devCsp": "default-src 'self' http://localhost:1420 http://127.0.0.1:1420; script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:1420 http://127.0.0.1:1420; style-src 'self' 'unsafe-inline' http://localhost:1420 http://127.0.0.1:1420; font-src 'self' data: http://localhost:1420 http://127.0.0.1:1420; img-src 'self' blob: data: kfmedia: http://kfmedia.localhost https://kfmedia.localhost https://firebasestorage.googleapis.com https://storage.googleapis.com https://*.googleusercontent.com https://locketcamera.com https://*.locketcamera.com https://i.scdn.co https://*.mzstatic.com; media-src 'self' blob: kfmedia: http://kfmedia.localhost https://kfmedia.localhost https://firebasestorage.googleapis.com https://storage.googleapis.com https://*.googleusercontent.com https://locketcamera.com https://*.locketcamera.com; connect-src 'self' blob: ipc: http://ipc.localhost https://ipc.localhost http://localhost:1420 http://127.0.0.1:1420 ws://localhost:1420 ws://127.0.0.1:1420; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "Nguyen Manh Tien",
+    "homepage": "https://github.com/tiendepzaivcll/LocketDesk",
+    "license": "MIT",
+    "category": "SocialNetworking",
+    "shortDescription": "Native desktop client & desktop-pinned widget compatible with Locket Camera",
+    "longDescription": "LocketDesk is an open-source native desktop client and desktop-pinned widget for Windows and Ubuntu/Linux, built with Tauri v2, Rust, and React 19.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "linux": {
+      "deb": {
+        "section": "net",
+        "priority": "optional",
+        "recommends": [
+          "libayatana-appindicator3-1",
+          "libsecret-tools",
+          "gstreamer1.0-plugins-base",
+          "gstreamer1.0-plugins-good",
+          "gstreamer1.0-plugins-bad",
+          "gstreamer1.0-libav",
+          "ffmpeg"
+        ]
+      },
+      "appimage": {
+        "bundleMediaFramework": true
+      }
+    }
+  }
+}
