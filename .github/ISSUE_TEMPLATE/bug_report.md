@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a reproducible bug in Keepframe
+about: Report a reproducible bug in LocketDesk
 title: "[Bug]: "
 labels: ["bug"]
 ---
@@ -9,7 +9,7 @@ labels: ["bug"]
 A clear and concise description of what happened.
 
 ## Steps to Reproduce
-1. Open Keepframe (`v...`)
+1. Open LocketDesk (`v...`)
 2. Go to '...'
 3. Click '...'
 4. Observe error
@@ -19,7 +19,7 @@ What you expected to happen.
 
 ## Environment
 - **OS**: Windows 10 / 11 (Build ...) or Ubuntu 22.04 / 24.04+ (X11 / Wayland)
-- **Keepframe Version**: (e.g., `2.0.0`)
+- **LocketDesk Version**: (e.g., `2.1.0`)
 - **Install Type**: Windows NSIS `.exe` / `.msi` / Ubuntu `.deb` / `.AppImage` / Dev build
 
 ## Logs / Screenshots

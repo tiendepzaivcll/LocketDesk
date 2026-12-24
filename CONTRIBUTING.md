@@ -1,4 +1,4 @@
-# Contributing to Keepframe
+# Contributing to LocketDesk
 
 Contributions, bug reports, and architecture suggestions are welcome!
 

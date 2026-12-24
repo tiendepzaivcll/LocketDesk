@@ -81,5 +81,5 @@ bun run --cwd apps/desktop tauri:build
 ## License &amp; Attribution
 
 - **LocketDesk** is maintained by **Nguyễn Mạnh Tiến** ([@tiendepzaivcll](https://github.com/tiendepzaivcll)) under the [MIT License](./LICENSE).
-- Forked and extended under the MIT License from Keepframe (`Lê Đức`), with caption preset references from `locketlam` (see [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)).
+- See [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for open-source library attributions.
 - Independent open-source project, not affiliated with or endorsed by Locket Labs, Inc.

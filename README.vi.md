@@ -85,5 +85,5 @@ bun run --cwd apps/desktop tauri:build
 ## Giấy phép &amp; Ghi nhận
 
 - Phát triển &amp; duy trì bản **LocketDesk**: **Nguyễn Mạnh Tiến** ([@tiendepzaivcll](https://github.com/tiendepzaivcll)) theo giấy phép [MIT](./LICENSE).
-- Dự án được phát triển dựa trên nền tảng mã nguồn mở MIT của Keepframe (`Lê Đức`) và danh mục preset tham khảo từ `locketlam` (xem [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)).
+- Xem [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) cho danh sách thư viện mã nguồn mở sử dụng.
 - **LocketDesk** là dự án mã nguồn mở độc lập, không chính thức và không liên kết với Locket Labs, Inc.

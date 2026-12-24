@@ -1,6 +1,6 @@
 # Third-Party Notices & Attributions
 
-Keepframe builds upon the open-source ecosystem and acknowledges the following projects and licenses.
+LocketDesk builds upon the open-source ecosystem and acknowledges the following projects and licenses.
 
 ---
 
@@ -12,14 +12,14 @@ Keepframe builds upon the open-source ecosystem and acknowledges the following p
 - **Scope Used / Referenced:**
   - Caption preset catalog (`packages/core/src/data/caption-presets.json`).
   - Documented runtime protocol details (iOS client headers, Protobuf `Int64Value` wrapping, Google Resumable Upload flow, and `\u200b` standalone moment share convention).
-- **Independent Keepframe Engineering:**
-  - The entire Keepframe monorepo (`@keepframe/core`, `@keepframe/cli`, `@keepframe/desktop`), TypeScript 5-layer SDK, Named Firestore DB (`locket/history`) cursor pagination, Phone + SMS OTP auth, Rollcall resilience client (single-flight + cache + 5xx backoff), Rust/Tauri v2 backend, Win32 desktop-pinned widget engine (`GWLP_HWNDPARENT` / `HWND_BOTTOM` / DWM), local APK BYOK key extractor, Dexie IndexedDB local-first cache, and React 19 + Tailwind CSS v4 desktop UI were designed and written independently from scratch.
+- **LocketDesk Architecture:**
+  - The LocketDesk monorepo (`@keepframe/core`, `@keepframe/cli`, `@keepframe/desktop`), TypeScript 5-layer SDK, Named Firestore DB (`locket/history`) cursor pagination, Phone + SMS OTP auth, Rollcall resilience client, Rust/Tauri v2 backend, Win32 desktop-pinned widget engine (`GWLP_HWNDPARENT` / `HWND_BOTTOM` / DWM), local APK BYOK key extractor, Dexie IndexedDB local-first cache, and React 19 + Tailwind CSS v4 desktop UI.
 
 ---
 
 ## 2. Core Open-Source Libraries
 
-| Library | License | Role in Keepframe |
+| Library | License | Role in LocketDesk |
 | :--- | :--- | :--- |
 | **Tauri v2** | MIT / Apache-2.0 | Native Windows desktop runtime, IPC, tray, multi-window management |
 | **React 19** | MIT | Declarative UI layer with lazy route code-splitting |
