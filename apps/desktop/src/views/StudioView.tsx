@@ -849,7 +849,9 @@ export function StudioView({ onPosted }: { onPosted: () => void }) {
                 controls
                 playsInline
                 className="h-full w-full object-cover"
-              />
+              >
+                <track kind="captions" />
+              </video>
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border-amber)] bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">

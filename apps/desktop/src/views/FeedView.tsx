@@ -1251,10 +1251,7 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
       );
       if (res.saved) {
         const sizeMb = (res.totalBytes / (1024 * 1024)).toFixed(1);
-        showToast(
-          `Đã sao lưu ${res.exportedCount} kỷ niệm (${sizeMb} MB) thành công!`,
-          "success",
-        );
+        showToast(`Đã sao lưu ${res.exportedCount} kỷ niệm (${sizeMb} MB) thành công!`, "success");
       }
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Sao lưu kỷ niệm thất bại", "error");

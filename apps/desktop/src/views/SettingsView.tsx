@@ -1299,8 +1299,8 @@ export function SettingsView() {
                       Thông báo chạy ngầm cho các tài khoản phụ trong Vault
                     </div>
                     <div className="mt-0.5 text-[13px] leading-relaxed text-[var(--text-secondary)]">
-                      Tự động kiểm tra tin nhắn chưa đọc trên cả những tài khoản đã lưu khác mà không
-                      cần chuyển nick.
+                      Tự động kiểm tra tin nhắn chưa đọc trên cả những tài khoản đã lưu khác mà
+                      không cần chuyển nick.
                     </div>
                   </div>
                 </div>
