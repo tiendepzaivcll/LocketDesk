@@ -19,7 +19,7 @@ import { useLocket } from "../lib/client-context.tsx";
 import { formatRelativeTimeVi } from "../lib/media-utils.ts";
 import { toggleDesktopWidget } from "../lib/runtime.ts";
 import { useAppUpdater } from "../lib/updater-context.tsx";
-import { getNoelCountdownLabel } from "../lib/widget-helpers.ts";
+import { getNoelCountdownLabel, getTetCountdownLabel } from "../lib/widget-helpers.ts";
 import { AccountSwitcher } from "./AccountSwitcher.tsx";
 import { KeepframeLogo } from "./KeepframeLogo.tsx";
 import {
@@ -30,6 +30,14 @@ import {
   NoelSidebarSnow,
   NoelStringLights,
 } from "./NoelDecorations.tsx";
+import {
+  TetBlossomCorner,
+  TetButtonConfetti,
+  TetFestivalCap,
+  TetHeaderPetals,
+  TetLanternLights,
+  TetSidebarPetals,
+} from "./TetDecorations.tsx";
 import { useToast } from "./ToastProvider.tsx";
 
 export type AppTab = "feed" | "rollcall" | "studio" | "chat" | "friends" | "settings";
@@ -75,6 +83,8 @@ export function AppShell({
   const collapsed = settings.sidebarCollapsed;
   const isNoel = settings.appTheme === "noel";
   const noelSubtitle = isNoel ? getNoelCountdownLabel() : null;
+  const isTet = settings.appTheme === "tet";
+  const tetSubtitle = isTet ? getTetCountdownLabel() : null;
   const [justSynced, setJustSynced] = useState(false);
   const syncBadgeTimerRef = useRef<number | null>(null);
 
@@ -128,6 +138,9 @@ export function AppShell({
                 {isNoel ? (
                   <NoelSantaHat className="absolute -right-[6px] -top-[9px] h-[23px] w-[27px] rotate-[14deg]" />
                 ) : null}
+                {isTet ? (
+                  <TetFestivalCap className="absolute -right-[6px] -top-[9px] h-[23px] w-[27px] rotate-[14deg]" />
+                ) : null}
               </div>
               {!collapsed ? (
                 <div className="min-w-0">
@@ -139,7 +152,7 @@ export function AppShell({
                       isNoel ? "font-medium text-[var(--accent-amber)]" : "text-[var(--text-muted)]"
                     }`}
                   >
-                    {noelSubtitle ?? "Desktop v2.1"}
+                    {noelSubtitle ?? tetSubtitle ?? "Desktop v2.1"}
                   </div>
                 </div>
               ) : null}
@@ -207,6 +220,7 @@ export function AppShell({
         <div className="relative z-10 space-y-2.5 border-t border-[var(--border-hairline)] pt-3.5">
           <div className="relative">
             {isNoel ? <NoelButtonSnowDrift compact={collapsed} /> : null}
+            {isTet ? <TetButtonConfetti compact={collapsed} /> : null}
             <button
               type="button"
               onClick={() => void toggleDesktopWidget()}
@@ -218,6 +232,7 @@ export function AppShell({
               } ${collapsed ? "p-2.5" : "px-3 py-2.5"}`}
             >
               {isNoel ? <NoelCornerFrost compact /> : null}
+              {isTet ? <TetBlossomCorner compact /> : null}
               <PictureInPicture2 className="relative z-10 h-3.5 w-3.5 shrink-0" />
               {!collapsed ? <span className="relative z-10">Mở Desktop Widget</span> : null}
             </button>
@@ -232,6 +247,7 @@ export function AppShell({
         {/* Seamless Top Utility Strip (No duplicate desktop tab title or harsh divider border) */}
         <header className="relative flex h-12 shrink-0 items-center justify-between gap-2 bg-[var(--bg-canvas)] px-4 md:px-5">
           {isNoel ? <NoelHeaderSnow /> : null}
+          {isTet ? <TetHeaderPetals /> : null}
           <div className="relative z-10 flex min-w-0 items-center gap-3">
             <span className="truncate font-display text-sm font-bold tracking-tight md:hidden">
               {NAV_ITEMS.find((n) => n.id === activeTab)?.label}

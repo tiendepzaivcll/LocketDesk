@@ -110,3 +110,44 @@ export function getNoelCountdownLabel(now: Date = new Date()): string {
   }
   return "Chế độ Noel ấm áp";
 }
+
+/**
+ * Lunar New Year dates (month is 0-indexed in Date, stored as 1-indexed here):
+ * Tet 2026 = Feb 17, Tet 2027 = Feb 6, Tet 2028 = Jan 26.
+ */
+const TET_NEW_YEARS: readonly [year: number, month: number, day: number][] = [
+  [2026, 2, 17],
+  [2027, 2, 6],
+  [2028, 1, 26],
+];
+
+function tetDateForYear(year: number): Date {
+  const entry = TET_NEW_YEARS.find(([y]) => y === year);
+  const [, month, day] = entry ?? [year, 2, 1];
+  return new Date(year, month - 1, day);
+}
+
+/**
+ * Returns a festive seasonal subtitle for the Tet theme Sidebar based on the local date.
+ */
+export function getTetCountdownLabel(now: Date = new Date()): string {
+  const currentYear = now.getFullYear();
+  let tet = tetDateForYear(currentYear);
+  if (now.getTime() > tet.getTime() + 86400000) {
+    tet = tetDateForYear(currentYear + 1);
+  }
+  const daysToTet = Math.round(
+    (tet.setHours(0, 0, 0, 0) -
+      new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) /
+      86400000,
+  );
+  if (daysToTet === 0) return "Chúc Mừng Năm Mới! 🧧";
+  if (daysToTet > 0) {
+    if (daysToTet <= 3) return `Còn ${daysToTet} ngày đến Tết ${tet.getFullYear()}`;
+    return `Chào Xuân ${tet.getFullYear()} 🌸`;
+  }
+  const daysAfter = -daysToTet;
+  if (daysAfter <= 3) return `Chúc Mừng Năm Mới ${tet.getFullYear()} 🧧`;
+  if (daysAfter <= 60) return `Chào Xuân ${tet.getFullYear()} 🌸`;
+  return "Không khí Xuân 🏮";
+}

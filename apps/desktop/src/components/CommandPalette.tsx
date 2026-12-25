@@ -22,6 +22,7 @@ import { toggleDesktopWidget } from "../lib/runtime.ts";
 import { useAppUpdater } from "../lib/updater-context.tsx";
 import type { AppTab } from "./AppShell.tsx";
 import { NoelCardSnowDrift, NoelCornerFrost, NoelSnowflakeMark } from "./NoelDecorations.tsx";
+import { TetBlossomCorner, TetBlossomMark, TetCardConfetti } from "./TetDecorations.tsx";
 import { useToast } from "./ToastProvider.tsx";
 
 interface CommandPaletteProps {
@@ -49,6 +50,7 @@ const THEME_LABELS: Record<AppThemePreset, string> = {
   graphite: "Graphite Warm (Xám than ấm)",
   midnight: "Midnight Amber (Đen OLED)",
   noel: "Noel Ấm Áp (Đêm đông & Tuyết)",
+  tet: "Tết Xuân 2027 (Đỏ & Vàng)",
 };
 
 export function CommandPalette({
@@ -171,10 +173,11 @@ export function CommandPalette({
         group: "Hành động nhanh",
         title: "Đổi sắc thái giao diện tối",
         subtitle: `Đang dùng: ${THEME_LABELS[settings.appTheme]}`,
-        keywords: "theme giao dien mau obsidian graphite midnight noel giang sinh christmas",
+        keywords:
+          "theme giao dien mau obsidian graphite midnight noel giang sinh christmas tet xuan têt lunar new year mau mung thang nam moi",
         icon: <Palette className="h-4 w-4" />,
         run: () => {
-          const order: AppThemePreset[] = ["obsidian", "graphite", "midnight", "noel"];
+          const order: AppThemePreset[] = ["obsidian", "graphite", "midnight", "noel", "tet"];
           const next = order[(order.indexOf(settings.appTheme) + 1) % order.length] ?? "obsidian";
           updateSettings({ appTheme: next });
           toast.info(`Đã chuyển sang giao diện ${THEME_LABELS[next]}`);
@@ -356,6 +359,7 @@ export function CommandPalette({
   const groups: CommandEntry["group"][] = ["Điều hướng", "Hành động nhanh", "Tài khoản", "Bạn bè"];
   let runningIdx = -1;
   const isNoel = settings.appTheme === "noel";
+  const isTet = settings.appTheme === "tet";
 
   return (
     <dialog
@@ -373,8 +377,12 @@ export function CommandPalette({
         {isNoel ? (
           <NoelCardSnowDrift insetClass="inset-x-6 w-[calc(100%-48px)]" opacity={0.92} />
         ) : null}
+        {isTet ? (
+          <TetCardConfetti insetClass="inset-x-6 w-[calc(100%-48px)]" opacity={0.92} />
+        ) : null}
         <div className="kf-floating relative flex w-full flex-col overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-floating)] text-[var(--text-primary)]">
           {isNoel ? <NoelCornerFrost /> : null}
+          {isTet ? <TetBlossomCorner /> : null}
           {/* Search Input */}
           <div className="relative z-10 flex items-center gap-3 border-b border-[var(--border-hairline)] px-4 py-3.5">
             <Search className="h-4 w-4 shrink-0 text-[var(--accent-amber)]" aria-hidden="true" />
@@ -478,6 +486,7 @@ export function CommandPalette({
           <div className="relative z-10 flex items-center justify-between border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 px-4 py-2 text-[11px] text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1.5">
               {isNoel ? <NoelSnowflakeMark className="h-3 w-3 text-[#cfe4fc]/70" /> : null}
+              {isTet ? <TetBlossomMark className="h-3 w-3 text-[#ffe9b3]/80" /> : null}
               <span>↑ / ↓ di chuyển · Enter chọn</span>
             </span>
             <span className="font-mono-code">Ctrl + K</span>
@@ -525,6 +534,7 @@ const SHORTCUT_GROUPS: { title: string; rows: { keys: string; label: string }[] 
 export function ShortcutsModal({ open, onClose }: ShortcutsModalProps) {
   const { settings } = useLocket();
   const isNoel = settings.appTheme === "noel";
+  const isTet = settings.appTheme === "tet";
 
   useEffect(() => {
     if (!open) return;
@@ -556,8 +566,12 @@ export function ShortcutsModal({ open, onClose }: ShortcutsModalProps) {
         {isNoel ? (
           <NoelCardSnowDrift insetClass="inset-x-6 w-[calc(100%-48px)]" opacity={0.9} />
         ) : null}
+        {isTet ? (
+          <TetCardConfetti insetClass="inset-x-6 w-[calc(100%-48px)]" opacity={0.9} />
+        ) : null}
         <div className="kf-floating relative w-full overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-floating)] p-6 text-[var(--text-primary)]">
           {isNoel ? <NoelCornerFrost /> : null}
+          {isTet ? <TetBlossomCorner /> : null}
           <div className="relative z-10 mb-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-amber)] bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">

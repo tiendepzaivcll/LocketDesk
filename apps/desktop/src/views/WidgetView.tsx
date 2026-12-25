@@ -31,6 +31,14 @@ import {
 import { OverlayPill } from "../components/OverlayPill.tsx";
 import { SmartMediaImage } from "../components/SmartMediaImage.tsx";
 import {
+  TetBlossomCorner,
+  TetBlossomMark,
+  TetCardConfetti,
+  TetFestivalCap,
+  TetWidgetCornerGlow,
+  TetWidgetLights,
+} from "../components/TetDecorations.tsx";
+import {
   type WidgetFrameTheme,
   type WidgetIdleOpacity,
   useLocket,
@@ -52,6 +60,7 @@ import {
   filterWidgetMoments,
   getNextSlideshowIndex,
   getNoelCountdownLabel,
+  getTetCountdownLabel,
   getWidgetSizeTokens,
 } from "../lib/widget-helpers.ts";
 
@@ -442,6 +451,8 @@ export function WidgetView() {
   const isAmbient = settings.widgetTheme === "ambient";
   const isNoel = settings.appTheme === "noel";
   const noelCountdown = isNoel ? getNoelCountdownLabel() : null;
+  const isTet = settings.appTheme === "tet";
+  const tetCountdown = isTet ? getTetCountdownLabel() : null;
 
   return (
     <div
@@ -461,12 +472,23 @@ export function WidgetView() {
             opacity={0.95}
           />
         ) : null}
+        {isTet ? (
+          <TetCardConfetti
+            insetClass={
+              sizeTokens.isSmall ? "inset-x-6 w-[calc(100%-48px)]" : "inset-x-8 w-[calc(100%-64px)]"
+            }
+            svgHeight={5.2}
+            opacity={0.95}
+          />
+        ) : null}
 
         <div
           className={`group relative flex h-full w-full flex-col overflow-hidden ${sizeTokens.outerRadiusClass} border ${
             isNoel
               ? "border-[rgba(224,240,255,0.3)] bg-[#0c1412] shadow-[inset_0_1px_0_rgba(246,251,255,0.36),0_0_22px_rgba(184,218,250,0.12)]"
-              : "border-white/20 bg-[#0c0c10] shadow-[inset_0_1px_0_rgba(255,255,255,0.24)]"
+              : isTet
+                ? "border-[rgba(255,201,77,0.3)] bg-[#120809] shadow-[inset_0_1px_0_rgba(255,217,122,0.36),0_0_22px_rgba(255,201,77,0.12)]"
+                : "border-white/20 bg-[#0c0c10] shadow-[inset_0_1px_0_rgba(255,255,255,0.24)]"
           }`}
         >
           {/* Ambient Glow Theme Backdrop */}
@@ -488,29 +510,44 @@ export function WidgetView() {
               isPolaroid
                 ? isNoel
                   ? "bg-[#121e1b] p-2.5 pb-2"
-                  : "bg-[#141418] p-2.5 pb-2"
+                  : isTet
+                    ? "bg-[#1d0f12] p-2.5 pb-2"
+                    : "bg-[#141418] p-2.5 pb-2"
                 : isAmbient
                   ? isNoel
                     ? "bg-[#0a1412]/42 p-2.5"
-                    : "bg-black/35 p-2.5"
+                    : isTet
+                      ? "bg-[#160a0c]/42 p-2.5"
+                      : "bg-black/35 p-2.5"
                   : isNoel
                     ? "bg-[#0b1311]"
-                    : "bg-[#0a0a0e]"
+                    : isTet
+                      ? "bg-[#150a0c]"
+                      : "bg-[#0a0a0e]"
             }`}
           >
             {isNoel && isPolaroid ? <NoelCornerFrost /> : null}
+            {isTet && isPolaroid ? <TetBlossomCorner /> : null}
             {/* Media Stage */}
             <div
               className={`relative flex-1 overflow-hidden ${
-                isNoel ? "bg-[#0b1311]" : "bg-[#0a0a0e]"
+                isNoel ? "bg-[#0b1311]" : isTet ? "bg-[#150a0c]" : "bg-[#0a0a0e]"
               } ${
                 isPolaroid
                   ? `${sizeTokens.innerInsetRadiusClass} border ${
-                      isNoel ? "border-[rgba(224,240,255,0.18)]" : "border-white/10"
+                      isNoel
+                        ? "border-[rgba(224,240,255,0.18)]"
+                        : isTet
+                          ? "border-[rgba(255,201,77,0.18)]"
+                          : "border-white/10"
                     } shadow-inner`
                   : isAmbient
                     ? `${sizeTokens.innerInsetRadiusClass} ring-1 ${
-                        isNoel ? "ring-[rgba(224,240,255,0.28)]" : "ring-white/20"
+                        isNoel
+                          ? "ring-[rgba(224,240,255,0.28)]"
+                          : isTet
+                            ? "ring-[rgba(255,201,77,0.28)]"
+                            : "ring-white/20"
                       } shadow-[0_14px_34px_rgba(0,0,0,0.65)]`
                     : "h-full w-full"
               }`}
@@ -522,6 +559,12 @@ export function WidgetView() {
                   <NoelWidgetFrostCorners />
                 </>
               ) : null}
+              {isTet ? (
+                <>
+                  <TetWidgetLights />
+                  <TetWidgetCornerGlow />
+                </>
+              ) : null}
 
               {authStatus === "unauthenticated" ? (
                 <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
@@ -529,6 +572,9 @@ export function WidgetView() {
                     <KeepframeLogo className="h-11 w-11 drop-shadow-md" />
                     {isNoel ? (
                       <NoelSantaHat className="absolute -right-[8px] -top-[10px] h-6 w-7 rotate-[15deg]" />
+                    ) : null}
+                    {isTet ? (
+                      <TetFestivalCap className="absolute -right-[8px] -top-[10px] h-6 w-7 rotate-[15deg]" />
                     ) : null}
                   </div>
                   <p className="text-xs font-medium text-[var(--text-secondary)]">
@@ -652,6 +698,9 @@ export function WidgetView() {
                     {isNoel ? (
                       <NoelSantaHat className="absolute -right-[7px] -top-[9px] h-5 w-6 rotate-[15deg]" />
                     ) : null}
+                    {isTet ? (
+                      <TetFestivalCap className="absolute -right-[7px] -top-[9px] h-5 w-6 rotate-[15deg]" />
+                    ) : null}
                   </div>
                   <span>{feedLoading ? "Đang tải Locket..." : "Chưa có khoảnh khắc"}</span>
                 </div>
@@ -701,10 +750,14 @@ export function WidgetView() {
                       pinnedFriendUid
                         ? isNoel
                           ? "border-[var(--border-amber)] bg-[#0c1714]/86"
-                          : "border-[var(--border-amber)] bg-black/78"
+                          : isTet
+                            ? "border-[var(--border-amber)] bg-[#1c0d10]/86"
+                            : "border-[var(--border-amber)] bg-black/78"
                         : isNoel
                           ? "border-[rgba(224,240,255,0.24)] bg-[#0c1714]/82 hover:border-[rgba(224,240,255,0.4)]"
-                          : "border-white/15 bg-black/74 hover:border-white/30"
+                          : isTet
+                            ? "border-[rgba(255,201,77,0.24)] bg-[#1c0d10]/82 hover:border-[rgba(255,201,77,0.4)]"
+                            : "border-white/15 bg-black/74 hover:border-white/30"
                     }`}
                   >
                     <div className="relative shrink-0">
@@ -740,6 +793,9 @@ export function WidgetView() {
                       ) : null}
                       {isNoel ? (
                         <NoelSantaHat className="absolute right-0 -top-[7px] h-[16px] w-[20px] rotate-[12deg]" />
+                      ) : null}
+                      {isTet ? (
+                        <TetFestivalCap className="absolute right-0 -top-[7px] h-[16px] w-[20px] rotate-[12deg]" />
                       ) : null}
                     </div>
 
@@ -781,7 +837,9 @@ export function WidgetView() {
                   className={`flex shrink-0 items-center gap-0.5 rounded-full border p-1 transition-opacity duration-200 ${
                     isNoel
                       ? "border-[rgba(224,240,255,0.24)] bg-[#0c1714]/84"
-                      : "border-white/15 bg-black/74"
+                      : isTet
+                        ? "border-[rgba(255,201,77,0.24)] bg-[#1c0d10]/84"
+                        : "border-white/15 bg-black/74"
                   } ${zenRevealClass}`}
                 >
                   {safeVideoUrl ? (
@@ -857,7 +915,9 @@ export function WidgetView() {
                       className={`locket-modal-in flex items-center gap-1.5 rounded-full border py-1 pl-3 pr-1 shadow-xl transition focus-within:border-[var(--border-amber)] focus-within:shadow-[0_0_0_1px_rgba(245,185,66,0.34)] ${
                         isNoel
                           ? "border-[rgba(224,240,255,0.28)] bg-[#0c1714]/92"
-                          : "border-white/25 bg-black/88"
+                          : isTet
+                            ? "border-[rgba(255,201,77,0.28)] bg-[#1c0d10]/92"
+                            : "border-white/25 bg-black/88"
                       }`}
                     >
                       <input
@@ -890,7 +950,9 @@ export function WidgetView() {
                       className={`flex items-center justify-between gap-1 rounded-full border px-1.5 py-1 shadow-lg ${
                         isNoel
                           ? "border-[rgba(224,240,255,0.24)] bg-[#0c1714]/84"
-                          : "border-white/15 bg-black/76"
+                          : isTet
+                            ? "border-[rgba(255,201,77,0.24)] bg-[#1c0d10]/84"
+                            : "border-white/15 bg-black/76"
                       }`}
                     >
                       <button
@@ -983,7 +1045,9 @@ export function WidgetView() {
                             ? "ring-2 ring-[var(--accent-amber)]"
                             : isNoel
                               ? "ring-1 ring-[rgba(224,240,255,0.4)]"
-                              : "ring-1 ring-white/25"
+                              : isTet
+                                ? "ring-1 ring-[rgba(255,201,77,0.4)]"
+                                : "ring-1 ring-white/25"
                         }`}
                       />
                     ) : (
@@ -993,6 +1057,9 @@ export function WidgetView() {
                     )}
                     {isNoel ? (
                       <NoelSantaHat className="absolute right-0 -top-[5.5px] h-[13px] w-[16px] rotate-[12deg]" />
+                    ) : null}
+                    {isTet ? (
+                      <TetFestivalCap className="absolute right-0 -top-[5.5px] h-[13px] w-[16px] rotate-[12deg]" />
                     ) : null}
                   </div>
                   <div className="min-w-0 flex-1 leading-tight">
@@ -1006,6 +1073,7 @@ export function WidgetView() {
                 </button>
                 <span className="inline-flex shrink-0 items-center gap-1 font-mono-code text-[10px] text-[var(--text-muted)] tabular-nums">
                   {isNoel ? <NoelSnowflakeMark className="h-2.5 w-2.5 text-[#cfe4fc]/70" /> : null}
+                  {isTet ? <TetBlossomMark className="h-2.5 w-2.5 text-[#ffe9b3]/80" /> : null}
                   <span>{formatRelativeTimeVi(active?.createdAt)}</span>
                 </span>
               </div>
@@ -1020,10 +1088,13 @@ export function WidgetView() {
               className={`locket-modal-in absolute inset-2 z-40 m-0 flex h-[calc(100%-16px)] max-h-none w-[calc(100%-16px)] max-w-none flex-col overflow-hidden rounded-[22px] border p-0 text-inherit backdrop-blur-xl shadow-2xl ${
                 isNoel
                   ? "border-[rgba(224,240,255,0.24)] bg-[#0f1a17]/95"
-                  : "border-white/18 bg-[#101016]/94"
+                  : isTet
+                    ? "border-[rgba(255,201,77,0.24)] bg-[#221114]/95"
+                    : "border-white/18 bg-[#101016]/94"
               }`}
             >
               {isNoel ? <NoelCornerFrost /> : null}
+              {isTet ? <TetBlossomCorner /> : null}
               <div className="relative z-10 flex shrink-0 items-center justify-between border-b border-white/10 px-3 py-2">
                 <div className="flex min-w-0 items-center gap-1.5">
                   <span className="font-display text-xs font-bold text-[var(--accent-amber)]">
@@ -1033,6 +1104,12 @@ export function WidgetView() {
                     <span className="inline-flex items-center gap-1 truncate rounded-full border border-[rgba(224,240,255,0.2)] bg-[rgba(224,240,255,0.08)] px-1.5 py-0.5 text-[9px] font-medium text-[#e4f0ff]">
                       <NoelSnowflakeMark className="h-2.5 w-2.5 shrink-0 text-[#d8ebff]" />
                       <span className="truncate">{noelCountdown}</span>
+                    </span>
+                  ) : null}
+                  {tetCountdown ? (
+                    <span className="inline-flex items-center gap-1 truncate rounded-full border border-[rgba(255,201,77,0.24)] bg-[rgba(255,201,77,0.1)] px-1.5 py-0.5 text-[9px] font-medium text-[#ffe9b3]">
+                      <TetBlossomMark className="h-2.5 w-2.5 shrink-0 text-[#ffc94d]" />
+                      <span className="truncate">{tetCountdown}</span>
                     </span>
                   ) : null}
                 </div>

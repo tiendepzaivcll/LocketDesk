@@ -20,6 +20,12 @@ import {
   NoelSnowflakeMark,
 } from "../components/NoelDecorations.tsx";
 import { SmartMediaImage } from "../components/SmartMediaImage.tsx";
+import {
+  TetAmbientPetals,
+  TetBlossomCorner,
+  TetBlossomMark,
+  TetCardConfetti,
+} from "../components/TetDecorations.tsx";
 import { useToast } from "../components/ToastProvider.tsx";
 import {
   loadCachedConversations,
@@ -84,6 +90,7 @@ export function ChatView({
 }) {
   const { client, uid, friends, settings, updateSettings, reportChatConversations } = useLocket();
   const isNoel = settings.appTheme === "noel";
+  const isTet = settings.appTheme === "tet";
   const toast = useToast();
 
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
@@ -529,6 +536,7 @@ export function ChatView({
         <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-3">
           <span className="inline-flex items-center gap-1.5 font-display text-sm font-semibold">
             {isNoel ? <NoelSnowflakeMark className="h-3.5 w-3.5 text-[#cfe4fc]/75" /> : null}
+            {isTet ? <TetBlossomMark className="h-3.5 w-3.5 text-[#ffe9b3]/80" /> : null}
             <span>Hội thoại ({conversations.length})</span>
           </span>
           <button
@@ -669,8 +677,10 @@ export function ChatView({
       {/* Right Chat Stream */}
       <div className="relative flex min-h-0 flex-col overflow-hidden bg-[var(--bg-canvas)]">
         {isNoel && isActive ? <NoelAmbientSnow /> : null}
+        {isTet && isActive ? <TetAmbientPetals /> : null}
         <div className="relative z-10 flex shrink-0 items-center justify-between overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/96 px-5 py-3">
           {isNoel ? <NoelCornerFrost compact corners="top-right" /> : null}
+          {isTet ? <TetBlossomCorner compact corners="top-right" /> : null}
           <div className="relative z-10 flex min-w-0 items-center gap-2.5">
             {peerAvatarUrl ? (
               <img
@@ -678,7 +688,11 @@ export function ChatView({
                 alt={peerDisplayName}
                 referrerPolicy="no-referrer"
                 className={`h-8 w-8 shrink-0 rounded-full border object-cover ${
-                  isNoel ? "border-[rgba(224,240,255,0.34)]" : "border-[var(--border-hairline)]"
+                  isNoel
+                    ? "border-[rgba(224,240,255,0.34)]"
+                    : isTet
+                      ? "border-[rgba(255,201,77,0.34)]"
+                      : "border-[var(--border-hairline)]"
                 }`}
               />
             ) : activePeerUid ? (
@@ -729,6 +743,11 @@ export function ChatView({
               {isNoel ? (
                 <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[rgba(224,240,255,0.2)] bg-[var(--bg-surface)]/80 text-[#d8ecff]">
                   <NoelSnowflakeMark className="h-4 w-4" />
+                </div>
+              ) : null}
+              {isTet ? (
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[rgba(255,201,77,0.24)] bg-[var(--bg-surface)]/80 text-[#ffd97a]">
+                  <TetBlossomMark className="h-4 w-4" />
                 </div>
               ) : null}
               <div className="font-display text-sm font-semibold text-[var(--text-primary)]">
@@ -797,11 +816,16 @@ export function ChatView({
                         className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-[11px] font-medium tabular-nums ${
                           isNoel
                             ? "border-[rgba(224,240,255,0.18)] bg-[var(--bg-surface)]/90 text-[#cfe0e8]"
-                            : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)]"
+                            : isTet
+                              ? "border-[rgba(255,201,77,0.2)] bg-[var(--bg-surface)]/90 text-[#ffe9b3]"
+                              : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)]"
                         }`}
                       >
                         {isNoel ? (
                           <NoelSnowflakeMark className="h-2.5 w-2.5 text-[#cfe4fc]/70" />
+                        ) : null}
+                        {isTet ? (
+                          <TetBlossomMark className="h-2.5 w-2.5 text-[#ffd97a]/80" />
                         ) : null}
                         <span>{formatChatDayDivider(msg.createdAt)}</span>
                       </span>
@@ -915,6 +939,13 @@ export function ChatView({
                 opacity={0.86}
               />
             ) : null}
+            {isTet ? (
+              <TetCardConfetti
+                insetClass="inset-x-3 w-[calc(100%-24px)]"
+                svgHeight={4.4}
+                opacity={0.86}
+              />
+            ) : null}
             <input
               type="text"
               value={draftText}
@@ -924,7 +955,9 @@ export function ChatView({
               className={`min-w-0 flex-1 rounded-xl border bg-[var(--bg-input)] px-3.5 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-amber)] focus:outline-none ${
                 isNoel
                   ? "border-[rgba(224,240,255,0.22)] shadow-[inset_0_1px_0_rgba(240,248,255,0.12)]"
-                  : "border-[var(--border-strong)]"
+                  : isTet
+                    ? "border-[rgba(255,201,77,0.24)] shadow-[inset_0_1px_0_rgba(255,232,214,0.12)]"
+                    : "border-[var(--border-strong)]"
               }`}
             />
           </div>

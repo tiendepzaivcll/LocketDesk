@@ -126,3 +126,36 @@
   --border-amber: rgba(245, 185, 66, 0.52);
   --surface-sheen: inset 0 1px 0 rgba(226, 240, 255, 0.11);
 }
+
+/* Tết Xuân 2027 — Deep lacquer night with apricot gold, lantern crimson & spring jade */
+[data-theme="tet"] {
+  --bg-canvas: #120809;
+  --bg-surface: #1c0d10;
+  --bg-panel: #221114;
+  --bg-elevated: #2c171b;
+  --bg-hover: #371e23;
+  --bg-floating: #251216;
+  --bg-input: #0e0607;
+  --bg-glass: rgba(28, 13, 16, 0.9);
+
+  --text-primary: #fdf6ec;
+  --text-secondary: #e3cfc2;
+  --text-muted: #b09a8f;
+
+  --accent-amber: #ffc94d;
+  --accent-amber-hover: #ffd97a;
+  --accent-amber-soft: rgba(255, 201, 77, 0.17);
+  --accent-ink: #1d1204;
+
+  --tet-red: #e8434a;
+  --tet-red-deep: #b3252e;
+  --tet-jade: #58b08c;
+  --tet-blossom: #ffb3c1;
+  --tet-gold-border: rgba(255, 201, 77, 0.24);
+  --tet-gold-glow: rgba(255, 201, 77, 0.16);
+
+  --border-hairline: rgba(255, 232, 214, 0.11);
+  --border-strong: rgba(255, 232, 214, 0.2);
+  --border-amber: rgba(255, 201, 77, 0.55);
+  --surface-sheen: inset 0 1px 0 rgba(255, 240, 220, 0.12);
+}

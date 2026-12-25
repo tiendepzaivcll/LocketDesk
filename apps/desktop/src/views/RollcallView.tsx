@@ -24,6 +24,11 @@ import {
   NoelSnowflakeMark,
 } from "../components/NoelDecorations.tsx";
 import { SmartMediaImage } from "../components/SmartMediaImage.tsx";
+import {
+  TetBlossomCorner,
+  TetBlossomMark,
+  TetCardConfetti,
+} from "../components/TetDecorations.tsx";
 import { useToast } from "../components/ToastProvider.tsx";
 import { loadCachedRollcall, saveCachedRollcall } from "../lib/cache-db.ts";
 import { useLocket } from "../lib/client-context.tsx";
@@ -39,6 +44,7 @@ function formatShortDate(d: Date): string {
 export function RollcallView() {
   const { client, uid, settings } = useLocket();
   const isNoel = settings.appTheme === "noel";
+  const isTet = settings.appTheme === "tet";
   const globalToast = useToast();
   const currentIso = useMemo(() => getIsoWeekInfo(), []);
   const earliestIso = useMemo(
@@ -234,8 +240,12 @@ export function RollcallView() {
         {isNoel ? (
           <NoelCardSnowDrift insetClass="inset-x-6 w-[calc(100%-48px)]" opacity={0.9} />
         ) : null}
+        {isTet ? (
+          <TetCardConfetti insetClass="inset-x-6 w-[calc(100%-48px)]" svgHeight={6} opacity={0.9} />
+        ) : null}
         <header className="kf-surface relative space-y-3 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-panel)] p-4">
           {isNoel ? <NoelCornerFrost /> : null}
+          {isTet ? <TetBlossomCorner /> : null}
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-amber)] bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">
@@ -249,6 +259,7 @@ export function RollcallView() {
                   {isCurrentWeek ? (
                     <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-amber)] bg-[var(--accent-amber-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-amber)]">
                       {isNoel ? <NoelSnowflakeMark className="h-2.5 w-2.5" /> : null}
+                      {isTet ? <TetBlossomMark className="h-2.5 w-2.5" /> : null}
                       <span>Tuần hiện tại</span>
                     </span>
                   ) : (

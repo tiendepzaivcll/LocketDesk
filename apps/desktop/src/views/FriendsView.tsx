@@ -22,6 +22,11 @@ import {
 } from "../components/NoelDecorations.tsx";
 import { QrCodeSvg } from "../components/QrCodeSvg.tsx";
 import { SmartMediaImage } from "../components/SmartMediaImage.tsx";
+import {
+  TetBlossomCorner,
+  TetBlossomMark,
+  TetCardConfetti,
+} from "../components/TetDecorations.tsx";
 import { useToast } from "../components/ToastProvider.tsx";
 import { useLocket } from "../lib/client-context.tsx";
 import { formatRelativeTimeVi, sanitizeTrustedMediaUrl, toValidDate } from "../lib/media-utils.ts";
@@ -49,6 +54,7 @@ export function FriendsView({ onOpenFeedForFriend, onOpenChatWithFriend }: Frien
   } = useLocket();
   const toast = useToast();
   const isNoel = settings.appTheme === "noel";
+  const isTet = settings.appTheme === "tet";
   const [subTab, setSubTab] = useState<FriendsSubTab>("friends");
   const [sortMode, setSortMode] = useState<"recent" | "name">("recent");
   const [query, setQuery] = useState("");
@@ -293,7 +299,9 @@ export function FriendsView({ onOpenFeedForFriend, onOpenChatWithFriend }: Frien
               className={`flex min-w-[220px] flex-1 items-center gap-2 rounded-2xl border bg-[var(--bg-surface)] px-4 py-2.5 ${
                 isNoel
                   ? "border-[rgba(224,240,255,0.2)] shadow-[inset_0_1px_0_rgba(240,248,255,0.1)]"
-                  : "border-[var(--border-hairline)]"
+                  : isTet
+                    ? "border-[rgba(255,201,77,0.22)] shadow-[inset_0_1px_0_rgba(255,232,214,0.1)]"
+                    : "border-[var(--border-hairline)]"
               }`}
             >
               <Search className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
@@ -346,6 +354,13 @@ export function FriendsView({ onOpenFeedForFriend, onOpenChatWithFriend }: Frien
                       opacity={0.9}
                     />
                   ) : null}
+                  {isTet && isPinned ? (
+                    <TetCardConfetti
+                      insetClass="inset-x-4 w-[calc(100%-32px)]"
+                      svgHeight={4.6}
+                      opacity={0.9}
+                    />
+                  ) : null}
                   <div
                     className={`kf-surface relative flex h-full flex-col justify-between gap-3 overflow-hidden rounded-2xl border p-4 transition ${
                       isPinned
@@ -354,6 +369,7 @@ export function FriendsView({ onOpenFeedForFriend, onOpenChatWithFriend }: Frien
                     }`}
                   >
                     {isNoel && isPinned ? <NoelCornerFrost /> : null}
+                    {isTet && isPinned ? <TetBlossomCorner /> : null}
                     <div className="relative z-10 flex items-center gap-3">
                       {sanitizeTrustedMediaUrl(f.profile?.profilePictureUrl) ? (
                         <img
@@ -727,14 +743,23 @@ export function FriendsView({ onOpenFeedForFriend, onOpenChatWithFriend }: Frien
               {isNoel ? (
                 <NoelCardSnowDrift insetClass="inset-x-5 w-[calc(100%-40px)]" opacity={0.9} />
               ) : null}
+              {isTet ? (
+                <TetCardConfetti
+                  insetClass="inset-x-5 w-[calc(100%-40px)]"
+                  svgHeight={6}
+                  opacity={0.9}
+                />
+              ) : null}
               <section className="kf-surface relative flex h-full flex-col justify-between gap-4 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-panel)] p-4">
                 {isNoel ? <NoelCornerFrost /> : null}
+                {isTet ? <TetBlossomCorner /> : null}
                 <div className="relative z-10 flex items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
                     <h2 className="inline-flex items-center gap-1.5 font-display text-sm font-bold">
                       {isNoel ? (
                         <NoelSnowflakeMark className="h-3.5 w-3.5 text-[#cfe4fc]/75" />
                       ) : null}
+                      {isTet ? <TetBlossomMark className="h-3.5 w-3.5 text-[#ffe9b3]/80" /> : null}
                       <span>Mã QR &amp; Link mời kết bạn cá nhân</span>
                     </h2>
                     <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">

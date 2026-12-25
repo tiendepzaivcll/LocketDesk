@@ -57,7 +57,7 @@ import {
 export type AuthStatus = "booting" | "authenticated" | "unauthenticated";
 
 export type FeedLayoutMode = "split" | "gallery";
-export type AppThemePreset = "obsidian" | "graphite" | "midnight" | "noel";
+export type AppThemePreset = "obsidian" | "graphite" | "midnight" | "noel" | "tet";
 export type WidgetPinMode = "desktop" | "floating";
 export type WidgetFrameTheme = "obsidian" | "polaroid" | "ambient";
 export type WidgetIdleOpacity = 100 | 85 | 70;
@@ -113,7 +113,14 @@ const WAKE_SYNC_THRESHOLD_MS = 20_000;
 import { countUnreadConversations, getLatestMessageFingerprint } from "./widget-helpers.ts";
 
 function normalizeAppTheme(raw: unknown): AppThemePreset {
-  if (raw === "graphite" || raw === "midnight" || raw === "noel") return raw;
+  if (
+    raw === "graphite" ||
+    raw === "midnight" ||
+    raw === "noel" ||
+    raw === "tet"
+  ) {
+    return raw;
+  }
   return "obsidian";
 }
 

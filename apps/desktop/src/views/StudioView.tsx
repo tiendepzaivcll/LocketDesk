@@ -36,6 +36,12 @@ import {
   NoelSnowflakeMark,
 } from "../components/NoelDecorations.tsx";
 import { OverlayPill } from "../components/OverlayPill.tsx";
+import {
+  TET_STUDIO_GRADIENTS,
+  TetBlossomCorner,
+  TetBlossomMark,
+  TetCardConfetti,
+} from "../components/TetDecorations.tsx";
 import { useToast } from "../components/ToastProvider.tsx";
 import { useLocket } from "../lib/client-context.tsx";
 import {
@@ -83,6 +89,7 @@ type MediaDraft =
 export function StudioView({ onPosted }: { onPosted: () => void }) {
   const { client, friends, settings, prependPostedMoment } = useLocket();
   const isNoel = settings.appTheme === "noel";
+  const isTet = settings.appTheme === "tet";
   const toast = useToast();
 
   const [draft, setDraft] = useState<MediaDraft | null>(null);
@@ -765,6 +772,13 @@ export function StudioView({ onPosted }: { onPosted: () => void }) {
           {isNoel && !draft && !webcamActive ? (
             <NoelCardSnowDrift insetClass="inset-x-6 w-[calc(100%-48px)]" opacity={0.88} />
           ) : null}
+          {isTet && !draft && !webcamActive ? (
+            <TetCardConfetti
+              insetClass="inset-x-6 w-[calc(100%-48px)]"
+              svgHeight={6}
+              opacity={0.88}
+            />
+          ) : null}
           <div
             ref={frameRef}
             onDragOver={(e) => e.preventDefault()}
@@ -782,7 +796,9 @@ export function StudioView({ onPosted }: { onPosted: () => void }) {
                 ? "border-[var(--border-strong)]"
                 : isNoel
                   ? "border-dashed border-[rgba(224,240,255,0.28)]"
-                  : "border-dashed border-[var(--border-strong)]"
+                  : isTet
+                    ? "border-dashed border-[rgba(255,201,77,0.28)]"
+                    : "border-dashed border-[var(--border-strong)]"
             } ${
               draft?.kind === "image" && canPanImage
                 ? draggingCrop
@@ -792,6 +808,7 @@ export function StudioView({ onPosted }: { onPosted: () => void }) {
             }`}
           >
             {isNoel && !draft && !webcamActive ? <NoelCornerFrost /> : null}
+            {isTet && !draft && !webcamActive ? <TetBlossomCorner /> : null}
             {webcamActive ? (
               <video
                 ref={videoRef}
@@ -1127,8 +1144,12 @@ export function StudioView({ onPosted }: { onPosted: () => void }) {
         {isNoel ? (
           <NoelCardSnowDrift insetClass="inset-x-6 w-[calc(100%-48px)]" opacity={0.9} />
         ) : null}
+        {isTet ? (
+          <TetCardConfetti insetClass="inset-x-6 w-[calc(100%-48px)]" svgHeight={6} opacity={0.9} />
+        ) : null}
         <div className="kf-surface relative flex h-full min-w-0 flex-col justify-between gap-5 overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-panel)] p-5">
           {isNoel ? <NoelCornerFrost /> : null}
+          {isTet ? <TetBlossomCorner /> : null}
           <div className="relative z-10 space-y-5">
             {/* Smart Overlay Mode Switcher */}
             <div className="space-y-3">
@@ -1309,6 +1330,33 @@ export function StudioView({ onPosted }: { onPosted: () => void }) {
                     <span>Phối màu Noel:</span>
                   </span>
                   {NOEL_STUDIO_GRADIENTS.map((g) => (
+                    <button
+                      key={g.id}
+                      type="button"
+                      onClick={() => {
+                        setUseCustomGradient(true);
+                        setCustomColorA(g.colors[0]);
+                        setCustomColorB(g.colors[1]);
+                        setCustomIcon(g.icon);
+                      }}
+                      style={{
+                        background: `linear-gradient(135deg, ${g.colors[0]}, ${g.colors[1]})`,
+                      }}
+                      className="inline-flex items-center gap-1 rounded-full border border-white/18 px-2.5 py-0.5 text-[11px] font-medium text-white transition hover:scale-[1.03] hover:border-white/40"
+                    >
+                      <span>{g.icon}</span>
+                      <span>{g.label}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+              {isTet ? (
+                <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--border-hairline)] pt-2.5">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--text-muted)]">
+                    <TetBlossomMark className="h-3 w-3 text-[#ffe9b3]/80" />
+                    <span>Phối màu Tết:</span>
+                  </span>
+                  {TET_STUDIO_GRADIENTS.map((g) => (
                     <button
                       key={g.id}
                       type="button"

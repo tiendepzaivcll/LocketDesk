@@ -34,6 +34,12 @@ import {
   NoelCornerFrost,
   NoelSantaHat,
 } from "../components/NoelDecorations.tsx";
+import {
+  TetBlossomCorner,
+  TetButtonConfetti,
+  TetCardConfetti,
+  TetFestivalCap,
+} from "../components/TetDecorations.tsx";
 import { useToast } from "../components/ToastProvider.tsx";
 import {
   MAX_CACHED_MOMENTS_PER_USER,
@@ -142,6 +148,12 @@ const THEME_OPTIONS: {
     name: "Noel Ấm Áp",
     desc: "Xanh thông đêm, tuyết phủ băng & đèn dây ấm",
     swatches: ["#0c1412", "#c94c4c", "#f5b942"],
+  },
+  {
+    id: "tet",
+    name: "Tết Xuân 2027",
+    desc: "Đỏ sơn mài, hoa mai vàng & pháo giấy xuân",
+    swatches: ["#120809", "#e8434a", "#ffc94d"],
   },
 ];
 
@@ -436,6 +448,7 @@ export function SettingsView() {
       )
     : 0;
   const isNoel = settings.appTheme === "noel";
+  const isTet = settings.appTheme === "tet";
 
   return (
     <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-7 p-5 md:grid-cols-[264px_minmax(0,1fr)] md:p-8 lg:gap-9 lg:p-10">
@@ -499,8 +512,12 @@ export function SettingsView() {
               {isNoel ? (
                 <NoelCardSnowDrift insetClass="inset-x-6 w-[calc(100%-48px)]" opacity={0.92} />
               ) : null}
+              {isTet ? (
+                <TetCardConfetti insetClass="inset-x-6 w-[calc(100%-48px)]" opacity={0.92} />
+              ) : null}
               <section className="kf-surface relative overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-panel)] p-6">
                 {isNoel ? <NoelCornerFrost /> : null}
+                {isTet ? <TetBlossomCorner /> : null}
                 <div className="relative z-10 flex flex-wrap items-center justify-between gap-5">
                   <div className="flex items-center gap-4">
                     <div className="relative shrink-0">
@@ -518,6 +535,9 @@ export function SettingsView() {
                       )}
                       {isNoel ? (
                         <NoelSantaHat className="absolute right-[2px] -top-[16px] h-[32px] w-[39px] rotate-[12deg]" />
+                      ) : null}
+                      {isTet ? (
+                        <TetFestivalCap className="absolute right-[2px] -top-[16px] h-[32px] w-[39px] rotate-[12deg]" />
                       ) : null}
                       <input
                         ref={avatarInputRef}
@@ -705,9 +725,11 @@ export function SettingsView() {
                 {THEME_OPTIONS.map((t) => {
                   const active = settings.appTheme === t.id;
                   const isNoelOption = t.id === "noel";
+                  const isTetOption = t.id === "tet";
                   return (
                     <div key={t.id} className="relative">
                       {isNoelOption ? <NoelButtonSnowDrift /> : null}
+                      {isTetOption ? <TetButtonConfetti compact /> : null}
                       <button
                         type="button"
                         onClick={() => updateSettings({ appTheme: t.id })}
@@ -717,10 +739,13 @@ export function SettingsView() {
                             ? "border-[var(--border-amber)] bg-[var(--accent-amber-soft)]"
                             : isNoelOption
                               ? "border-[rgba(220,236,252,0.22)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
-                              : "border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
+                              : isTetOption
+                                ? "border-[rgba(255,201,77,0.24)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
+                                : "border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
                         }`}
                       >
                         {isNoelOption ? <NoelCornerFrost compact /> : null}
+                        {isTetOption ? <TetBlossomCorner compact /> : null}
                         <div className="relative z-10 flex w-full items-center justify-between">
                           <div className="flex items-center gap-2">
                             {t.swatches.map((hex) => (
