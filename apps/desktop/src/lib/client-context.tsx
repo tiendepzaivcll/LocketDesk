@@ -113,12 +113,7 @@ const WAKE_SYNC_THRESHOLD_MS = 20_000;
 import { countUnreadConversations, getLatestMessageFingerprint } from "./widget-helpers.ts";
 
 function normalizeAppTheme(raw: unknown): AppThemePreset {
-  if (
-    raw === "graphite" ||
-    raw === "midnight" ||
-    raw === "noel" ||
-    raw === "tet"
-  ) {
+  if (raw === "graphite" || raw === "midnight" || raw === "noel" || raw === "tet") {
     return raw;
   }
   return "obsidian";
