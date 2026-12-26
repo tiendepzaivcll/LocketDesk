@@ -2,15 +2,15 @@ import { type CSSProperties, useEffect, useId, useMemo, useRef, useState } from 
 import type * as React from "react";
 
 /* ============================================================
- * Tet Xuân 2027 — festive decoration set
+ * Chúc Mừng Năm Mới 2027 — festive decoration set
  * Palette: lacquer crimson #E8434A / apricot gold #FFC94D / jade #58B08C / blossom #FFB3C1
  * All animations are compositor-only (transform/opacity) and auto-pause via
- * html.kf-anim-paused (defined in global.css alongside the Noel snowfall rules).
+ * html.kf-anim-paused (defined in global.css).
  * ============================================================ */
 
 /**
  * Whisper-soft golden confetti / peach-blossom petal rain, strictly inside the sidebar rail.
- * Mirrors NoelSidebarSnow's two-layer parallax structure but with warm gold & blossom hues.
+ * Two-layer parallax structure with warm apricot-gold & spring-blossom hues.
  */
 interface TetPetalSpec {
   id: string;
@@ -124,7 +124,7 @@ export function TetSidebarPetals() {
           animationDuration: `${p.duration}s`,
           animationDelay: `${p.delay}s`,
           backgroundColor: p.tint,
-          ["--snow-drift" as string]: `${p.drift}px`,
+          ["--petal-drift" as string]: `${p.drift}px`,
         };
         return <span key={p.id} style={style} className="kf-tet-petal absolute rounded-[50%]" />;
       })}
@@ -284,7 +284,7 @@ export function TetLanternLights({ collapsed = false }: { collapsed?: boolean })
 }
 
 /**
- * High-craft shaded red-Apricot festival cap for the logo corner — a Tet variant of the Santa hat:
+ * High-craft shaded red-apricot festival cap for the logo corner:
  * crimson silk crown with gold trim band, jade tassel knot, and a tiny gold "Xuân" coin charm.
  */
 export function TetFestivalCap({ className = "h-6 w-7" }: { className?: string }) {
@@ -457,8 +457,6 @@ export function TetBlossomCorner({
 /**
  * Organic, non-repeating golden "confetti drift" — a festive ridge of tiny gold/jade/blossom
  * confetti bits resting along the top edge of any card, modal, composer, or floating widget.
- * Reuses the procedural monotone-spline ridge shape from NoelDecorations but rendered as a
- * confetti band instead of snow.
  */
 function TetConfettiDriftSvg({
   insetClass,
@@ -544,11 +542,9 @@ function useMeasuredWidth(fallbackWidth: number) {
   return { ref, width };
 }
 
-// Small indirections to keep the component above readable while reusing the
-// exact ResizeObserver pattern from NoelDecorations (defined locally to avoid
-// cross-file coupling of internal hooks).
+// Small indirections to keep the component above readable with a local
+// ResizeObserver width hook (defined locally to avoid cross-file coupling).
 
-// Aliases kept so call sites read like the Noel decorations.
 const useIdReact = useId;
 const useUid = useId;
 
@@ -640,8 +636,7 @@ export function TetCardConfetti({
 }
 
 /**
- * Minimal geometric plum-blossom mark — the Tet companion to NoelSnowflakeMark, drawn in the
- * same 1.5px-stroke Lucide craft style.
+ * Minimal geometric plum-blossom mark drawn in a crisp 1.35px-stroke Lucide craft style.
  */
 export function TetBlossomMark({ className = "h-3 w-3" }: { className?: string }) {
   return (
@@ -739,7 +734,7 @@ export function TetAmbientPetals() {
           animationDuration: `${p.duration}s`,
           animationDelay: `${p.delay}s`,
           backgroundColor: p.tint,
-          ["--snow-drift" as string]: `${p.drift}px`,
+          ["--petal-drift" as string]: `${p.drift}px`,
         };
         return <span key={p.id} style={style} className="kf-tet-petal absolute rounded-[50%]" />;
       })}

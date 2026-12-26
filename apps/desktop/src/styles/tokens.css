@@ -96,38 +96,7 @@
   --surface-sheen: inset 0 1px 0 rgba(255, 238, 210, 0.055);
 }
 
-/* Noel Ấm Áp — Cozy evergreen pine night with warm candlelight gold & subtle holly crimson */
-[data-theme="noel"] {
-  --bg-canvas: #0c1412;
-  --bg-surface: #121d1a;
-  --bg-panel: #172420;
-  --bg-elevated: #20302b;
-  --bg-hover: #293c36;
-  --bg-floating: #192622;
-  --bg-input: #09100e;
-  --bg-glass: rgba(18, 29, 26, 0.88);
-
-  --text-primary: #faf6ef;
-  --text-secondary: #d2dcd6;
-  --text-muted: #96a59d;
-
-  --accent-amber: #f5b942;
-  --accent-amber-hover: #ffc95c;
-  --accent-amber-soft: rgba(245, 185, 66, 0.16);
-  --accent-ink: #1a1204;
-
-  --noel-berry: #c94c4c;
-  --noel-snow: #f6f2e9;
-  --noel-frost-border: rgba(220, 236, 252, 0.2);
-  --noel-frost-glow: rgba(212, 232, 252, 0.14);
-
-  --border-hairline: rgba(235, 244, 248, 0.11);
-  --border-strong: rgba(235, 244, 248, 0.19);
-  --border-amber: rgba(245, 185, 66, 0.52);
-  --surface-sheen: inset 0 1px 0 rgba(226, 240, 255, 0.11);
-}
-
-/* Tết Xuân 2027 — Deep lacquer night with apricot gold, lantern crimson & spring jade */
+/* Chúc Mừng Năm Mới 2027 — Deep lacquer night with apricot gold, lantern crimson & spring jade */
 [data-theme="tet"] {
   --bg-canvas: #120809;
   --bg-surface: #1c0d10;

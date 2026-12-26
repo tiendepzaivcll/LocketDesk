@@ -19,17 +19,9 @@ import { useLocket } from "../lib/client-context.tsx";
 import { formatRelativeTimeVi } from "../lib/media-utils.ts";
 import { toggleDesktopWidget } from "../lib/runtime.ts";
 import { useAppUpdater } from "../lib/updater-context.tsx";
-import { getNoelCountdownLabel, getTetCountdownLabel } from "../lib/widget-helpers.ts";
+import { getTetCountdownLabel } from "../lib/widget-helpers.ts";
 import { AccountSwitcher } from "./AccountSwitcher.tsx";
 import { KeepframeLogo } from "./KeepframeLogo.tsx";
-import {
-  NoelButtonSnowDrift,
-  NoelCornerFrost,
-  NoelHeaderSnow,
-  NoelSantaHat,
-  NoelSidebarSnow,
-  NoelStringLights,
-} from "./NoelDecorations.tsx";
 import {
   TetBlossomCorner,
   TetButtonConfetti,
@@ -81,8 +73,6 @@ export function AppShell({
 
   const pendingCount = friendRequests.incoming.length;
   const collapsed = settings.sidebarCollapsed;
-  const isNoel = settings.appTheme === "noel";
-  const noelSubtitle = isNoel ? getNoelCountdownLabel() : null;
   const isTet = settings.appTheme === "tet";
   const tetSubtitle = isTet ? getTetCountdownLabel() : null;
   const [justSynced, setJustSynced] = useState(false);
@@ -117,15 +107,15 @@ export function AppShell({
           collapsed ? "w-[74px] px-2.5 py-3.5" : "w-60 p-4"
         }`}
       >
-        {/* Noel Festive Snowfall & Warm String Lights (strictly clipped inside rail) */}
-        {isNoel ? (
+        {/* New Year 2027 Festive Petals & Warm Lantern Garland (strictly clipped inside rail) */}
+        {isTet ? (
           <>
-            <NoelSidebarSnow />
-            <NoelStringLights collapsed={collapsed} />
+            <TetSidebarPetals />
+            <TetLanternLights collapsed={collapsed} />
           </>
         ) : null}
 
-        <div className={`relative z-10 space-y-5 ${isNoel ? "pt-3" : ""}`}>
+        <div className={`relative z-10 space-y-5 ${isTet ? "pt-3" : ""}`}>
           {/* Brand + Collapse Toggle */}
           <div
             className={`flex items-center ${
@@ -135,9 +125,6 @@ export function AppShell({
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="relative shrink-0">
                 <KeepframeLogo className="h-9 w-9 drop-shadow-sm" />
-                {isNoel ? (
-                  <NoelSantaHat className="absolute -right-[6px] -top-[9px] h-[23px] w-[27px] rotate-[14deg]" />
-                ) : null}
                 {isTet ? (
                   <TetFestivalCap className="absolute -right-[6px] -top-[9px] h-[23px] w-[27px] rotate-[14deg]" />
                 ) : null}
@@ -149,10 +136,10 @@ export function AppShell({
                   </div>
                   <div
                     className={`truncate text-[11px] ${
-                      isNoel ? "font-medium text-[var(--accent-amber)]" : "text-[var(--text-muted)]"
+                      isTet ? "font-medium text-[var(--accent-amber)]" : "text-[var(--text-muted)]"
                     }`}
                   >
-                    {noelSubtitle ?? tetSubtitle ?? "Desktop v2.1"}
+                    {tetSubtitle ?? "Desktop v2.3"}
                   </div>
                 </div>
               ) : null}
@@ -219,19 +206,17 @@ export function AppShell({
         {/* Bottom quick actions & Multi-Account Switcher */}
         <div className="relative z-10 space-y-2.5 border-t border-[var(--border-hairline)] pt-3.5">
           <div className="relative">
-            {isNoel ? <NoelButtonSnowDrift compact={collapsed} /> : null}
             {isTet ? <TetButtonConfetti compact={collapsed} /> : null}
             <button
               type="button"
               onClick={() => void toggleDesktopWidget()}
               title="Bật hoặc ẩn Desktop Widget"
               className={`relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl border bg-[var(--bg-elevated)] text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-amber)] hover:text-[var(--accent-amber)] ${
-                isNoel
-                  ? "border-[rgba(220,234,250,0.22)] shadow-[inset_0_1px_0_rgba(244,249,255,0.22)]"
+                isTet
+                  ? "border-[rgba(255,201,77,0.26)] shadow-[inset_0_1px_0_rgba(255,240,214,0.22)]"
                   : "border-[var(--border-strong)]"
               } ${collapsed ? "p-2.5" : "px-3 py-2.5"}`}
             >
-              {isNoel ? <NoelCornerFrost compact /> : null}
               {isTet ? <TetBlossomCorner compact /> : null}
               <PictureInPicture2 className="relative z-10 h-3.5 w-3.5 shrink-0" />
               {!collapsed ? <span className="relative z-10">Mở Desktop Widget</span> : null}
@@ -246,7 +231,6 @@ export function AppShell({
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         {/* Seamless Top Utility Strip (No duplicate desktop tab title or harsh divider border) */}
         <header className="relative flex h-12 shrink-0 items-center justify-between gap-2 bg-[var(--bg-canvas)] px-4 md:px-5">
-          {isNoel ? <NoelHeaderSnow /> : null}
           {isTet ? <TetHeaderPetals /> : null}
           <div className="relative z-10 flex min-w-0 items-center gap-3">
             <span className="truncate font-display text-sm font-bold tracking-tight md:hidden">

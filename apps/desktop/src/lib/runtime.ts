@@ -567,8 +567,8 @@ export async function updateTrayAccountTooltip(label: string | null): Promise<vo
 export async function checkForAppUpdate(): Promise<UpdateCheckResult> {
   if (!isTauriRuntime()) {
     return {
-      currentVersion: "2.1.0",
-      latestVersion: "2.1.0",
+      currentVersion: "2.3.0",
+      latestVersion: "2.3.0",
       hasUpdate: false,
       releaseUrl: "https://github.com/tiendepzaivcll/LocketDesk/releases",
       releaseNotes: "",

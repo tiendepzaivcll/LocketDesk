@@ -37,11 +37,6 @@ import {
   useRef,
   useState,
 } from "react";
-import {
-  NoelCardSnowDrift,
-  NoelCornerFrost,
-  NoelSnowflakeMark,
-} from "../components/NoelDecorations.tsx";
 import { OverlayPill } from "../components/OverlayPill.tsx";
 import { SmartMediaImage } from "../components/SmartMediaImage.tsx";
 import {
@@ -772,7 +767,6 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
     removeMomentLocally,
   } = useLocket();
   const globalToast = useToast();
-  const isNoel = settings.appTheme === "noel";
   const isTet = settings.appTheme === "tet";
 
   const [selectedFriendUid, setSelectedFriendUid] = useState<string | null>(initialFriendUid);
@@ -1536,9 +1530,6 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
           </div>
         ) : (
           <div className="relative flex flex-1">
-            {isNoel ? (
-              <NoelCardSnowDrift insetClass="inset-x-6 w-[calc(100%-48px)]" opacity={0.86} />
-            ) : null}
             {isTet ? (
               <TetCardConfetti
                 insetClass="inset-x-6 w-[calc(100%-48px)]"
@@ -1547,13 +1538,7 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
               />
             ) : null}
             <div className="kf-surface relative flex flex-1 flex-col items-center justify-center gap-2 overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-12 text-center">
-              {isNoel ? <NoelCornerFrost /> : null}
               {isTet ? <TetBlossomCorner /> : null}
-              {isNoel ? (
-                <div className="mb-1 flex h-10 w-10 items-center justify-center rounded-2xl border border-[rgba(224,240,255,0.2)] bg-[var(--bg-panel)] text-[#d8ecff]">
-                  <NoelSnowflakeMark className="h-4 w-4" />
-                </div>
-              ) : null}
               {isTet ? (
                 <div className="mb-1 flex h-10 w-10 items-center justify-center rounded-2xl border border-[rgba(255,201,77,0.24)] bg-[var(--bg-panel)] text-[#ffd97a]">
                   <TetBlossomMark className="h-4 w-4" />
@@ -1579,9 +1564,6 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
               <section key={section.label} className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex flex-1 items-center gap-2">
-                    {isNoel ? (
-                      <NoelSnowflakeMark className="h-3 w-3 shrink-0 text-[#cfe4fc]/70" />
-                    ) : null}
                     {isTet ? (
                       <TetBlossomMark className="h-3 w-3 shrink-0 text-[#ffe9b3]/80" />
                     ) : null}
@@ -1591,12 +1573,6 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
                     <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono-code text-[10px] text-[var(--text-muted)] tabular-nums">
                       {section.items.length}
                     </span>
-                    {isNoel ? (
-                      <span
-                        aria-hidden="true"
-                        className="ml-1 h-px flex-1 bg-gradient-to-r from-[rgba(224,240,255,0.16)] to-transparent"
-                      />
-                    ) : null}
                     {isTet ? (
                       <span
                         aria-hidden="true"
@@ -1641,7 +1617,6 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
           {/* Right Pinned Inspector with Ambient Backlit Glow */}
           {activeMoment ? (
             <aside className="kf-surface relative hidden min-h-0 min-w-0 flex-col overflow-y-auto rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-panel)] p-4 lg:flex">
-              {isNoel ? <NoelCornerFrost /> : null}
               {isTet ? <TetBlossomCorner /> : null}
               <div className="relative z-10 flex flex-1 flex-col gap-4">
                 <MomentMediaFrame
@@ -1700,9 +1675,6 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
           {groupedSections.map((section) => (
             <section key={section.label} className="space-y-2.5">
               <div className="flex items-center gap-2">
-                {isNoel ? (
-                  <NoelSnowflakeMark className="h-3 w-3 shrink-0 text-[#cfe4fc]/70" />
-                ) : null}
                 {isTet ? <TetBlossomMark className="h-3 w-3 shrink-0 text-[#ffe9b3]/80" /> : null}
                 <h2 className="font-display text-xs font-bold text-[var(--text-primary)]">
                   {section.label}
@@ -1710,12 +1682,6 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
                 <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono-code text-[10px] text-[var(--text-muted)] tabular-nums">
                   {section.items.length}
                 </span>
-                {isNoel ? (
-                  <span
-                    aria-hidden="true"
-                    className="ml-1 h-px flex-1 bg-gradient-to-r from-[rgba(224,240,255,0.16)] to-transparent"
-                  />
-                ) : null}
                 {isTet ? (
                   <span
                     aria-hidden="true"
@@ -1773,9 +1739,6 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
           />
 
           <div className="locket-modal-in relative z-10 w-full max-w-[940px]">
-            {isNoel ? (
-              <NoelCardSnowDrift insetClass="inset-x-6 w-[calc(100%-48px)]" opacity={0.92} />
-            ) : null}
             {isTet ? (
               <TetCardConfetti
                 insetClass="inset-x-6 w-[calc(100%-48px)]"
@@ -1784,7 +1747,6 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
               />
             ) : null}
             <div className="kf-floating relative grid max-h-[82vh] w-full grid-cols-1 overflow-y-auto rounded-3xl border border-white/15 bg-[var(--bg-panel)] lg:grid-cols-[460px_minmax(0,1fr)] lg:overflow-hidden">
-              {isNoel ? <NoelCornerFrost /> : null}
               {isTet ? <TetBlossomCorner /> : null}
               <div className="relative z-10 flex min-w-0 items-center justify-center border-b border-[var(--border-hairline)] lg:border-b-0 lg:border-r">
                 <MomentMediaFrame
@@ -1839,11 +1801,9 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
           {filteredMoments.length > 1 ? (
             <div
               className={`locket-modal-in relative z-10 flex max-w-[940px] items-center gap-1.5 overflow-x-auto rounded-2xl border px-3 py-2 backdrop-blur-xl kf-no-scrollbar ${
-                isNoel
-                  ? "border-[rgba(224,240,255,0.2)] bg-[#0c1614]/82"
-                  : isTet
-                    ? "border-[rgba(255,201,77,0.22)] bg-[#1c0d10]/82"
-                    : "border-white/12 bg-black/75"
+                isTet
+                  ? "border-[rgba(255,201,77,0.22)] bg-[#1c0d10]/82"
+                  : "border-white/12 bg-black/75"
               }`}
             >
               {filteredMoments

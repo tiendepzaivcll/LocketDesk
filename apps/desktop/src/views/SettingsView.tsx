@@ -29,12 +29,6 @@ import {
 } from "lucide-react";
 import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import {
-  NoelButtonSnowDrift,
-  NoelCardSnowDrift,
-  NoelCornerFrost,
-  NoelSantaHat,
-} from "../components/NoelDecorations.tsx";
-import {
   TetBlossomCorner,
   TetButtonConfetti,
   TetCardConfetti,
@@ -126,6 +120,12 @@ const THEME_OPTIONS: {
   swatches: [string, string, string];
 }[] = [
   {
+    id: "tet",
+    name: "Chúc Mừng Năm Mới 2027",
+    desc: "Đỏ sơn mài, đèn lồng vàng, hoa đào xuân & pháo giấy 2027",
+    swatches: ["#120809", "#e8434a", "#ffc94d"],
+  },
+  {
     id: "obsidian",
     name: "Obsidian",
     desc: "Đen sâu điện ảnh, chuẩn phòng tối ảnh",
@@ -142,18 +142,6 @@ const THEME_OPTIONS: {
     name: "Midnight Amber",
     desc: "Đen OLED sâu kết hợp sắc hổ phách trầm",
     swatches: ["#050506", "#141215", "#ffb000"],
-  },
-  {
-    id: "noel",
-    name: "Noel Ấm Áp",
-    desc: "Xanh thông đêm, tuyết phủ băng & đèn dây ấm",
-    swatches: ["#0c1412", "#c94c4c", "#f5b942"],
-  },
-  {
-    id: "tet",
-    name: "Tết Xuân 2027",
-    desc: "Đỏ sơn mài, hoa mai vàng & pháo giấy xuân",
-    swatches: ["#120809", "#e8434a", "#ffc94d"],
   },
 ];
 
@@ -447,7 +435,6 @@ export function SettingsView() {
         ),
       )
     : 0;
-  const isNoel = settings.appTheme === "noel";
   const isTet = settings.appTheme === "tet";
 
   return (
@@ -509,14 +496,10 @@ export function SettingsView() {
           <div className="space-y-6">
             {/* Profile Hero Card */}
             <div className="relative">
-              {isNoel ? (
-                <NoelCardSnowDrift insetClass="inset-x-6 w-[calc(100%-48px)]" opacity={0.92} />
-              ) : null}
               {isTet ? (
                 <TetCardConfetti insetClass="inset-x-6 w-[calc(100%-48px)]" opacity={0.92} />
               ) : null}
               <section className="kf-surface relative overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-panel)] p-6">
-                {isNoel ? <NoelCornerFrost /> : null}
                 {isTet ? <TetBlossomCorner /> : null}
                 <div className="relative z-10 flex flex-wrap items-center justify-between gap-5">
                   <div className="flex items-center gap-4">
@@ -533,9 +516,6 @@ export function SettingsView() {
                           {(profile?.displayName ?? "L").slice(0, 1).toUpperCase()}
                         </div>
                       )}
-                      {isNoel ? (
-                        <NoelSantaHat className="absolute right-[2px] -top-[16px] h-[32px] w-[39px] rotate-[12deg]" />
-                      ) : null}
                       {isTet ? (
                         <TetFestivalCap className="absolute right-[2px] -top-[16px] h-[32px] w-[39px] rotate-[12deg]" />
                       ) : null}
@@ -724,11 +704,9 @@ export function SettingsView() {
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
                 {THEME_OPTIONS.map((t) => {
                   const active = settings.appTheme === t.id;
-                  const isNoelOption = t.id === "noel";
                   const isTetOption = t.id === "tet";
                   return (
                     <div key={t.id} className="relative">
-                      {isNoelOption ? <NoelButtonSnowDrift /> : null}
                       {isTetOption ? <TetButtonConfetti compact /> : null}
                       <button
                         type="button"
@@ -737,14 +715,11 @@ export function SettingsView() {
                         className={`relative flex h-full w-full flex-col items-start gap-3 overflow-hidden rounded-2xl border p-4 text-left transition ${
                           active
                             ? "border-[var(--border-amber)] bg-[var(--accent-amber-soft)]"
-                            : isNoelOption
-                              ? "border-[rgba(220,236,252,0.22)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
-                              : isTetOption
-                                ? "border-[rgba(255,201,77,0.24)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
-                                : "border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
+                            : isTetOption
+                              ? "border-[rgba(255,201,77,0.24)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
+                              : "border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
                         }`}
                       >
-                        {isNoelOption ? <NoelCornerFrost compact /> : null}
                         {isTetOption ? <TetBlossomCorner compact /> : null}
                         <div className="relative z-10 flex w-full items-center justify-between">
                           <div className="flex items-center gap-2">

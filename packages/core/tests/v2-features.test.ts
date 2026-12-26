@@ -5,7 +5,7 @@ import {
   filterWidgetMoments,
   getLatestMessageFingerprint,
   getNextSlideshowIndex,
-  getNoelCountdownLabel,
+  getTetCountdownLabel,
   getWidgetSizeTokens,
 } from "../../../apps/desktop/src/lib/widget-helpers.ts";
 import {
@@ -187,12 +187,19 @@ describe("Keepframe v2.0.0 Widget 2.0 & Real-Time Unread helpers", () => {
     expect(clamped.sy).toBe(1200 - 320);
   });
 
-  test("getNoelCountdownLabel returns festive Vietnamese labels across seasons", () => {
-    expect(getNoelCountdownLabel(new Date("2026-12-19T12:00:00"))).toBe("Còn 5 ngày đến Noel");
-    expect(getNoelCountdownLabel(new Date("2026-12-24T08:00:00"))).toBe("Giáng Sinh An Lành!");
-    expect(getNoelCountdownLabel(new Date("2026-12-25T20:00:00"))).toBe("Giáng Sinh An Lành!");
-    expect(getNoelCountdownLabel(new Date("2026-12-28T10:00:00"))).toBe("Mùa lễ hội 2026");
-    expect(getNoelCountdownLabel(new Date("2026-07-04T10:00:00"))).toBe("Chế độ Noel ấm áp");
+  test("getTetCountdownLabel returns festive New Year 2027 & Tet labels across seasons", () => {
+    expect(getTetCountdownLabel(new Date("2026-12-26T09:00:00"))).toBe("Chúc Mừng Năm Mới 2027 🧧");
+    expect(getTetCountdownLabel(new Date("2027-01-01T08:00:00"))).toBe(
+      "Chúc Mừng Năm Mới 2027! 🧧",
+    );
+    expect(getTetCountdownLabel(new Date("2027-01-20T10:00:00"))).toBe("Chúc Mừng Năm Mới 2027 🌸");
+    expect(getTetCountdownLabel(new Date("2027-02-03T10:00:00"))).toBe(
+      "Còn 3 ngày đến Tết 2027 🧧",
+    );
+    expect(getTetCountdownLabel(new Date("2027-02-06T08:00:00"))).toBe(
+      "Chúc Mừng Năm Mới 2027! 🧧",
+    );
+    expect(getTetCountdownLabel(new Date("2027-02-25T10:00:00"))).toBe("Chào Xuân 2027 🌸");
   });
 
   test("smart studio overlays build authentic music, review, and time payloads", () => {

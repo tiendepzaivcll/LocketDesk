@@ -1,6 +1,6 @@
 [package]
 name = "keepframe-desktop"
-version = "2.2.0"
+version = "2.3.0"
 description = "LocketDesk — Native Desktop Client & Desktop-Pinned Widget (Windows & Ubuntu/Linux)"
 authors = ["Nguyễn Mạnh Tiến <https://github.com/tiendepzaivcll>"]
 edition = "2021"

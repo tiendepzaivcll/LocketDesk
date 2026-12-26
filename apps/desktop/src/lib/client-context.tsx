@@ -57,7 +57,7 @@ import {
 export type AuthStatus = "booting" | "authenticated" | "unauthenticated";
 
 export type FeedLayoutMode = "split" | "gallery";
-export type AppThemePreset = "obsidian" | "graphite" | "midnight" | "noel" | "tet";
+export type AppThemePreset = "tet" | "obsidian" | "graphite" | "midnight";
 export type WidgetPinMode = "desktop" | "floating";
 export type WidgetFrameTheme = "obsidian" | "polaroid" | "ambient";
 export type WidgetIdleOpacity = 100 | 85 | 70;
@@ -106,6 +106,7 @@ type SettingsUpdatedEvent =
   | AppSettings;
 
 const SETTINGS_STORAGE_KEY = "keepframe_settings_v1";
+const NY2027_THEME_MIGRATION_KEY = "keepframe_ny2027_theme_v1";
 /** Cap moments sent over Tauri IPC to the floating widget (keeps JSON sync payloads tiny). */
 const WIDGET_IPC_MOMENT_LIMIT = 30;
 const WAKE_SYNC_THRESHOLD_MS = 20_000;
@@ -113,10 +114,10 @@ const WAKE_SYNC_THRESHOLD_MS = 20_000;
 import { countUnreadConversations, getLatestMessageFingerprint } from "./widget-helpers.ts";
 
 function normalizeAppTheme(raw: unknown): AppThemePreset {
-  if (raw === "graphite" || raw === "midnight" || raw === "noel" || raw === "tet") {
+  if (raw === "obsidian" || raw === "graphite" || raw === "midnight" || raw === "tet") {
     return raw;
   }
-  return "obsidian";
+  return "tet";
 }
 
 function normalizeWidgetSize(raw: unknown): WidgetSizePreset {
@@ -151,6 +152,7 @@ function normalizePinnedMap(raw: unknown): Record<string, string | null> {
 
 function loadInitialSettings(): AppSettings {
   try {
+    const migratedNy2027 = localStorage.getItem(NY2027_THEME_MIGRATION_KEY) === "1";
     const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<AppSettings>;
@@ -160,7 +162,8 @@ function loadInitialSettings(): AppSettings {
           ? "floating"
           : "desktop";
       const feedLayout: FeedLayoutMode = parsed.feedLayout === "gallery" ? "gallery" : "split";
-      return {
+      const appTheme: AppThemePreset = migratedNy2027 ? normalizeAppTheme(parsed.appTheme) : "tet";
+      const nextSettings: AppSettings = {
         pollIntervalSec: typeof parsed.pollIntervalSec === "number" ? parsed.pollIntervalSec : 45,
         notificationsEnabled: parsed.notificationsEnabled ?? true,
         multiAccountNotify: parsed.multiAccountNotify ?? true,
@@ -180,10 +183,16 @@ function loadInitialSettings(): AppSettings {
         ghostMode: parsed.ghostMode ?? false,
         openWidgetOnStart: parsed.openWidgetOnStart ?? false,
         feedLayout,
-        appTheme: normalizeAppTheme(parsed.appTheme),
+        appTheme,
         sidebarCollapsed: parsed.sidebarCollapsed ?? false,
       };
+      if (!migratedNy2027) {
+        localStorage.setItem(NY2027_THEME_MIGRATION_KEY, "1");
+        localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(nextSettings));
+      }
+      return nextSettings;
     }
+    localStorage.setItem(NY2027_THEME_MIGRATION_KEY, "1");
   } catch {
     // ignore
   }
@@ -203,7 +212,7 @@ function loadInitialSettings(): AppSettings {
     ghostMode: false,
     openWidgetOnStart: false,
     feedLayout: "split",
-    appTheme: "obsidian",
+    appTheme: "tet",
     sidebarCollapsed: false,
   };
 }
