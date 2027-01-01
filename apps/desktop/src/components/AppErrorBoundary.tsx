@@ -36,7 +36,7 @@ export class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorB
     if (variant === "widget") {
       return (
         <div className="flex h-screen w-screen items-center justify-center bg-transparent p-1.5 select-none">
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-[var(--radius-widget)] border border-white/15 bg-[#121217] p-4 text-center shadow-2xl">
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-[var(--radius-widget)] border border-[var(--border-strong)] bg-[var(--bg-panel)] p-4 text-center shadow-2xl">
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">
               <AlertTriangle className="h-4 w-4" />
             </div>

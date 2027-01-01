@@ -103,9 +103,16 @@ export function AppShell({
     <div className="flex h-screen w-full flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] md:flex-row">
       {/* Left Navigation Rail (Desktop — Collapsible Obsidian Darkroom Rail) */}
       <aside
-        className={`relative hidden shrink-0 flex-col justify-between border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] transition-[width,padding] duration-200 ease-out md:flex ${
-          collapsed ? "w-[74px] px-2.5 py-3.5" : "w-60 p-4"
-        }`}
+        style={
+          isTet
+            ? { backgroundImage: "linear-gradient(180deg, #420B16 0%, #2B060E 100%)" }
+            : undefined
+        }
+        className={`relative hidden shrink-0 flex-col justify-between border-r bg-[var(--bg-surface)] transition-[width,padding] duration-200 ease-out md:flex ${
+          isTet
+            ? "border-[rgba(255,209,102,0.24)] shadow-[4px_0_24px_rgba(14,2,5,0.42)]"
+            : "border-[var(--border-hairline)]"
+        } ${collapsed ? "w-[74px] px-2.5 py-3.5" : "w-60 p-4"}`}
       >
         {/* New Year 2027 Festive Petals & Warm Lantern Garland (strictly clipped inside rail) */}
         {isTet ? (
@@ -115,7 +122,7 @@ export function AppShell({
           </>
         ) : null}
 
-        <div className={`relative z-10 space-y-5 ${isTet ? "pt-3" : ""}`}>
+        <div className={`relative z-10 space-y-5 ${isTet ? "pt-4" : ""}`}>
           {/* Brand + Collapse Toggle */}
           <div
             className={`flex items-center ${
@@ -131,15 +138,19 @@ export function AppShell({
               </div>
               {!collapsed ? (
                 <div className="min-w-0">
-                  <div className="truncate font-display text-base font-bold tracking-tight">
+                  <div
+                    className={`truncate font-display text-base font-bold tracking-tight ${
+                      isTet ? "text-[var(--accent-amber)]" : ""
+                    }`}
+                  >
                     LocketDesk
                   </div>
                   <div
                     className={`truncate text-[11px] ${
-                      isTet ? "font-medium text-[var(--accent-amber)]" : "text-[var(--text-muted)]"
+                      isTet ? "font-medium text-[#F6DFA4]" : "text-[var(--text-muted)]"
                     }`}
                   >
-                    {tetSubtitle ?? "Desktop v2.3"}
+                    {tetSubtitle ?? "Desktop v2.4"}
                   </div>
                 </div>
               ) : null}
@@ -178,7 +189,9 @@ export function AppShell({
                     collapsed ? "justify-center py-2.5" : "justify-between px-3 py-2.5"
                   } ${
                     active
-                      ? "border border-[var(--border-amber)] bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                      ? isTet
+                        ? "border border-[var(--border-amber)] bg-[linear-gradient(90deg,rgba(255,209,102,0.24)_0%,rgba(255,209,102,0.10)_100%)] text-[var(--accent-amber)] shadow-[0_0_16px_rgba(255,209,102,0.14),inset_0_1px_0_rgba(255,246,214,0.22)]"
+                        : "border border-[var(--border-amber)] bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
                       : "border border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
                   }`}
                 >
@@ -211,10 +224,10 @@ export function AppShell({
               type="button"
               onClick={() => void toggleDesktopWidget()}
               title="Bật hoặc ẩn Desktop Widget"
-              className={`relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl border bg-[var(--bg-elevated)] text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-amber)] hover:text-[var(--accent-amber)] ${
+              className={`relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl border text-xs font-semibold transition hover:border-[var(--border-amber)] hover:text-[var(--accent-amber)] ${
                 isTet
-                  ? "border-[rgba(255,201,77,0.26)] shadow-[inset_0_1px_0_rgba(255,240,214,0.22)]"
-                  : "border-[var(--border-strong)]"
+                  ? "border-[rgba(255,209,102,0.44)] bg-[linear-gradient(180deg,rgba(255,209,102,0.18)_0%,rgba(255,209,102,0.07)_100%)] text-[#FFF3D1] shadow-[inset_0_1px_0_rgba(255,244,208,0.24),0_6px_16px_rgba(14,2,5,0.45)]"
+                  : "border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)]"
               } ${collapsed ? "p-2.5" : "px-3 py-2.5"}`}
             >
               {isTet ? <TetBlossomCorner compact /> : null}
@@ -229,8 +242,12 @@ export function AppShell({
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        {/* Seamless Top Utility Strip (No duplicate desktop tab title or harsh divider border) */}
-        <header className="relative flex h-12 shrink-0 items-center justify-between gap-2 bg-[var(--bg-canvas)] px-4 md:px-5">
+        {/* Seamless Top Utility Strip */}
+        <header
+          className={`relative flex h-12 shrink-0 items-center justify-between gap-2 bg-[var(--bg-canvas)] px-4 md:px-5 ${
+            isTet ? "border-b border-[var(--border-hairline)]" : ""
+          }`}
+        >
           {isTet ? <TetHeaderPetals /> : null}
           <div className="relative z-10 flex min-w-0 items-center gap-3">
             <span className="truncate font-display text-sm font-bold tracking-tight md:hidden">
@@ -265,7 +282,9 @@ export function AppShell({
               onClick={onOpenCommandPalette}
               aria-label="Mở bảng lệnh nhanh (Ctrl+K)"
               title="Tìm bạn bè hoặc chạy lệnh nhanh (Ctrl+K)"
-              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-panel)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+              className={`inline-flex items-center gap-2 rounded-xl border bg-[var(--bg-panel)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] transition hover:border-[var(--border-amber)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] ${
+                isTet ? "border-[var(--border-strong)]" : "border-[var(--border-hairline)]"
+              }`}
             >
               <Search className="h-3.5 w-3.5 text-[var(--text-muted)]" />
               <span className="hidden lg:inline">Tìm nhanh...</span>

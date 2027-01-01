@@ -2,7 +2,6 @@ import {
   Bell,
   Camera,
   Check,
-  CheckCircle2,
   Columns2,
   Copy,
   Download,
@@ -30,9 +29,9 @@ import {
 import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import {
   TetBlossomCorner,
-  TetButtonConfetti,
   TetCardConfetti,
   TetFestivalCap,
+  TetFiligreeCorners,
 } from "../components/TetDecorations.tsx";
 import { useToast } from "../components/ToastProvider.tsx";
 import {
@@ -113,37 +112,251 @@ const SETTINGS_NAV: {
   },
 ];
 
-const THEME_OPTIONS: {
+interface ThemePreviewConfig {
   id: AppThemePreset;
   name: string;
   desc: string;
-  swatches: [string, string, string];
-}[] = [
-  {
-    id: "tet",
-    name: "Chúc Mừng Năm Mới 2027",
-    desc: "Đỏ sơn mài, đèn lồng vàng, hoa đào xuân & pháo giấy 2027",
-    swatches: ["#120809", "#e8434a", "#ffc94d"],
-  },
+  canvas: string;
+  sidebar: string;
+  panel: string;
+  elevated: string;
+  accent: string;
+  border: string;
+  inspectorBorder: string;
+  barPrimary: string;
+  barMuted: string;
+}
+
+const THEME_OPTIONS: readonly ThemePreviewConfig[] = [
   {
     id: "obsidian",
     name: "Obsidian",
     desc: "Đen sâu điện ảnh, chuẩn phòng tối ảnh",
-    swatches: ["#08080a", "#16161d", "#ffb800"],
+    canvas: "#08080A",
+    sidebar: "#111116",
+    panel: "#16161D",
+    elevated: "#23232E",
+    accent: "#FFB800",
+    border: "rgba(255,255,255,0.12)",
+    inspectorBorder: "rgba(255,255,255,0.10)",
+    barPrimary: "rgba(250,249,246,0.52)",
+    barMuted: "rgba(203,201,212,0.22)",
   },
   {
     id: "graphite",
     name: "Graphite Warm",
     desc: "Xám than ấm dịu mắt khi dùng ban đêm",
-    swatches: ["#121215", "#212127", "#ffbe1a"],
+    canvas: "#141418",
+    sidebar: "#1E1E24",
+    panel: "#25252C",
+    elevated: "#32323B",
+    accent: "#FFBE1A",
+    border: "rgba(255,250,240,0.15)",
+    inspectorBorder: "rgba(255,250,240,0.12)",
+    barPrimary: "rgba(251,250,247,0.54)",
+    barMuted: "rgba(212,209,203,0.24)",
   },
   {
     id: "midnight",
     name: "Midnight Amber",
     desc: "Đen OLED sâu kết hợp sắc hổ phách trầm",
-    swatches: ["#050506", "#141215", "#ffb000"],
+    canvas: "#050506",
+    sidebar: "#0E0C10",
+    panel: "#151217",
+    elevated: "#221D24",
+    accent: "#FFB000",
+    border: "rgba(255,190,64,0.24)",
+    inspectorBorder: "rgba(255,176,0,0.34)",
+    barPrimary: "rgba(252,244,225,0.55)",
+    barMuted: "rgba(212,200,180,0.24)",
+  },
+  {
+    id: "tet",
+    name: "Tết 2027",
+    desc: "Đỏ sơn mài trầm, viền vàng kim, đèn lồng & hoa mai vàng",
+    canvas: "#24050B",
+    sidebar: "#3B0914",
+    panel: "#310710",
+    elevated: "#47101C",
+    accent: "#FFD166",
+    border: "rgba(255,209,102,0.42)",
+    inspectorBorder: "rgba(255,209,102,0.38)",
+    barPrimary: "rgba(255,244,218,0.68)",
+    barMuted: "rgba(234,210,200,0.28)",
   },
 ];
+
+function ThemePreviewThumbnail({
+  theme,
+  active,
+}: {
+  theme: ThemePreviewConfig;
+  active: boolean;
+}) {
+  const isTetCard = theme.id === "tet";
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        backgroundColor: theme.canvas,
+        borderColor: active ? theme.accent : theme.border,
+      }}
+      className={`relative aspect-[16/10] w-full overflow-hidden rounded-xl border transition ${
+        active ? "shadow-[0_0_20px_rgba(255,209,102,0.2)]" : ""
+      }`}
+    >
+      {isTetCard ? (
+        <>
+          <TetFiligreeCorners compact />
+          <TetBlossomCorner compact />
+        </>
+      ) : null}
+
+      {/* Top mini window bar */}
+      <div
+        style={{ borderColor: theme.border, backgroundColor: theme.sidebar }}
+        className="flex h-4 items-center justify-between border-b px-2"
+      >
+        <div className="flex items-center gap-1">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#FF5F56]/85" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#FFBD2E]/85" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#27C93F]/85" />
+        </div>
+        <span
+          style={{ backgroundColor: theme.elevated, borderColor: theme.border }}
+          className="h-1.5 w-12 rounded-full border"
+        />
+        <span className="w-4" />
+      </div>
+
+      {/* Body: mini sidebar + mini feed + mini inspector */}
+      <div className="grid h-[calc(100%-16px)] grid-cols-[30%_1fr_27%]">
+        {/* Mini Sidebar */}
+        <div
+          style={{
+            borderColor: theme.border,
+            background: isTetCard
+              ? "linear-gradient(180deg, #470D19 0%, #2B060E 100%)"
+              : theme.sidebar,
+          }}
+          className="relative flex flex-col justify-between border-r p-1.5"
+        >
+          {/* Mini hanging lanterns for Tết 2027 thumbnail */}
+          {isTetCard ? (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 60 16"
+              className="pointer-events-none absolute inset-x-0 top-0 h-3 w-full"
+            >
+              <path
+                d="M2,1 Q18,7 30,2 T58,1"
+                fill="none"
+                stroke="rgba(255,209,102,0.45)"
+                strokeWidth="0.7"
+              />
+              <circle cx="11" cy="7.5" r="3.8" fill="#FFD166" opacity="0.26" />
+              <ellipse cx="11" cy="7.5" rx="2.1" ry="2.5" fill="#E63946" />
+              <line x1="11" y1="10" x2="11" y2="12.6" stroke="#FFD166" strokeWidth="0.6" />
+              <circle cx="49" cy="7.5" r="3.8" fill="#FFD166" opacity="0.26" />
+              <ellipse cx="49" cy="7.5" rx="2.1" ry="2.5" fill="#E63946" />
+              <line x1="49" y1="10" x2="49" y2="12.6" stroke="#FFD166" strokeWidth="0.6" />
+            </svg>
+          ) : null}
+
+          <div className="space-y-1.5 pt-0.5">
+            {/* Mini Camera Brand Badge */}
+            <div className="relative inline-flex items-center">
+              <span
+                style={{ backgroundColor: theme.accent }}
+                className="flex h-3.5 w-4.5 items-center justify-center rounded-[4px]"
+              >
+                <span
+                  style={{ backgroundColor: theme.canvas }}
+                  className="h-1.5 w-1.5 rounded-full"
+                />
+              </span>
+              {isTetCard ? (
+                <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[#E63946] ring-1 ring-[#FFD166]" />
+              ) : null}
+            </div>
+
+            {/* Mini Nav Rows */}
+            <div className="space-y-1">
+              <div
+                style={{
+                  backgroundColor: isTetCard ? "rgba(255,209,102,0.22)" : "rgba(255,184,0,0.16)",
+                  borderColor: theme.accent,
+                }}
+                className="h-2 w-full rounded-[3px] border"
+              />
+              <div
+                style={{ backgroundColor: theme.barMuted }}
+                className="h-1.5 w-4/5 rounded-[3px]"
+              />
+              <div
+                style={{ backgroundColor: theme.barMuted }}
+                className="h-1.5 w-3/4 rounded-[3px]"
+              />
+              <div
+                style={{ backgroundColor: theme.barMuted }}
+                className="h-1.5 w-2/3 rounded-[3px]"
+              />
+            </div>
+          </div>
+
+          <div
+            style={{ backgroundColor: theme.elevated, borderColor: theme.border }}
+            className="h-2 w-full rounded-[3px] border"
+          />
+        </div>
+
+        {/* Mini Feed List */}
+        <div className="flex flex-col justify-center gap-1.5 p-2">
+          {[0.88, 0.72, 0.8].map((w, idx) => (
+            <div key={w} className="flex items-center gap-1.5">
+              <span
+                style={{
+                  backgroundColor: theme.elevated,
+                  borderColor: idx === 0 ? theme.accent : theme.border,
+                }}
+                className="h-3 w-3 shrink-0 rounded-full border"
+              />
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <div
+                  style={{ backgroundColor: theme.barPrimary, width: `${w * 100}%` }}
+                  className="h-1.5 rounded-full"
+                />
+                <div
+                  style={{ backgroundColor: theme.barMuted, width: `${(w - 0.22) * 100}%` }}
+                  className="h-1 rounded-full"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Mini Right Inspector */}
+        <div className="p-1.5 pl-0">
+          <div
+            style={{
+              backgroundColor: theme.panel,
+              borderColor: theme.inspectorBorder,
+            }}
+            className="h-full w-full rounded-lg border"
+          />
+        </div>
+      </div>
+
+      {/* Active Badge */}
+      {active ? (
+        <span className="absolute right-1.5 top-1.5 z-20 inline-flex items-center gap-1 rounded-full border border-[#FFE8A3] bg-[linear-gradient(180deg,#FFE28A_0%,#FFD166_100%)] px-2 py-0.5 text-[10px] font-bold text-[#1F060A] shadow-md">
+          <Check className="h-2.5 w-2.5 stroke-[2.6]" />
+          <span>Đang dùng</span>
+        </span>
+      ) : null}
+    </div>
+  );
+}
 
 function formatBytesMb(bytes: number): string {
   if (bytes <= 0) return "0 MB";
@@ -171,7 +384,7 @@ function ToggleSwitch({
       className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-200 ${
         checked
           ? "border-[var(--accent-amber)] bg-[var(--accent-amber)]"
-          : "border-[var(--border-strong)] bg-[var(--bg-elevated)] hover:border-white/30"
+          : "border-[var(--border-strong)] bg-[var(--bg-elevated)] hover:border-[var(--border-amber)]"
       }`}
     >
       <span
@@ -706,45 +919,33 @@ export function SettingsView() {
                   const active = settings.appTheme === t.id;
                   const isTetOption = t.id === "tet";
                   return (
-                    <div key={t.id} className="relative">
-                      {isTetOption ? <TetButtonConfetti compact /> : null}
-                      <button
-                        type="button"
-                        onClick={() => updateSettings({ appTheme: t.id })}
-                        aria-pressed={active}
-                        className={`relative flex h-full w-full flex-col items-start gap-3 overflow-hidden rounded-2xl border p-4 text-left transition ${
-                          active
-                            ? "border-[var(--border-amber)] bg-[var(--accent-amber-soft)]"
-                            : isTetOption
-                              ? "border-[rgba(255,201,77,0.24)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
-                              : "border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
-                        }`}
-                      >
-                        {isTetOption ? <TetBlossomCorner compact /> : null}
-                        <div className="relative z-10 flex w-full items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            {t.swatches.map((hex) => (
-                              <span
-                                key={hex}
-                                className="h-5 w-5 rounded-full ring-1 ring-white/25"
-                                style={{ backgroundColor: hex }}
-                              />
-                            ))}
-                          </div>
-                          {active ? (
-                            <CheckCircle2 className="h-4.5 w-4.5 text-[var(--accent-amber)]" />
-                          ) : null}
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => updateSettings({ appTheme: t.id })}
+                      aria-pressed={active}
+                      className={`group relative flex h-full w-full flex-col items-center gap-2.5 overflow-hidden rounded-2xl border p-3 text-center transition ${
+                        active
+                          ? "border-[var(--border-amber)] bg-[var(--accent-amber-soft)] shadow-[0_0_24px_rgba(255,209,102,0.14)]"
+                          : isTetOption
+                            ? "border-[rgba(255,209,102,0.28)] bg-[var(--bg-surface)] hover:border-[var(--border-amber)]"
+                            : "border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
+                      }`}
+                    >
+                      <ThemePreviewThumbnail theme={t} active={active} />
+                      <div className="relative z-10 px-1">
+                        <div
+                          className={`font-display text-sm font-bold ${
+                            active ? "text-[var(--accent-amber)]" : "text-[var(--text-primary)]"
+                          }`}
+                        >
+                          {t.name}
                         </div>
-                        <div className="relative z-10">
-                          <div className="font-display text-sm font-bold text-[var(--text-primary)]">
-                            {t.name}
-                          </div>
-                          <div className="mt-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">
-                            {t.desc}
-                          </div>
+                        <div className="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                          {t.desc}
                         </div>
-                      </button>
-                    </div>
+                      </div>
+                    </button>
                   );
                 })}
               </div>
@@ -1145,7 +1346,7 @@ export function SettingsView() {
                     ? `${formatBytesMb(mediaCacheStats?.totalBytes ?? 0)} / ${mediaCacheStats?.limitMb ?? 200} MB`
                     : "Cache trình duyệt"}
                 </div>
-                <div className="mt-3 h-2 overflow-hidden rounded-full bg-black/40">
+                <div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--bg-input)]">
                   <div
                     className="h-full rounded-full bg-[var(--accent-amber)] transition-all"
                     style={{ width: `${usedPct}%` }}
@@ -1346,7 +1547,7 @@ export function SettingsView() {
                       Cập nhật Keepframe tự động
                     </span>
                     <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono-code text-xs text-[var(--text-secondary)]">
-                      v{updateInfo?.currentVersion ?? "2.0.1"}
+                      v{updateInfo?.currentVersion ?? "2.4.0"}
                     </span>
                     {updateInfo?.hasUpdate ? (
                       <span className="rounded-full border border-[var(--border-amber)] bg-[var(--accent-amber-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--accent-amber)]">

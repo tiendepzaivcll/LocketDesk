@@ -10,7 +10,9 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useLocket } from "../lib/client-context.tsx";
 import { useAppUpdater } from "../lib/updater-context.tsx";
+import { TetBlossomCorner } from "./TetDecorations.tsx";
 
 function formatBytesMb(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 MB";
@@ -32,6 +34,8 @@ export function UpdateModal() {
     skipCurrentUpdate,
     openUpdatesFolder,
   } = useAppUpdater();
+  const { settings } = useLocket();
+  const isTet = settings.appTheme === "tet";
   const [copiedCmd, setCopiedCmd] = useState(false);
 
   useEffect(() => {
@@ -72,7 +76,8 @@ export function UpdateModal() {
         className="fixed inset-0 bg-black/75 backdrop-blur-sm"
       />
 
-      <div className="locket-modal-in relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-panel)] shadow-[0_28px_80px_rgba(0,0,0,0.72)]">
+      <div className="locket-modal-in kf-floating relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-panel)]">
+        {isTet ? <TetBlossomCorner compact /> : null}
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] px-5 py-4">
           <div className="flex items-center gap-3">
@@ -174,7 +179,7 @@ export function UpdateModal() {
                 <span className="truncate">{progress.detail}</span>
                 <span className="font-mono-code shrink-0 tabular-nums">{progress.percent}%</span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-black/45">
+              <div className="h-2 overflow-hidden rounded-full bg-[var(--bg-input)]">
                 <div
                   className="h-full rounded-full bg-[var(--accent-amber)] transition-all duration-200"
                   style={{ width: `${Math.max(4, progress.percent)}%` }}

@@ -13,6 +13,7 @@ import {
   TetBlossomCorner,
   TetCardConfetti,
   TetFestivalCap,
+  TetFiligreeCorners,
 } from "../components/TetDecorations.tsx";
 import { useLocket } from "../lib/client-context.tsx";
 import { pickAndExtractFirebaseKeyFromApk } from "../lib/runtime.ts";
@@ -132,7 +133,12 @@ export function LoginView({ variant = "initial", onCancel, onSuccess }: LoginVie
     <div className="relative w-full max-w-md">
       {isTet ? <TetCardConfetti insetClass="inset-x-6 w-[calc(100%-48px)]" opacity={0.92} /> : null}
       <div className="kf-floating relative w-full overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-floating)] p-7">
-        {isTet ? <TetBlossomCorner /> : null}
+        {isTet ? (
+          <>
+            <TetFiligreeCorners />
+            <TetBlossomCorner />
+          </>
+        ) : null}
         {/* Brand Header */}
         <div className="relative z-10 mb-5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3.5">
@@ -416,7 +422,11 @@ export function LoginView({ variant = "initial", onCancel, onSuccess }: LoginVie
     <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[var(--bg-canvas)] p-4">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,184,0,0.08),transparent_58%)]"
+        className={`pointer-events-none absolute inset-0 ${
+          isTet
+            ? "bg-[radial-gradient(ellipse_at_top,rgba(255,209,102,0.16),rgba(142,18,34,0.24)_45%,transparent_72%)]"
+            : "bg-[radial-gradient(ellipse_at_top,rgba(255,184,0,0.08),transparent_58%)]"
+        }`}
       />
       <div className="relative z-10 w-full max-w-md">{cardContent}</div>
     </div>

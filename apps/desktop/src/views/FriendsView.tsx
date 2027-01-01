@@ -226,8 +226,12 @@ export function FriendsView({ onOpenFeedForFriend, onOpenChatWithFriend }: Frien
           onClick={() => setSubTab("friends")}
           className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
             subTab === "friends"
-              ? "border-[var(--border-amber)] bg-[var(--accent-amber)] text-[var(--accent-ink)]"
-              : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              ? isTet
+                ? "border-[var(--border-amber)] bg-[linear-gradient(180deg,#FFE28A_0%,#FFD166_100%)] text-[#1F060A] shadow-[0_4px_14px_rgba(255,209,102,0.22)]"
+                : "border-[var(--border-amber)] bg-[var(--accent-amber)] text-[var(--accent-ink)]"
+              : isTet
+                ? "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-amber)] hover:text-[var(--text-primary)]"
+                : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           }`}
         >
           <Users className="h-3.5 w-3.5" />
@@ -239,8 +243,12 @@ export function FriendsView({ onOpenFeedForFriend, onOpenChatWithFriend }: Frien
           onClick={() => setSubTab("requests")}
           className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
             subTab === "requests"
-              ? "border-[var(--border-amber)] bg-[var(--accent-amber)] text-[var(--accent-ink)]"
-              : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              ? isTet
+                ? "border-[var(--border-amber)] bg-[linear-gradient(180deg,#FFE28A_0%,#FFD166_100%)] text-[#1F060A] shadow-[0_4px_14px_rgba(255,209,102,0.22)]"
+                : "border-[var(--border-amber)] bg-[var(--accent-amber)] text-[var(--accent-ink)]"
+              : isTet
+                ? "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-amber)] hover:text-[var(--text-primary)]"
+                : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           }`}
         >
           <UserPlus className="h-3.5 w-3.5" />
@@ -263,8 +271,12 @@ export function FriendsView({ onOpenFeedForFriend, onOpenChatWithFriend }: Frien
           onClick={() => setSubTab("discover")}
           className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
             subTab === "discover"
-              ? "border-[var(--border-amber)] bg-[var(--accent-amber)] text-[var(--accent-ink)]"
-              : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              ? isTet
+                ? "border-[var(--border-amber)] bg-[linear-gradient(180deg,#FFE28A_0%,#FFD166_100%)] text-[#1F060A] shadow-[0_4px_14px_rgba(255,209,102,0.22)]"
+                : "border-[var(--border-amber)] bg-[var(--accent-amber)] text-[var(--accent-ink)]"
+              : isTet
+                ? "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-amber)] hover:text-[var(--text-primary)]"
+                : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           }`}
         >
           <Sparkles className="h-3.5 w-3.5" />
@@ -276,8 +288,12 @@ export function FriendsView({ onOpenFeedForFriend, onOpenChatWithFriend }: Frien
           onClick={() => setSubTab("blocked")}
           className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
             subTab === "blocked"
-              ? "border-[var(--border-amber)] bg-[var(--accent-amber)] text-[var(--accent-ink)]"
-              : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              ? isTet
+                ? "border-[var(--border-amber)] bg-[linear-gradient(180deg,#FFE28A_0%,#FFD166_100%)] text-[#1F060A] shadow-[0_4px_14px_rgba(255,209,102,0.22)]"
+                : "border-[var(--border-amber)] bg-[var(--accent-amber)] text-[var(--accent-ink)]"
+              : isTet
+                ? "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-amber)] hover:text-[var(--text-primary)]"
+                : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           }`}
         >
           <Ban className="h-3.5 w-3.5" />
@@ -292,7 +308,7 @@ export function FriendsView({ onOpenFeedForFriend, onOpenChatWithFriend }: Frien
             <div
               className={`flex min-w-[220px] flex-1 items-center gap-2 rounded-2xl border bg-[var(--bg-surface)] px-4 py-2.5 ${
                 isTet
-                  ? "border-[rgba(255,201,77,0.22)] shadow-[inset_0_1px_0_rgba(255,232,214,0.1)]"
+                  ? "border-[var(--border-strong)] shadow-[inset_0_1px_0_rgba(255,236,185,0.12)]"
                   : "border-[var(--border-hairline)]"
               }`}
             >
@@ -306,13 +322,19 @@ export function FriendsView({ onOpenFeedForFriend, onOpenChatWithFriend }: Frien
               />
             </div>
 
-            <div className="inline-flex items-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1 text-xs">
+            <div
+              className={`inline-flex items-center rounded-xl border bg-[var(--bg-surface)] p-1 text-xs ${
+                isTet ? "border-[var(--border-strong)]" : "border-[var(--border-hairline)]"
+              }`}
+            >
               <button
                 type="button"
                 onClick={() => setSortMode("recent")}
                 className={`rounded-lg px-3 py-1.5 font-semibold transition ${
                   sortMode === "recent"
-                    ? "bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]"
+                    ? isTet
+                      ? "bg-[var(--accent-amber)] text-[var(--accent-ink)]"
+                      : "bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
@@ -323,7 +345,9 @@ export function FriendsView({ onOpenFeedForFriend, onOpenChatWithFriend }: Frien
                 onClick={() => setSortMode("name")}
                 className={`rounded-lg px-3 py-1.5 font-semibold transition ${
                   sortMode === "name"
-                    ? "bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]"
+                    ? isTet
+                      ? "bg-[var(--accent-amber)] text-[var(--accent-ink)]"
+                      : "bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
@@ -349,7 +373,9 @@ export function FriendsView({ onOpenFeedForFriend, onOpenChatWithFriend }: Frien
                   <div
                     className={`kf-surface relative flex h-full flex-col justify-between gap-3 overflow-hidden rounded-2xl border p-4 transition ${
                       isPinned
-                        ? "border-[var(--border-amber)] bg-[var(--bg-panel)]"
+                        ? isTet
+                          ? "border-[var(--border-amber)] bg-[linear-gradient(145deg,rgba(255,209,102,0.15)_0%,rgba(43,7,15,0.96)_58%)] shadow-[0_0_24px_rgba(255,209,102,0.16),inset_0_1px_0_rgba(255,244,208,0.24)]"
+                          : "border-[var(--border-amber)] bg-[var(--bg-panel)]"
                         : "border-[var(--border-hairline)] bg-[var(--bg-panel)] hover:border-[var(--border-strong)]"
                     }`}
                   >

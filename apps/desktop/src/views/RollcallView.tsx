@@ -474,7 +474,7 @@ export function RollcallView() {
                   </div>
 
                   {/* Photo carousel */}
-                  <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-black">
+                  <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-media-stage)]">
                     {imageUrl ? (
                       <SmartMediaImage
                         src={imageUrl}

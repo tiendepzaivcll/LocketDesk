@@ -465,7 +465,7 @@ export function WidgetView() {
         <div
           className={`group relative flex h-full w-full flex-col overflow-hidden ${sizeTokens.outerRadiusClass} border ${
             isTet
-              ? "border-[rgba(255,201,77,0.3)] bg-[#120809] shadow-[inset_0_1px_0_rgba(255,217,122,0.36),0_0_22px_rgba(255,201,77,0.12)]"
+              ? "border-[rgba(255,209,102,0.52)] bg-[#24050B] shadow-[inset_0_1px_0_rgba(255,238,186,0.42),0_0_26px_rgba(255,209,102,0.18)]"
               : "border-white/20 bg-[#0c0c10] shadow-[inset_0_1px_0_rgba(255,255,255,0.24)]"
           }`}
         >
@@ -487,14 +487,14 @@ export function WidgetView() {
             className={`relative flex h-full w-full flex-1 flex-col overflow-hidden ${
               isPolaroid
                 ? isTet
-                  ? "bg-[#1d0f12] p-2.5 pb-2"
+                  ? "bg-[#2B070F] p-2.5 pb-2"
                   : "bg-[#141418] p-2.5 pb-2"
                 : isAmbient
                   ? isTet
-                    ? "bg-[#160a0c]/42 p-2.5"
+                    ? "bg-[#24050B]/48 p-2.5"
                     : "bg-black/35 p-2.5"
                   : isTet
-                    ? "bg-[#150a0c]"
+                    ? "bg-[#1C0409]"
                     : "bg-[#0a0a0e]"
             }`}
           >
@@ -502,15 +502,15 @@ export function WidgetView() {
             {/* Media Stage */}
             <div
               className={`relative flex-1 overflow-hidden ${
-                isTet ? "bg-[#150a0c]" : "bg-[#0a0a0e]"
+                isTet ? "bg-[#180308]" : "bg-[#0a0a0e]"
               } ${
                 isPolaroid
                   ? `${sizeTokens.innerInsetRadiusClass} border ${
-                      isTet ? "border-[rgba(255,201,77,0.18)]" : "border-white/10"
+                      isTet ? "border-[rgba(255,209,102,0.28)]" : "border-white/10"
                     } shadow-inner`
                   : isAmbient
                     ? `${sizeTokens.innerInsetRadiusClass} ring-1 ${
-                        isTet ? "ring-[rgba(255,201,77,0.28)]" : "ring-white/20"
+                        isTet ? "ring-[rgba(255,209,102,0.38)]" : "ring-white/20"
                       } shadow-[0_14px_34px_rgba(0,0,0,0.65)]`
                     : "h-full w-full"
               }`}
@@ -700,10 +700,10 @@ export function WidgetView() {
                     className={`flex min-w-0 items-center gap-2 rounded-full border py-1 pl-1 pr-2.5 text-left shadow-md transition ${
                       pinnedFriendUid
                         ? isTet
-                          ? "border-[var(--border-amber)] bg-[#1c0d10]/86"
+                          ? "border-[var(--border-amber)] bg-[#2B070F]/88"
                           : "border-[var(--border-amber)] bg-black/78"
                         : isTet
-                          ? "border-[rgba(255,201,77,0.24)] bg-[#1c0d10]/82 hover:border-[rgba(255,201,77,0.4)]"
+                          ? "border-[rgba(255,209,102,0.34)] bg-[#2B070F]/84 hover:border-[rgba(255,209,102,0.55)]"
                           : "border-white/15 bg-black/74 hover:border-white/30"
                     }`}
                   >
@@ -763,7 +763,11 @@ export function WidgetView() {
                 ) : (
                   <div
                     {...dragProps}
-                    className="flex items-center gap-1 rounded-full border border-white/15 bg-black/74 px-2 py-0.5 text-[10px] font-medium text-white/85 tabular-nums"
+                    className={`flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium text-white/90 tabular-nums ${
+                      isTet
+                        ? "border-[rgba(255,209,102,0.34)] bg-[#2B070F]/84"
+                        : "border-white/15 bg-black/74"
+                    }`}
                   >
                     {pinnedFriendUid ? (
                       <Pin className="h-2.5 w-2.5 text-[var(--accent-amber)]" />
@@ -780,7 +784,7 @@ export function WidgetView() {
                 <div
                   className={`flex shrink-0 items-center gap-0.5 rounded-full border p-1 transition-opacity duration-200 ${
                     isTet
-                      ? "border-[rgba(255,201,77,0.24)] bg-[#1c0d10]/84"
+                      ? "border-[rgba(255,209,102,0.34)] bg-[#2B070F]/86"
                       : "border-white/15 bg-black/74"
                   } ${zenRevealClass}`}
                 >
@@ -856,7 +860,7 @@ export function WidgetView() {
                       onSubmit={(e) => void handleSendInlineReply(e)}
                       className={`locket-modal-in flex items-center gap-1.5 rounded-full border py-1 pl-3 pr-1 shadow-xl transition focus-within:border-[var(--border-amber)] focus-within:shadow-[0_0_0_1px_rgba(245,185,66,0.34)] ${
                         isTet
-                          ? "border-[rgba(255,201,77,0.28)] bg-[#1c0d10]/92"
+                          ? "border-[rgba(255,209,102,0.38)] bg-[#2B070F]/94"
                           : "border-white/25 bg-black/88"
                       }`}
                     >
@@ -889,7 +893,7 @@ export function WidgetView() {
                     <div
                       className={`flex items-center justify-between gap-1 rounded-full border px-1.5 py-1 shadow-lg ${
                         isTet
-                          ? "border-[rgba(255,201,77,0.24)] bg-[#1c0d10]/84"
+                          ? "border-[rgba(255,209,102,0.36)] bg-[#2B070F]/88"
                           : "border-white/15 bg-black/76"
                       }`}
                     >
@@ -923,7 +927,11 @@ export function WidgetView() {
                             onClick={() => setReplyOpen(true)}
                             aria-label="Trả lời nhanh vào tin nhắn"
                             title="Trả lời nhanh (Phím R)"
-                            className="ml-0.5 flex h-6 w-6 items-center justify-center rounded-full border border-white/20 bg-white/12 text-white transition hover:border-[var(--border-amber)] hover:bg-[var(--accent-amber)] hover:text-[var(--accent-ink)]"
+                            className={`ml-0.5 flex h-6 w-6 items-center justify-center rounded-full border text-white transition hover:border-[var(--border-amber)] hover:bg-[var(--accent-amber)] hover:text-[var(--accent-ink)] ${
+                              isTet
+                                ? "border-[rgba(255,209,102,0.34)] bg-[rgba(255,209,102,0.14)]"
+                                : "border-white/20 bg-white/12"
+                            }`}
                           >
                             <MessageCircle className="h-3 w-3" />
                           </button>
@@ -954,7 +962,11 @@ export function WidgetView() {
               {/* Compact Confirmation Toast */}
               {toastMsg ? (
                 <div className="locket-modal-in pointer-events-none absolute inset-x-4 top-14 z-30 flex justify-center">
-                  <span className="rounded-full border border-[var(--border-amber)] bg-black/88 px-3 py-1 text-[11px] font-semibold text-[var(--accent-amber)] shadow-lg">
+                  <span
+                    className={`rounded-full border border-[var(--border-amber)] px-3 py-1 text-[11px] font-semibold text-[var(--accent-amber)] shadow-lg ${
+                      isTet ? "bg-[#2B070F]/92" : "bg-black/88"
+                    }`}
+                  >
                     {toastMsg}
                   </span>
                 </div>
@@ -1019,19 +1031,19 @@ export function WidgetView() {
               aria-label="Tùy chỉnh Widget 2.0"
               className={`locket-modal-in absolute inset-2 z-40 m-0 flex h-[calc(100%-16px)] max-h-none w-[calc(100%-16px)] max-w-none flex-col overflow-hidden rounded-[22px] border p-0 text-inherit backdrop-blur-xl shadow-2xl ${
                 isTet
-                  ? "border-[rgba(255,201,77,0.24)] bg-[#221114]/95"
+                  ? "border-[rgba(255,209,102,0.38)] bg-[#2B070F]/95"
                   : "border-white/18 bg-[#101016]/94"
               }`}
             >
               {isTet ? <TetBlossomCorner /> : null}
-              <div className="relative z-10 flex shrink-0 items-center justify-between border-b border-white/10 px-3 py-2">
+              <div className="relative z-10 flex shrink-0 items-center justify-between border-b border-[var(--border-hairline)] px-3 py-2">
                 <div className="flex min-w-0 items-center gap-1.5">
                   <span className="font-display text-xs font-bold text-[var(--accent-amber)]">
                     Widget 2.0
                   </span>
                   {tetCountdown ? (
-                    <span className="inline-flex items-center gap-1 truncate rounded-full border border-[rgba(255,201,77,0.24)] bg-[rgba(255,201,77,0.1)] px-1.5 py-0.5 text-[9px] font-medium text-[#ffe9b3]">
-                      <TetBlossomMark className="h-2.5 w-2.5 shrink-0 text-[#ffc94d]" />
+                    <span className="inline-flex items-center gap-1 truncate rounded-full border border-[rgba(255,209,102,0.34)] bg-[rgba(255,209,102,0.14)] px-1.5 py-0.5 text-[9px] font-medium text-[#FFF0C2]">
+                      <TetBlossomMark className="h-2.5 w-2.5 shrink-0 text-[var(--accent-amber)]" />
                       <span className="truncate">{tetCountdown}</span>
                     </span>
                   ) : null}
@@ -1068,7 +1080,7 @@ export function WidgetView() {
                       onChange={(e) => setVipQuery(e.target.value)}
                       placeholder="Tìm tên bạn bè..."
                       aria-label="Tìm bạn bè để ghim VIP"
-                      className="w-full rounded-lg border border-white/12 bg-white/5 px-2.5 py-1 text-[10px] text-white placeholder:text-white/45 outline-none focus:border-[var(--border-amber)]"
+                      className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-input)]/80 px-2.5 py-1 text-[10px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--border-amber)]"
                     />
                   ) : null}
                   <div className="flex max-h-32 flex-wrap gap-1 overflow-y-auto pr-0.5">
@@ -1078,7 +1090,7 @@ export function WidgetView() {
                       className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold transition ${
                         !pinnedFriendUid
                           ? "border-[var(--border-amber)] bg-[var(--accent-amber)] text-[var(--accent-ink)]"
-                          : "border-white/12 bg-white/5 text-white/80 hover:border-white/25"
+                          : "border-[var(--border-hairline)] bg-[var(--bg-elevated)]/80 text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
                       }`}
                     >
                       {!pinnedFriendUid ? <Check className="h-2.5 w-2.5" /> : null}
@@ -1095,7 +1107,7 @@ export function WidgetView() {
                           className={`inline-flex max-w-[130px] items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium transition ${
                             isPinned
                               ? "border-[var(--border-amber)] bg-[var(--accent-amber)] font-bold text-[var(--accent-ink)]"
-                              : "border-white/12 bg-white/5 text-white/80 hover:border-white/25"
+                              : "border-[var(--border-hairline)] bg-[var(--bg-elevated)]/80 text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
                           }`}
                         >
                           {isPinned ? <Pin className="h-2.5 w-2.5 shrink-0" /> : null}
@@ -1104,7 +1116,7 @@ export function WidgetView() {
                       );
                     })}
                     {filteredVipFriends.length === 0 && vipQuery.trim() ? (
-                      <span className="px-1 py-0.5 text-[10px] text-white/50">
+                      <span className="px-1 py-0.5 text-[10px] text-[var(--text-muted)]">
                         Không tìm thấy “{vipQuery.trim()}”
                       </span>
                     ) : null}
@@ -1131,7 +1143,7 @@ export function WidgetView() {
                         className={`rounded-lg border py-1 text-center text-[10px] font-semibold transition ${
                           settings.widgetSize === opt.id
                             ? "border-[var(--border-amber)] bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]"
-                            : "border-white/10 bg-white/5 text-white/75 hover:border-white/25"
+                            : "border-[var(--border-hairline)] bg-[var(--bg-elevated)]/75 text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
                         }`}
                       >
                         {opt.label}
@@ -1160,7 +1172,7 @@ export function WidgetView() {
                         className={`rounded-lg border py-1 text-center text-[10px] font-semibold transition ${
                           settings.widgetTheme === opt.id
                             ? "border-[var(--border-amber)] bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]"
-                            : "border-white/10 bg-white/5 text-white/75 hover:border-white/25"
+                            : "border-[var(--border-hairline)] bg-[var(--bg-elevated)]/75 text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
                         }`}
                       >
                         {opt.label}
@@ -1184,7 +1196,7 @@ export function WidgetView() {
                           className={`rounded-md border py-1 text-center font-mono-code text-[10px] transition ${
                             settings.widgetSlideshowSec === sec
                               ? "border-[var(--border-amber)] bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] font-bold"
-                              : "border-white/10 bg-white/5 text-white/70"
+                              : "border-[var(--border-hairline)] bg-[var(--bg-elevated)]/75 text-[var(--text-secondary)]"
                           }`}
                         >
                           {sec === 0 ? "Tắt" : `${sec}s`}
@@ -1208,7 +1220,7 @@ export function WidgetView() {
                           className={`rounded-md border py-1 text-center font-mono-code text-[10px] transition ${
                             settings.widgetIdleOpacity === op
                               ? "border-[var(--border-amber)] bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] font-bold"
-                              : "border-white/10 bg-white/5 text-white/70"
+                              : "border-[var(--border-hairline)] bg-[var(--bg-elevated)]/75 text-[var(--text-secondary)]"
                           }`}
                         >
                           {op}%
@@ -1219,8 +1231,10 @@ export function WidgetView() {
                 </div>
 
                 {/* Zen Toggle & Window Actions */}
-                <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5">
-                  <span className="font-medium text-white/90">Chế độ Zen (tự ẩn nút)</span>
+                <div className="flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)]/75 px-2.5 py-1.5">
+                  <span className="font-medium text-[var(--text-primary)]">
+                    Chế độ Zen (tự ẩn nút)
+                  </span>
                   <input
                     type="checkbox"
                     aria-label="Bật tắt chế độ Zen"
@@ -1239,7 +1253,7 @@ export function WidgetView() {
                         ? "Hạn chế trên GNOME Wayland"
                         : undefined
                     }
-                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-white/12 bg-white/6 px-2 py-1.5 font-semibold text-white/90 transition hover:border-[var(--border-amber)]"
+                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)]/80 px-2 py-1.5 font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-amber)]"
                   >
                     {settings.widgetMode === "floating" ? (
                       <>
@@ -1260,7 +1274,7 @@ export function WidgetView() {
                     className={`inline-flex items-center justify-center gap-1 rounded-xl border px-2 py-1.5 font-semibold transition ${
                       settings.widgetLocked
                         ? "border-[var(--border-amber)] bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]"
-                        : "border-white/12 bg-white/6 text-white/90 hover:border-white/25"
+                        : "border-[var(--border-hairline)] bg-[var(--bg-elevated)]/80 text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                     }`}
                   >
                     {settings.widgetLocked ? (
@@ -1282,7 +1296,7 @@ export function WidgetView() {
                       void refreshFeed(pinnedFriendUid ?? undefined);
                       setControlsOpen(false);
                     }}
-                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-white/12 bg-white/6 px-2 py-1.5 font-semibold text-white/90 transition hover:border-[var(--border-amber)]"
+                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)]/80 px-2 py-1.5 font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-amber)]"
                   >
                     <RefreshCw className={`h-3 w-3 ${feedLoading ? "animate-spin" : ""}`} />
                     <span>Đồng bộ</span>
@@ -1304,7 +1318,7 @@ export function WidgetView() {
                     <button
                       type="button"
                       onClick={() => setControlsOpen(false)}
-                      className="inline-flex items-center justify-center gap-1 rounded-xl border border-white/12 bg-white/6 px-2 py-1.5 font-semibold text-white/90"
+                      className="inline-flex items-center justify-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)]/80 px-2 py-1.5 font-semibold text-[var(--text-primary)]"
                     >
                       <span>Xong</span>
                     </button>

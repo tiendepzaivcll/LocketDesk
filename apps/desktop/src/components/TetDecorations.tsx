@@ -2,15 +2,15 @@ import { type CSSProperties, useEffect, useId, useMemo, useRef, useState } from 
 import type * as React from "react";
 
 /* ============================================================
- * Chúc Mừng Năm Mới 2027 — festive decoration set
- * Palette: lacquer crimson #E8434A / apricot gold #FFC94D / jade #58B08C / blossom #FFB3C1
+ * Tết 2027 — Imperial Crimson Lacquer & Metallic Gold Set
+ * Palette: crimson lantern #E63946 / metallic gold #FFD166 / amber #F59E0B / pale gold #FFF0A8
  * All animations are compositor-only (transform/opacity) and auto-pause via
  * html.kf-anim-paused (defined in global.css).
  * ============================================================ */
 
 /**
- * Whisper-soft golden confetti / peach-blossom petal rain, strictly inside the sidebar rail.
- * Two-layer parallax structure with warm apricot-gold & spring-blossom hues.
+ * Whisper-soft golden apricot-blossom petal & gold-dust rain inside the sidebar rail.
+ * Two-layer parallax structure with metallic gold & warm amber hues.
  */
 interface TetPetalSpec {
   id: string;
@@ -29,82 +29,82 @@ const TET_PETALS: readonly TetPetalSpec[] = [
     id: "tp-d1",
     left: "12%",
     size: 2.2,
-    opacity: 0.14,
+    opacity: 0.13,
     duration: 26,
     delay: -4,
     drift: 7,
-    tint: "#FFC94D",
+    tint: "#FFD166",
   },
   {
     id: "tp-d2",
     left: "36%",
     size: 2.4,
-    opacity: 0.15,
+    opacity: 0.14,
     duration: 23,
     delay: -11,
     drift: -8,
-    tint: "#FFB3C1",
+    tint: "#FFE8A3",
   },
   {
     id: "tp-d3",
     left: "62%",
     size: 2.3,
-    opacity: 0.14,
+    opacity: 0.13,
     duration: 27,
     delay: -17,
     drift: 7,
-    tint: "#FFC94D",
+    tint: "#F59E0B",
   },
   {
     id: "tp-d4",
     left: "86%",
     size: 2.4,
-    opacity: 0.15,
+    opacity: 0.14,
     duration: 24,
     delay: -7,
     drift: -7,
-    tint: "#FFB3C1",
+    tint: "#FFE8A3",
   },
-  // Near layer (bigger, brighter, faster)
+  // Near layer (slightly larger, soft golden shimmer)
   {
     id: "tp-n1",
     left: "22%",
-    size: 3.4,
-    opacity: 0.3,
-    duration: 15,
+    size: 3.2,
+    opacity: 0.24,
+    duration: 15.5,
     delay: -2,
     drift: 10,
-    tint: "#FFC94D",
+    tint: "#FFD166",
   },
   {
     id: "tp-n2",
     left: "48%",
-    size: 3.6,
-    opacity: 0.32,
-    duration: 16.5,
+    size: 3.4,
+    opacity: 0.25,
+    duration: 17,
     delay: -12,
     drift: -9,
-    tint: "#FFB3C1",
+    tint: "#FFE8A3",
   },
   {
     id: "tp-n3",
     left: "72%",
-    size: 3.2,
-    opacity: 0.28,
-    duration: 14,
+    size: 3.1,
+    opacity: 0.22,
+    duration: 14.5,
     delay: -8,
     drift: 8,
-    tint: "#FFC94D",
+    tint: "#F59E0B",
   },
   {
     id: "tp-n4",
-    left: "92%",
-    size: 3,
-    opacity: 0.26,
-    duration: 17.5,
+    left: "91%",
+    size: 2.9,
+    opacity: 0.21,
+    duration: 18,
     delay: -14,
     drift: -7,
-    tint: "#FFB3C1",
+    tint: "#FFD166",
   },
 ];
 
@@ -136,42 +136,42 @@ const HEADER_TET_PETALS: readonly TetPetalSpec[] = [
   {
     id: "ht-1",
     left: "16%",
-    size: 2.6,
-    opacity: 0.2,
-    duration: 9,
+    size: 2.5,
+    opacity: 0.18,
+    duration: 9.5,
     delay: -1.5,
     drift: 8,
-    tint: "#FFC94D",
+    tint: "#FFD166",
   },
   {
     id: "ht-2",
     left: "44%",
-    size: 2.9,
-    opacity: 0.22,
-    duration: 10,
+    size: 2.7,
+    opacity: 0.19,
+    duration: 10.5,
     delay: -4.5,
     drift: 9,
-    tint: "#FFB3C1",
+    tint: "#FFE8A3",
   },
   {
     id: "ht-3",
     left: "70%",
-    size: 2.4,
-    opacity: 0.18,
-    duration: 9.5,
+    size: 2.3,
+    opacity: 0.16,
+    duration: 9.8,
     delay: -6.2,
     drift: 7,
-    tint: "#FFC94D",
+    tint: "#F59E0B",
   },
   {
     id: "ht-4",
     left: "90%",
-    size: 2.7,
-    opacity: 0.21,
-    duration: 10.5,
+    size: 2.6,
+    opacity: 0.18,
+    duration: 11,
     delay: -3.2,
     drift: 8,
-    tint: "#FFB3C1",
+    tint: "#FFD166",
   },
 ];
 
@@ -200,81 +200,187 @@ export function TetHeaderPetals() {
   );
 }
 
+interface LanternSpec {
+  id: string;
+  x: number;
+  cordY: number;
+  bodyY: number;
+  rx: number;
+  ry: number;
+}
+
+const EXPANDED_LANTERNS: readonly LanternSpec[] = [
+  { id: "ln-1", x: 26, cordY: 4, bodyY: 18.5, rx: 6.4, ry: 7.4 },
+  { id: "ln-2", x: 64, cordY: 8.5, bodyY: 15.8, rx: 5.2, ry: 6.0 },
+  { id: "ln-3", x: 174, cordY: 8.5, bodyY: 15.8, rx: 5.2, ry: 6.0 },
+  { id: "ln-4", x: 214, cordY: 4, bodyY: 18.5, rx: 6.4, ry: 7.4 },
+];
+
+const COLLAPSED_LANTERNS: readonly LanternSpec[] = [
+  { id: "lnc-1", x: 17, cordY: 4.5, bodyY: 15.5, rx: 5.0, ry: 5.8 },
+  { id: "lnc-2", x: 57, cordY: 4.5, bodyY: 15.5, rx: 5.0, ry: 5.8 },
+];
+
 /**
- * Glowing red lantern garland strung across the top edge of the Sidebar rail.
- * Three hanging lanterns with soft warm inner glow and gold tassels.
+ * Glowing vermilion-and-gold lantern garland hung across the top edge of the Sidebar rail.
+ * Framed neatly at the left & right edges so it never covers the brand mark or collapse toggle.
  */
 export function TetLanternLights({ collapsed = false }: { collapsed?: boolean }) {
   const uid = useId();
-  const glowId = `kf-tet-lantern-glow-${uid}`;
-  const bulbs = collapsed ? 2 : 3;
-  const viewBox = collapsed ? "0 0 74 26" : "0 0 240 26";
+  const bodyId = `kf-tet-lantern-body-${uid}`;
+  const auraId = `kf-tet-lantern-aura-${uid}`;
+  const goldId = `kf-tet-lantern-gold-${uid}`;
 
-  const lanternXs = collapsed ? [20, 54] : [42, 120, 198];
-  const wirePath = collapsed ? "M0,4 Q37,14 74,4" : "M0,4 Q40,16 80,10 T160,12 T240,4";
+  const lanterns = collapsed ? COLLAPSED_LANTERNS : EXPANDED_LANTERNS;
+  const viewBox = collapsed ? "0 0 74 32" : "0 0 240 34";
 
   return (
     <svg
       aria-hidden="true"
       viewBox={viewBox}
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[26px] w-full"
+      preserveAspectRatio="xMidYMin meet"
+      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[34px] w-full"
     >
       <defs>
-        <radialGradient id={glowId} cx="50%" cy="42%" r="60%">
-          <stop offset="0%" stopColor="#FFD97A" stopOpacity="0.95" />
-          <stop offset="45%" stopColor="#E8434A" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#B3252E" stopOpacity="0.85" />
+        <radialGradient id={auraId} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#FFD166" stopOpacity="0.42" />
+          <stop offset="55%" stopColor="#E63946" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#E63946" stopOpacity="0" />
         </radialGradient>
+        <radialGradient id={bodyId} cx="46%" cy="38%" r="62%">
+          <stop offset="0%" stopColor="#FFE699" />
+          <stop offset="32%" stopColor="#FF5A4E" />
+          <stop offset="76%" stopColor="#D61F2C" />
+          <stop offset="100%" stopColor="#8A0E18" />
+        </radialGradient>
+        <linearGradient id={goldId} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#F59E0B" />
+          <stop offset="50%" stopColor="#FFE8A3" />
+          <stop offset="100%" stopColor="#D9941A" />
+        </linearGradient>
       </defs>
-      {/* Hanging wire */}
-      <path d={wirePath} fill="none" stroke="rgba(255,201,77,0.2)" strokeWidth="0.8" />
-      {Array.from({ length: bulbs }, (_, i) => {
-        const x = lanternXs[i] ?? 42;
+
+      {/* Graceful golden hanging cords */}
+      {collapsed ? (
+        <path d="M0,2 Q37,11 74,2" fill="none" stroke="rgba(255,209,102,0.34)" strokeWidth="0.85" />
+      ) : (
+        <>
+          <path
+            d="M0,1.5 Q42,13 94,2"
+            fill="none"
+            stroke="rgba(255,209,102,0.36)"
+            strokeWidth="0.85"
+          />
+          <path
+            d="M146,2 Q198,13 240,1.5"
+            fill="none"
+            stroke="rgba(255,209,102,0.36)"
+            strokeWidth="0.85"
+          />
+        </>
+      )}
+
+      {lanterns.map((ln) => {
+        const topCapY = ln.bodyY - ln.ry - 1.1;
+        const botCapY = ln.bodyY + ln.ry - 0.3;
+        const capW = ln.rx * 0.92;
+        const botCapW = ln.rx * 0.72;
         return (
-          // biome-ignore lint/suspicious/noArrayIndexKey: static decorative lanterns, fixed positions
-          <g key={`tet-lantern-${i}`}>
-            {/* Hanger cord */}
-            <line x1={x} y1={8} x2={x} y2={12} stroke="rgba(255,201,77,0.4)" strokeWidth="0.7" />
-            {/* Cap */}
-            <rect
-              x={x - 2.4}
-              y={11}
-              width="4.8"
-              height="1.6"
-              rx="0.6"
-              fill="#FFC94D"
-              opacity="0.85"
+          <g key={ln.id}>
+            {/* Warm outer glow halo */}
+            <circle cx={ln.x} cy={ln.bodyY} r={ln.ry * 2.15} fill={`url(#${auraId})`} />
+            {/* Vertical gold suspension string */}
+            <line
+              x1={ln.x}
+              y1={0}
+              x2={ln.x}
+              y2={topCapY}
+              stroke="rgba(255,209,102,0.58)"
+              strokeWidth="0.75"
             />
-            {/* Lantern body */}
-            <ellipse cx={x} cy={18} rx="4.4" ry="5.2" fill={`url(#${glowId})`} />
-            {/* Ribs */}
-            <path
-              d={`M${x - 4.4},18 Q${x},16.4 ${x + 4.4},18 M${x - 3.6},14.6 Q${x},13.4 ${x + 3.6},14.6 M${x - 3.6},21.4 Q${x},22.6 ${x + 3.6},21.4`}
+            {/* Top gold crown */}
+            <rect
+              x={ln.x - capW / 2}
+              y={topCapY}
+              width={capW}
+              height="1.5"
+              rx="0.55"
+              fill={`url(#${goldId})`}
+            />
+            {/* Vermilion lantern body */}
+            <ellipse
+              cx={ln.x}
+              cy={ln.bodyY}
+              rx={ln.rx}
+              ry={ln.ry}
+              fill={`url(#${bodyId})`}
+              stroke="rgba(255,214,112,0.48)"
+              strokeWidth="0.45"
+            />
+            {/* Metallic gold vertical ribs */}
+            <ellipse
+              cx={ln.x}
+              cy={ln.bodyY}
+              rx={ln.rx * 0.56}
+              ry={ln.ry}
               fill="none"
-              stroke="rgba(115,20,25,0.55)"
-              strokeWidth="0.5"
-            />
-            {/* Gold sheen highlight */}
-            <ellipse cx={x - 1.4} cy={16.4} rx="1.2" ry="1.8" fill="#FFD97A" opacity="0.5" />
-            {/* Bottom cap + tassel */}
-            <rect
-              x={x - 1.8}
-              y={23}
-              width="3.6"
-              height="1.4"
-              rx="0.5"
-              fill="#FFC94D"
-              opacity="0.8"
+              stroke="rgba(255,222,138,0.42)"
+              strokeWidth="0.45"
             />
             <line
-              x1={x}
-              y1={24.4}
-              x2={x}
-              y2={26.6}
-              stroke="#FFC94D"
-              strokeWidth="0.8"
-              opacity="0.75"
+              x1={ln.x}
+              y1={ln.bodyY - ln.ry}
+              x2={ln.x}
+              y2={ln.bodyY + ln.ry}
+              stroke="rgba(255,226,150,0.45)"
+              strokeWidth="0.45"
+            />
+            {/* Inner warm candle core sheen */}
+            <ellipse
+              cx={ln.x - ln.rx * 0.22}
+              cy={ln.bodyY - ln.ry * 0.16}
+              rx={ln.rx * 0.24}
+              ry={ln.ry * 0.36}
+              fill="#FFF3BF"
+              opacity="0.48"
+            />
+            {/* Bottom gold collar */}
+            <rect
+              x={ln.x - botCapW / 2}
+              y={botCapY}
+              width={botCapW}
+              height="1.35"
+              rx="0.5"
+              fill={`url(#${goldId})`}
+            />
+            {/* Golden knot & 3-strand silk tassel */}
+            <circle cx={ln.x} cy={botCapY + 2.0} r="0.8" fill="#FFD166" />
+            <line
+              x1={ln.x}
+              y1={botCapY + 2.6}
+              x2={ln.x}
+              y2={botCapY + 6.6}
+              stroke="#FFD166"
+              strokeWidth="0.7"
+              opacity="0.9"
+            />
+            <line
+              x1={ln.x - 0.9}
+              y1={botCapY + 2.7}
+              x2={ln.x - 1.3}
+              y2={botCapY + 5.9}
+              stroke="#F59E0B"
+              strokeWidth="0.5"
+              opacity="0.78"
+            />
+            <line
+              x1={ln.x + 0.9}
+              y1={botCapY + 2.7}
+              x2={ln.x + 1.3}
+              y2={botCapY + 5.9}
+              stroke="#F59E0B"
+              strokeWidth="0.5"
+              opacity="0.78"
             />
           </g>
         );
@@ -284,8 +390,8 @@ export function TetLanternLights({ collapsed = false }: { collapsed?: boolean })
 }
 
 /**
- * High-craft shaded red-apricot festival cap for the logo corner:
- * crimson silk crown with gold trim band, jade tassel knot, and a tiny gold "Xuân" coin charm.
+ * Shaded crimson-and-gold festival cap for the logo corner:
+ * crimson silk crown with metallic gold trim band and golden coin tassel charm.
  */
 export function TetFestivalCap({ className = "h-6 w-7" }: { className?: string }) {
   const uid = useId();
@@ -302,13 +408,13 @@ export function TetFestivalCap({ className = "h-6 w-7" }: { className?: string }
       <defs>
         <linearGradient id={silkId} x1="12" y1="6" x2="48" y2="38" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FF6B6B" />
-          <stop offset="55%" stopColor="#E8434A" />
-          <stop offset="100%" stopColor="#9E1F26" />
+          <stop offset="55%" stopColor="#E02E38" />
+          <stop offset="100%" stopColor="#8F111A" />
         </linearGradient>
         <linearGradient id={goldId} x1="6" y1="26" x2="46" y2="44" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFE29A" />
-          <stop offset="60%" stopColor="#FFC94D" />
-          <stop offset="100%" stopColor="#C98F1E" />
+          <stop offset="0%" stopColor="#FFF0A8" />
+          <stop offset="55%" stopColor="#FFD166" />
+          <stop offset="100%" stopColor="#C88A19" />
         </linearGradient>
       </defs>
 
@@ -320,8 +426,8 @@ export function TetFestivalCap({ className = "h-6 w-7" }: { className?: string }
       {/* Specular silk highlight */}
       <path
         d="M15 26 C18 15, 26 9.5, 36.5 9.5 C31 11.5, 23.5 17.5, 20.5 27.5 Z"
-        fill="#FFB3B3"
-        opacity="0.3"
+        fill="#FFD6D6"
+        opacity="0.28"
       />
       {/* Gold trim band hugging the corner */}
       <path
@@ -331,23 +437,23 @@ export function TetFestivalCap({ className = "h-6 w-7" }: { className?: string }
       {/* Trim crease */}
       <path
         d="M7.5 37.6 C17.5 34, 32 35.6, 43.8 41.8"
-        stroke="rgba(140,90,10,0.4)"
+        stroke="rgba(128,78,8,0.45)"
         strokeWidth="1.1"
         strokeLinecap="round"
       />
-      {/* Jade knot */}
-      <circle cx="55.5" cy="27.2" r="4.6" fill="#58B08C" />
-      <circle cx="54" cy="25.6" r="1.4" fill="#8FD4B6" opacity="0.85" />
-      {/* Gold coin charm on the knot */}
-      <circle cx="55.5" cy="27.2" r="2.1" fill="#FFC94D" />
-      <rect x="54.7" y="26.4" width="1.6" height="1.6" fill="#9E1F26" rx="0.2" />
+      {/* Golden coin tassel knot */}
+      <circle cx="55.5" cy="27.2" r="4.4" fill="#FFD166" />
+      <circle cx="54.2" cy="25.8" r="1.3" fill="#FFF4C2" opacity="0.88" />
+      <circle cx="55.5" cy="27.2" r="2.1" fill="#E02E38" />
+      <rect x="54.7" y="26.4" width="1.6" height="1.6" fill="#FFD166" rx="0.2" />
     </svg>
   );
 }
 
 /**
- * Golden plum-blossom branch corner spray — the Tet signature. 1:1 fixed corner SVGs so the
- * branch never stretches. Blossoms + buds + thin lacquer branch lines.
+ * Golden apricot-blossom (Hoa Mai Vàng) branch corner spray — the Tết 2027 signature.
+ * 5-petal metallic gold blossoms (#FFF0A8 -> #FFD166 -> #F59E0B) with crimson-orange pistils (#C83228)
+ * and fine warm bronze-gold branches.
  */
 export function TetBlossomCorner({
   compact = false,
@@ -357,7 +463,7 @@ export function TetBlossomCorner({
   corners?: "diagonal" | "top-right";
 }) {
   const uid = useId();
-  const petalGradId = `kf-tet-blossom-${uid}`;
+  const petalGradId = `kf-tet-mai-${uid}`;
   const trSize = compact ? "h-12 w-12" : "h-24 w-24";
   const blSize = compact ? "h-10 w-10" : "h-20 w-20";
 
@@ -367,15 +473,15 @@ export function TetBlossomCorner({
         <ellipse
           key={a}
           cx={cx}
-          cy={cy - r * 0.62}
-          rx={r * 0.42}
-          ry={r * 0.62}
+          cy={cy - r * 0.64}
+          rx={r * 0.44}
+          ry={r * 0.64}
           fill={`url(#${petalGradId})`}
           transform={`rotate(${a} ${cx} ${cy})`}
         />
       ))}
-      <circle cx={cx} cy={cy} r={r * 0.3} fill="#FFC94D" />
-      <circle cx={cx} cy={cy} r={r * 0.14} fill="#B3252E" />
+      <circle cx={cx} cy={cy} r={r * 0.31} fill="#FFF4BD" />
+      <circle cx={cx} cy={cy} r={r * 0.17} fill="#C83228" />
     </g>
   );
 
@@ -391,38 +497,37 @@ export function TetBlossomCorner({
         fill="none"
       >
         <defs>
-          <radialGradient id={petalGradId} cx="50%" cy="35%" r="70%">
-            <stop offset="0%" stopColor="#FFDCE4" />
-            <stop offset="60%" stopColor="#FFB3C1" />
-            <stop offset="100%" stopColor="#F28CA0" />
+          <radialGradient id={petalGradId} cx="50%" cy="32%" r="72%">
+            <stop offset="0%" stopColor="#FFF0A8" />
+            <stop offset="58%" stopColor="#FFD166" />
+            <stop offset="100%" stopColor="#F59E0B" />
+          </radialGradient>
+          <radialGradient id={`${petalGradId}-bg`} cx="94%" cy="6%" r="86%">
+            <stop offset="0%" stopColor="#FFD166" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#FFD166" stopOpacity="0" />
           </radialGradient>
         </defs>
-        {/* Warm corner glow */}
-        <radialGradient id={`${petalGradId}-bg`} cx="94%" cy="6%" r="86%">
-          <stop offset="0%" stopColor="#FFC94D" stopOpacity="0.14" />
-          <stop offset="100%" stopColor="#FFC94D" stopOpacity="0" />
-        </radialGradient>
         <rect width="96" height="96" fill={`url(#${petalGradId}-bg)`} />
-        {/* Lacquer branch */}
-        <g stroke="#7A4A32" strokeLinecap="round" opacity="0.55">
-          <path d="M95 4 L72 20 M80 15 L74 10 M84 12 L88 16" fill="none" strokeWidth="0.9" />
-          <path d="M93 8 L70 34 M78 26 L82 30" fill="none" strokeWidth="0.7" />
+        {/* Fine bronze-gold branch */}
+        <g stroke="#B8863B" strokeLinecap="round" opacity="0.68">
+          <path d="M95 4 L71 21 M80 15 L74 10 M84 12 L88 16" fill="none" strokeWidth="1" />
+          <path d="M93 9 L69 35 M78 26 L82 30" fill="none" strokeWidth="0.8" />
         </g>
-        {/* Blossoms */}
-        {blossom(74, 18, 4.6, 12, "tr-b1")}
-        {blossom(84, 10, 3.4, -20, "tr-b2")}
-        {blossom(70, 34, 3.8, 30, "tr-b3")}
-        {/* Buds */}
-        <g fill="#F28CA0" opacity="0.8">
+        {/* Golden apricot blossoms */}
+        {blossom(74, 18, 4.9, 12, "tr-b1")}
+        {blossom(84, 10, 3.6, -20, "tr-b2")}
+        {blossom(70, 34, 4.0, 30, "tr-b3")}
+        {/* Golden buds */}
+        <g fill="#FFD166" opacity="0.9">
           <circle cx="90" cy="20" r="1.5" />
-          <circle cx="64" cy="26" r="1.2" />
-          <circle cx="88" cy="30" r="1.1" />
+          <circle cx="63" cy="25" r="1.25" />
+          <circle cx="88" cy="30" r="1.15" />
         </g>
-        {/* Scattered petals */}
-        <g fill="#FFB3C1" opacity="0.45">
-          <ellipse cx="82" cy="24" rx="1.4" ry="0.9" transform="rotate(24 82 24)" />
-          <ellipse cx="62" cy="14" rx="1.2" ry="0.8" transform="rotate(-14 62 14)" />
-          <ellipse cx="76" cy="40" rx="1.3" ry="0.85" transform="rotate(40 76 40)" />
+        {/* Scattered golden petals */}
+        <g fill="#FFE8A3" opacity="0.52">
+          <ellipse cx="82" cy="25" rx="1.45" ry="0.9" transform="rotate(24 82 25)" />
+          <ellipse cx="61" cy="14" rx="1.25" ry="0.8" transform="rotate(-14 61 14)" />
+          <ellipse cx="76" cy="41" rx="1.35" ry="0.85" transform="rotate(40 76 41)" />
         </g>
       </svg>
 
@@ -435,18 +540,19 @@ export function TetBlossomCorner({
         >
           <defs>
             <radialGradient id={`${petalGradId}-bg2`} cx="6%" cy="94%" r="82%">
-              <stop offset="0%" stopColor="#FFC94D" stopOpacity="0.12" />
-              <stop offset="100%" stopColor="#FFC94D" stopOpacity="0" />
+              <stop offset="0%" stopColor="#FFD166" stopOpacity="0.15" />
+              <stop offset="100%" stopColor="#FFD166" stopOpacity="0" />
             </radialGradient>
           </defs>
           <rect width="96" height="96" fill={`url(#${petalGradId}-bg2)`} />
-          <g stroke="#7A4A32" strokeLinecap="round" opacity="0.45">
-            <path d="M3 92 L22 78 M14 84 L10 88 M18 81 L22 85" fill="none" strokeWidth="0.8" />
+          <g stroke="#B8863B" strokeLinecap="round" opacity="0.58">
+            <path d="M3 92 L23 77 M14 84 L10 88 M18 81 L22 85" fill="none" strokeWidth="0.9" />
           </g>
-          {blossom(20, 80, 3.6, -10, "bl-b1")}
-          <g fill="#F28CA0" opacity="0.7">
-            <circle cx="10" cy="88" r="1.3" />
-            <circle cx="30" cy="90" r="1.1" />
+          {blossom(21, 79, 3.9, -10, "bl-b1")}
+          {blossom(12, 86, 2.8, 18, "bl-b2")}
+          <g fill="#FFD166" opacity="0.82">
+            <circle cx="29" cy="89" r="1.2" />
+            <circle cx="9" cy="77" r="1.05" />
           </g>
         </svg>
       ) : null}
@@ -455,13 +561,61 @@ export function TetBlossomCorner({
 }
 
 /**
- * Organic, non-repeating golden "confetti drift" — a festive ridge of tiny gold/jade/blossom
- * confetti bits resting along the top edge of any card, modal, composer, or floating widget.
+ * Crisp imperial golden lattice corner brackets (4 corners) for featured frames
+ * such as the Feed Inspector, Desktop Widget, and Tết 2027 Theme Card.
+ */
+export function TetFiligreeCorners({ compact = false }: { compact?: boolean }) {
+  const sizeClass = compact ? "h-4 w-4" : "h-5 w-5";
+  const insetClass = compact ? "inset-1.5" : "inset-2";
+
+  const cornerSvg = (rotClass: string) => (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className={`h-full w-full ${rotClass}`}>
+      <path
+        d="M1.5 18 V1.5 H18"
+        stroke="#FFD166"
+        strokeOpacity="0.52"
+        strokeWidth="1.2"
+        strokeLinecap="square"
+      />
+      <path
+        d="M5 13 V5 H13"
+        stroke="#FFD166"
+        strokeOpacity="0.34"
+        strokeWidth="1"
+        strokeLinecap="square"
+      />
+      <rect
+        x="1.5"
+        y="1.5"
+        width="3.5"
+        height="3.5"
+        stroke="#FFD166"
+        strokeOpacity="0.46"
+        strokeWidth="0.95"
+      />
+    </svg>
+  );
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute ${insetClass} z-[14] overflow-hidden`}
+    >
+      <span className={`absolute left-0 top-0 ${sizeClass}`}>{cornerSvg("")}</span>
+      <span className={`absolute right-0 top-0 ${sizeClass}`}>{cornerSvg("rotate-90")}</span>
+      <span className={`absolute bottom-0 right-0 ${sizeClass}`}>{cornerSvg("rotate-180")}</span>
+      <span className={`absolute bottom-0 left-0 ${sizeClass}`}>{cornerSvg("-rotate-90")}</span>
+    </div>
+  );
+}
+
+/**
+ * Organic, non-repeating golden confetti drift resting along the top edge of featured cards.
  */
 function TetConfettiDriftSvg({
   insetClass,
   svgHeight,
-  opacity = 0.9,
+  opacity = 0.88,
   compact = false,
   seedKey,
 }: {
@@ -477,8 +631,8 @@ function TetConfettiDriftSvg({
   const bits = useMemo(() => {
     const baseSeed = hashSeed(seedKey ?? uid);
     const rand = createMulberry32(baseSeed);
-    const count = compact ? 14 : 26;
-    const colors = ["#FFC94D", "#E8434A", "#FFB3C1", "#58B08C", "#FFD97A"];
+    const count = compact ? 12 : 22;
+    const colors = ["#FFD166", "#FFE8A3", "#F59E0B", "#E63946", "#FFF0A8"];
     const out: {
       x: number;
       y: number;
@@ -490,15 +644,15 @@ function TetConfettiDriftSvg({
     }[] = [];
     for (let i = 0; i < count; i += 1) {
       const x = (i / count) * width + rand() * (width / count) * 0.8;
-      const y = 2.5 + rand() * 4;
+      const y = 2.8 + rand() * 3.6;
       out.push({
         x,
         y,
-        w: 1.4 + rand() * 1.8,
-        h: 0.9 + rand() * 1.1,
+        w: 1.3 + rand() * 1.6,
+        h: 0.85 + rand() * 1.0,
         rot: rand() * 360,
-        color: colors[Math.floor(rand() * colors.length)] ?? "#FFC94D",
-        op: 0.5 + rand() * 0.5,
+        color: colors[Math.floor(rand() * colors.length)] ?? "#FFD166",
+        op: 0.45 + rand() * 0.45,
       });
     }
     return out;
@@ -510,7 +664,7 @@ function TetConfettiDriftSvg({
       aria-hidden="true"
       viewBox={`0 0 ${Math.max(28, width)} ${svgHeight}`}
       style={{
-        top: "-8px",
+        top: "-7px",
         height: `${svgHeight}px`,
         opacity,
       }}
@@ -541,12 +695,6 @@ function useMeasuredWidth(fallbackWidth: number) {
 
   return { ref, width };
 }
-
-// Small indirections to keep the component above readable with a local
-// ResizeObserver width hook (defined locally to avoid cross-file coupling).
-
-const useIdReact = useId;
-const useUid = useId;
 
 function useReactRef() {
   return useRef<SVGSVGElement | null>(null);
@@ -601,13 +749,13 @@ export function TetButtonConfetti({ compact = false }: { compact?: boolean }) {
       <TetConfettiDriftSvg
         insetClass="inset-x-2 w-[calc(100%-16px)]"
         svgHeight={7}
-        opacity={0.92}
+        opacity={0.86}
         compact
       />
     );
   }
   return (
-    <TetConfettiDriftSvg insetClass="inset-x-3 w-[calc(100%-24px)]" svgHeight={8} opacity={0.95} />
+    <TetConfettiDriftSvg insetClass="inset-x-3 w-[calc(100%-24px)]" svgHeight={8} opacity={0.88} />
   );
 }
 
@@ -617,7 +765,7 @@ export function TetButtonConfetti({ compact = false }: { compact?: boolean }) {
 export function TetCardConfetti({
   insetClass = "inset-x-4 w-[calc(100%-32px)]",
   svgHeight = 9,
-  opacity = 0.9,
+  opacity = 0.85,
   seedKey,
 }: {
   insetClass?: string;
@@ -636,7 +784,7 @@ export function TetCardConfetti({
 }
 
 /**
- * Minimal geometric plum-blossom mark drawn in a crisp 1.35px-stroke Lucide craft style.
+ * Crisp 5-petal golden apricot-blossom mark drawn in clean vector style.
  */
 export function TetBlossomMark({ className = "h-3 w-3" }: { className?: string }) {
   return (
@@ -645,16 +793,18 @@ export function TetBlossomMark({ className = "h-3 w-3" }: { className?: string }
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.35"
+      strokeWidth="1.3"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
     >
-      <circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none" />
-      {[0, 60, 120, 180, 240, 300].map((a) => (
+      <circle cx="8" cy="8" r="1.45" fill="currentColor" stroke="none" />
+      {[0, 72, 144, 216, 288].map((a) => (
         <path
           key={a}
-          d="M8 8 C8 5.6, 9.6 4.2, 8 1.8 C6.4 4.2, 8 5.6, 8 8 Z"
+          d="M8 8 C7.3 5.7, 6.2 3.8, 8 1.7 C9.8 3.8, 8.7 5.7, 8 8 Z"
+          fill="currentColor"
+          fillOpacity="0.24"
           transform={`rotate(${a} 8 8)`}
         />
       ))}
@@ -663,58 +813,58 @@ export function TetBlossomMark({ className = "h-3 w-3" }: { className?: string }
 }
 
 /**
- * Whisper-soft background petal rain for the dark chat stream canvas.
+ * Whisper-soft golden apricot petal & dust rain for the crimson chat stream canvas.
  */
 const CHAT_TET_PETALS: readonly TetPetalSpec[] = [
   {
     id: "ct-1",
     left: "12%",
-    size: 2.6,
-    opacity: 0.13,
+    size: 2.5,
+    opacity: 0.12,
     duration: 24,
     delay: -4,
     drift: 9,
-    tint: "#FFC94D",
+    tint: "#FFD166",
   },
   {
     id: "ct-2",
     left: "31%",
-    size: 3,
-    opacity: 0.15,
+    size: 2.9,
+    opacity: 0.13,
     duration: 21,
     delay: -12,
     drift: -8,
-    tint: "#FFB3C1",
+    tint: "#FFE8A3",
   },
   {
     id: "ct-3",
     left: "52%",
-    size: 2.4,
-    opacity: 0.12,
+    size: 2.3,
+    opacity: 0.11,
     duration: 25,
     delay: -7,
     drift: 8,
-    tint: "#FFC94D",
+    tint: "#F59E0B",
   },
   {
     id: "ct-4",
     left: "71%",
-    size: 3.1,
-    opacity: 0.15,
+    size: 3.0,
+    opacity: 0.13,
     duration: 20,
     delay: -16,
     drift: -9,
-    tint: "#FFB3C1",
+    tint: "#FFD166",
   },
   {
     id: "ct-5",
     left: "89%",
-    size: 2.5,
-    opacity: 0.13,
+    size: 2.4,
+    opacity: 0.12,
     duration: 23,
     delay: -9,
     drift: 8,
-    tint: "#FFC94D",
+    tint: "#FFE8A3",
   },
 ];
 
@@ -743,8 +893,8 @@ export function TetAmbientPetals() {
 }
 
 /**
- * Warm gold-glow corner sheen tucked strictly into the 4 corners of the Desktop Widget,
- * leaving the central 85% photo completely crisp and unobstructed.
+ * Crisp metallic-gold corner glow + delicate golden corner filigree tucked strictly into
+ * the 4 corners of the Desktop Widget, leaving the central 85% photo completely unobstructed.
  */
 export function TetWidgetCornerGlow() {
   const uid = useId();
@@ -761,81 +911,160 @@ export function TetWidgetCornerGlow() {
       className="pointer-events-none absolute inset-0 z-[16] h-full w-full rounded-[inherit]"
     >
       <defs>
-        <radialGradient id={tlId} cx="4%" cy="4%" r="22%">
-          <stop offset="0%" stopColor="#FFD97A" stopOpacity="0.26" />
-          <stop offset="55%" stopColor="#FFC94D" stopOpacity="0.07" />
-          <stop offset="100%" stopColor="#FFC94D" stopOpacity="0" />
+        <radialGradient id={tlId} cx="3%" cy="3%" r="24%">
+          <stop offset="0%" stopColor="#FFE28A" stopOpacity="0.32" />
+          <stop offset="55%" stopColor="#FFD166" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="#FFD166" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={trId} cx="96%" cy="4%" r="24%">
-          <stop offset="0%" stopColor="#FFD97A" stopOpacity="0.3" />
-          <stop offset="55%" stopColor="#FFC94D" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="#FFC94D" stopOpacity="0" />
+        <radialGradient id={trId} cx="97%" cy="3%" r="24%">
+          <stop offset="0%" stopColor="#FFE28A" stopOpacity="0.34" />
+          <stop offset="55%" stopColor="#FFD166" stopOpacity="0.09" />
+          <stop offset="100%" stopColor="#FFD166" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={blId} cx="4%" cy="96%" r="22%">
-          <stop offset="0%" stopColor="#FFD97A" stopOpacity="0.22" />
-          <stop offset="55%" stopColor="#FFC94D" stopOpacity="0.06" />
-          <stop offset="100%" stopColor="#FFC94D" stopOpacity="0" />
+        <radialGradient id={blId} cx="3%" cy="97%" r="22%">
+          <stop offset="0%" stopColor="#FFE28A" stopOpacity="0.26" />
+          <stop offset="55%" stopColor="#FFD166" stopOpacity="0.07" />
+          <stop offset="100%" stopColor="#FFD166" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={brId} cx="96%" cy="96%" r="20%">
-          <stop offset="0%" stopColor="#FFD97A" stopOpacity="0.2" />
-          <stop offset="55%" stopColor="#FFC94D" stopOpacity="0.05" />
-          <stop offset="100%" stopColor="#FFC94D" stopOpacity="0" />
+        <radialGradient id={brId} cx="97%" cy="97%" r="22%">
+          <stop offset="0%" stopColor="#FFE28A" stopOpacity="0.26" />
+          <stop offset="55%" stopColor="#FFD166" stopOpacity="0.07" />
+          <stop offset="100%" stopColor="#FFD166" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect width="320" height="320" fill={`url(#${tlId})`} />
       <rect width="320" height="320" fill={`url(#${trId})`} />
       <rect width="320" height="320" fill={`url(#${blId})`} />
       <rect width="320" height="320" fill={`url(#${brId})`} />
-      {/* Scattered gold confetti specks in corners */}
-      <g fill="#FFC94D" opacity="0.5">
-        <circle cx="298" cy="18" r="1.1" />
-        <circle cx="305" cy="28" r="0.8" />
-        <circle cx="288" cy="24" r="0.7" />
-        <circle cx="22" cy="18" r="0.9" />
-        <circle cx="15" cy="27" r="0.7" />
-        <circle cx="18" cy="300" r="0.95" />
-        <circle cx="28" cy="306" r="0.7" />
-        <circle cx="301" cy="301" r="0.8" />
+
+      {/* Crisp imperial gold corner filigree brackets */}
+      <g stroke="#FFD166" strokeOpacity="0.55" strokeWidth="1.2" fill="none">
+        <path d="M9 34 V9 H34" />
+        <path d="M14 26 V14 H26" strokeOpacity="0.34" strokeWidth="0.9" />
+        <path d="M286 9 H311 V34" />
+        <path d="M294 14 H306 V26" strokeOpacity="0.34" strokeWidth="0.9" />
+        <path d="M9 286 V311 H34" />
+        <path d="M14 294 V306 H26" strokeOpacity="0.34" strokeWidth="0.9" />
+        <path d="M286 311 H311 V286" />
+        <path d="M294 306 H306 V294" strokeOpacity="0.34" strokeWidth="0.9" />
       </g>
-      <g fill="#FFB3C1" opacity="0.4">
-        <ellipse cx="292" cy="34" rx="1.3" ry="0.8" transform="rotate(28 292 34)" />
-        <ellipse cx="26" cy="34" rx="1.2" ry="0.75" transform="rotate(-18 26 34)" />
-        <ellipse cx="34" cy="296" rx="1.25" ry="0.8" transform="rotate(36 34 296)" />
+
+      {/* Scattered gold-dust & golden apricot petals in corners */}
+      <g fill="#FFD166" opacity="0.62">
+        <circle cx="296" cy="20" r="1.15" />
+        <circle cx="304" cy="30" r="0.85" />
+        <circle cx="286" cy="24" r="0.75" />
+        <circle cx="24" cy="20" r="1.0" />
+        <circle cx="16" cy="29" r="0.75" />
+        <circle cx="20" cy="298" r="1.0" />
+        <circle cx="30" cy="304" r="0.75" />
+        <circle cx="299" cy="299" r="0.9" />
+      </g>
+      <g fill="#FFE8A3" opacity="0.5">
+        <ellipse cx="290" cy="34" rx="1.35" ry="0.8" transform="rotate(28 290 34)" />
+        <ellipse cx="28" cy="34" rx="1.25" ry="0.75" transform="rotate(-18 28 34)" />
+        <ellipse cx="34" cy="294" rx="1.3" ry="0.8" transform="rotate(36 34 294)" />
       </g>
     </svg>
   );
 }
 
 /**
- * Razor-thin warm lantern-light garland tucked inside the top dark vignette of the Widget.
+ * Mini glowing red-and-gold lantern garland hung along the top edge of the Desktop Widget.
  */
-const WIDGET_TET_BULBS = [
-  { id: "wt1", x: 38, y: 12, color: "#E8434A" },
-  { id: "wt2", x: 96, y: 16, color: "#FFC94D" },
-  { id: "wt3", x: 160, y: 14, color: "#E8434A" },
-  { id: "wt4", x: 224, y: 16, color: "#FFC94D" },
-  { id: "wt5", x: 282, y: 12, color: "#E8434A" },
+const WIDGET_TET_LANTERNS = [
+  { id: "wt1", x: 38, y: 13.5, rx: 4.1, ry: 4.6 },
+  { id: "wt2", x: 96, y: 16.5, rx: 3.8, ry: 4.3 },
+  { id: "wt3", x: 160, y: 14.5, rx: 4.2, ry: 4.8 },
+  { id: "wt4", x: 224, y: 16.5, rx: 3.8, ry: 4.3 },
+  { id: "wt5", x: 282, y: 13.5, rx: 4.1, ry: 4.6 },
 ] as const;
 
 export function TetWidgetLights() {
+  const uid = useId();
+  const bodyId = `kf-wt-ln-body-${uid}`;
+  const glowId = `kf-wt-ln-glow-${uid}`;
+
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 320 24"
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-x-0 top-0 z-[15] h-6 w-full opacity-90"
+      viewBox="0 0 320 30"
+      preserveAspectRatio="xMidYMin meet"
+      className="pointer-events-none absolute inset-x-0 top-0 z-[15] h-7 w-full opacity-95"
     >
+      <defs>
+        <radialGradient id={glowId} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#FFD166" stopOpacity="0.45" />
+          <stop offset="55%" stopColor="#E63946" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#E63946" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={bodyId} cx="45%" cy="38%" r="62%">
+          <stop offset="0%" stopColor="#FFE8A3" />
+          <stop offset="35%" stopColor="#FF594D" />
+          <stop offset="80%" stopColor="#D61F2C" />
+          <stop offset="100%" stopColor="#8A0E18" />
+        </radialGradient>
+      </defs>
       <path
-        d="M8,3 Q84,18 160,10 T312,3"
+        d="M6,2.5 Q82,16 160,9.5 T314,2.5"
         fill="none"
-        stroke="rgba(255,201,77,0.18)"
+        stroke="rgba(255,209,102,0.34)"
         strokeWidth="0.9"
       />
-      {WIDGET_TET_BULBS.map((b) => (
+      {WIDGET_TET_LANTERNS.map((b) => (
         <g key={b.id}>
-          <circle cx={b.x} cy={b.y} r="6.5" fill={b.color} opacity="0.22" />
-          <ellipse cx={b.x} cy={b.y} rx="2" ry="2.6" fill={b.color} opacity="0.94" />
-          <circle cx={b.x - 0.5} cy={b.y - 0.8} r="0.6" fill="#FFD97A" opacity="0.9" />
+          <circle cx={b.x} cy={b.y} r={b.ry * 2.2} fill={`url(#${glowId})`} />
+          <line
+            x1={b.x}
+            y1={b.y - b.ry - 4}
+            x2={b.x}
+            y2={b.y - b.ry}
+            stroke="rgba(255,209,102,0.55)"
+            strokeWidth="0.65"
+          />
+          <rect
+            x={b.x - b.rx * 0.48}
+            y={b.y - b.ry - 0.9}
+            width={b.rx * 0.96}
+            height="1.15"
+            rx="0.4"
+            fill="#FFD166"
+          />
+          <ellipse
+            cx={b.x}
+            cy={b.y}
+            rx={b.rx}
+            ry={b.ry}
+            fill={`url(#${bodyId})`}
+            stroke="rgba(255,214,112,0.45)"
+            strokeWidth="0.4"
+          />
+          <ellipse
+            cx={b.x}
+            cy={b.y}
+            rx={b.rx * 0.52}
+            ry={b.ry}
+            fill="none"
+            stroke="rgba(255,224,142,0.38)"
+            strokeWidth="0.38"
+          />
+          <rect
+            x={b.x - b.rx * 0.38}
+            y={b.y + b.ry - 0.25}
+            width={b.rx * 0.76}
+            height="1.0"
+            rx="0.35"
+            fill="#FFD166"
+          />
+          <line
+            x1={b.x}
+            y1={b.y + b.ry + 0.8}
+            x2={b.x}
+            y2={b.y + b.ry + 4.2}
+            stroke="#FFD166"
+            strokeWidth="0.65"
+            opacity="0.88"
+          />
         </g>
       ))}
     </svg>
@@ -846,7 +1075,7 @@ export function TetWidgetLights() {
  * Curated 1-click Tet gradient swatches for Studio custom captions when the Tet theme is active.
  */
 export const TET_STUDIO_GRADIENTS = [
-  { id: "lacquer", label: "Đỏ Sơn Xuân", icon: "🏮", colors: ["#8E1F26", "#3D0D10"] as const },
-  { id: "apricot", label: "Vàng Mai", icon: "🌼", colors: ["#C98F1E", "#5C3E0E"] as const },
+  { id: "lacquer", label: "Đỏ Sơn Xuân", icon: "🏮", colors: ["#9E1422", "#3F0D18"] as const },
+  { id: "apricot", label: "Vàng Mai", icon: "🌼", colors: ["#D9941A", "#5E3A08"] as const },
   { id: "jade", label: "Xanh Ngọc Xuân", icon: "🍀", colors: ["#2E7D5F", "#0F2E22"] as const },
 ] as const;

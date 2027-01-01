@@ -106,7 +106,6 @@ type SettingsUpdatedEvent =
   | AppSettings;
 
 const SETTINGS_STORAGE_KEY = "keepframe_settings_v1";
-const NY2027_THEME_MIGRATION_KEY = "keepframe_ny2027_theme_v1";
 /** Cap moments sent over Tauri IPC to the floating widget (keeps JSON sync payloads tiny). */
 const WIDGET_IPC_MOMENT_LIMIT = 30;
 const WAKE_SYNC_THRESHOLD_MS = 20_000;
@@ -117,7 +116,7 @@ function normalizeAppTheme(raw: unknown): AppThemePreset {
   if (raw === "obsidian" || raw === "graphite" || raw === "midnight" || raw === "tet") {
     return raw;
   }
-  return "tet";
+  return "obsidian";
 }
 
 function normalizeWidgetSize(raw: unknown): WidgetSizePreset {
@@ -152,7 +151,6 @@ function normalizePinnedMap(raw: unknown): Record<string, string | null> {
 
 function loadInitialSettings(): AppSettings {
   try {
-    const migratedNy2027 = localStorage.getItem(NY2027_THEME_MIGRATION_KEY) === "1";
     const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<AppSettings>;
@@ -162,7 +160,7 @@ function loadInitialSettings(): AppSettings {
           ? "floating"
           : "desktop";
       const feedLayout: FeedLayoutMode = parsed.feedLayout === "gallery" ? "gallery" : "split";
-      const appTheme: AppThemePreset = migratedNy2027 ? normalizeAppTheme(parsed.appTheme) : "tet";
+      const appTheme: AppThemePreset = normalizeAppTheme(parsed.appTheme);
       const nextSettings: AppSettings = {
         pollIntervalSec: typeof parsed.pollIntervalSec === "number" ? parsed.pollIntervalSec : 45,
         notificationsEnabled: parsed.notificationsEnabled ?? true,
@@ -186,15 +184,16 @@ function loadInitialSettings(): AppSettings {
         appTheme,
         sidebarCollapsed: parsed.sidebarCollapsed ?? false,
       };
-      if (!migratedNy2027) {
-        localStorage.setItem(NY2027_THEME_MIGRATION_KEY, "1");
-        localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(nextSettings));
+      if (typeof document !== "undefined") {
+        document.documentElement.dataset.theme = appTheme;
       }
       return nextSettings;
     }
-    localStorage.setItem(NY2027_THEME_MIGRATION_KEY, "1");
   } catch {
     // ignore
+  }
+  if (typeof document !== "undefined") {
+    document.documentElement.dataset.theme = "obsidian";
   }
   return {
     pollIntervalSec: 45,
@@ -212,7 +211,7 @@ function loadInitialSettings(): AppSettings {
     ghostMode: false,
     openWidgetOnStart: false,
     feedLayout: "split",
-    appTheme: "tet",
+    appTheme: "obsidian",
     sidebarCollapsed: false,
   };
 }

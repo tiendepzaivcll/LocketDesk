@@ -2,6 +2,7 @@ import { Check, ChevronUp, LogOut, Plus, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocket } from "../lib/client-context.tsx";
 import { sanitizeTrustedMediaUrl } from "../lib/media-utils.ts";
+import { TetBlossomCorner } from "./TetDecorations.tsx";
 
 export function AccountSwitcher({ collapsed = false }: { collapsed?: boolean }) {
   const {
@@ -12,8 +13,10 @@ export function AccountSwitcher({ collapsed = false }: { collapsed?: boolean }) 
     switchAccount,
     removeAccount,
     setAddAccountOpen,
+    settings,
     logout,
   } = useLocket();
+  const isTet = settings.appTheme === "tet";
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -51,6 +54,7 @@ export function AccountSwitcher({ collapsed = false }: { collapsed?: boolean }) 
             collapsed ? "bottom-0 left-[calc(100%+10px)] w-64" : "inset-x-0 bottom-[calc(100%+8px)]"
           }`}
         >
+          {isTet ? <TetBlossomCorner compact /> : null}
           <div className="flex items-center justify-between px-2 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
             <span>Tài khoản ({accountCount})</span>
             {switchingAccount ? (
@@ -179,7 +183,9 @@ export function AccountSwitcher({ collapsed = false }: { collapsed?: boolean }) 
         } ${
           open
             ? "border-[var(--border-amber)] bg-[var(--bg-hover)]"
-            : "border-transparent bg-[var(--bg-elevated)] hover:border-[var(--border-strong)]"
+            : isTet
+              ? "border-[var(--border-strong)] bg-[var(--bg-panel)]/90 hover:border-[var(--border-amber)] hover:bg-[var(--bg-elevated)]"
+              : "border-transparent bg-[var(--bg-elevated)] hover:border-[var(--border-strong)]"
         }`}
       >
         <span className="relative shrink-0">

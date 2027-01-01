@@ -34,6 +34,11 @@ body,
   color: var(--text-primary);
 }
 
+[data-theme="tet"] ::selection {
+  background-color: rgba(255, 209, 102, 0.28);
+  color: var(--text-primary);
+}
+
 /* Widget route needs a truly transparent root background */
 html.is-widget-route,
 html.is-widget-route body,
@@ -221,14 +226,17 @@ html.kf-anim-paused .kf-aperture-pulse {
   animation-iteration-count: infinite;
 }
 
-/* Warm apricot-gold aura on elevated surfaces & modals in Tet mode */
+/* Imperial crimson lacquer & metallic gold rim on elevated surfaces & modals in Tet mode */
 [data-theme="tet"] .kf-surface {
-  box-shadow: inset 0 1px 0 rgba(255, 236, 205, 0.13), 0 12px 30px -14px rgba(10, 3, 4, 0.8);
+  border-color: rgba(255, 209, 102, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 185, 0.16), 0 0 0 1px rgba(255, 209, 102, 0.04), 0 14px
+    32px -14px rgba(12, 1, 4, 0.82);
 }
 
 [data-theme="tet"] .kf-floating {
-  border-color: rgba(255, 201, 77, 0.26);
-  box-shadow: inset 0 1px 0 rgba(255, 240, 214, 0.17), 0 28px 64px -16px rgba(8, 2, 3, 0.9);
+  border-color: rgba(255, 209, 102, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 242, 198, 0.22), 0 0 26px rgba(255, 209, 102, 0.08), 0 28px
+    64px -16px rgba(8, 1, 3, 0.92);
 }
 
 /* Hide scrollbars cleanly for horizontal friend/filmstrip rails */

@@ -785,7 +785,7 @@ export function StudioView({ onPosted }: { onPosted: () => void }) {
               draft
                 ? "border-[var(--border-strong)]"
                 : isTet
-                  ? "border-dashed border-[rgba(255,201,77,0.28)]"
+                  ? "border-dashed border-[rgba(255,209,102,0.38)]"
                   : "border-dashed border-[var(--border-strong)]"
             } ${
               draft?.kind === "image" && canPanImage
@@ -1116,7 +1116,7 @@ export function StudioView({ onPosted }: { onPosted: () => void }) {
               <span>{compressState.label}</span>
               <span className="font-mono-code tabular-nums">{compressState.percent}%</span>
             </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-black/40">
+            <div className="h-1.5 overflow-hidden rounded-full bg-[var(--bg-input)]">
               <div
                 className="h-full bg-[var(--accent-amber)] transition-all"
                 style={{ width: `${compressState.percent}%` }}
@@ -1233,7 +1233,9 @@ export function StudioView({ onPosted }: { onPosted: () => void }) {
                           onClick={() => setReviewStars(star)}
                           aria-label={`Chọn ${star} sao`}
                           className={`text-lg leading-none transition hover:scale-110 ${
-                            star <= reviewStars ? "text-[var(--accent-amber)]" : "text-white/25"
+                            star <= reviewStars
+                              ? "text-[var(--accent-amber)]"
+                              : "text-[var(--text-muted)]/40"
                           }`}
                         >
                           ★
@@ -1309,7 +1311,7 @@ export function StudioView({ onPosted }: { onPosted: () => void }) {
               {isTet ? (
                 <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--border-hairline)] pt-2.5">
                   <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--text-muted)]">
-                    <TetBlossomMark className="h-3 w-3 text-[#ffe9b3]/80" />
+                    <TetBlossomMark className="h-3 w-3 text-[var(--accent-amber)]" />
                     <span>Phối màu Năm Mới 2027:</span>
                   </span>
                   {TET_STUDIO_GRADIENTS.map((g) => (
@@ -1374,7 +1376,7 @@ export function StudioView({ onPosted }: { onPosted: () => void }) {
                   const bg =
                     preset.colors.length >= 2
                       ? `linear-gradient(135deg, ${preset.colors[0]}, ${preset.colors[1]})`
-                      : "#1b1b22";
+                      : "var(--bg-elevated)";
                   return (
                     <button
                       key={preset.key}

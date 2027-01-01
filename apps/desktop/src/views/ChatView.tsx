@@ -528,7 +528,7 @@ export function ChatView({
       <aside className="flex min-h-0 max-h-56 flex-col overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] md:max-h-none md:border-b-0 md:border-r">
         <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-3">
           <span className="inline-flex items-center gap-1.5 font-display text-sm font-semibold">
-            {isTet ? <TetBlossomMark className="h-3.5 w-3.5 text-[#ffe9b3]/80" /> : null}
+            {isTet ? <TetBlossomMark className="h-3.5 w-3.5 text-[var(--accent-amber)]" /> : null}
             <span>Hội thoại ({conversations.length})</span>
           </span>
           <button
@@ -547,7 +547,13 @@ export function ChatView({
         </div>
 
         <div className="border-b border-[var(--border-hairline)] px-3 py-2">
-          <div className="flex items-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5">
+          <div
+            className={`flex items-center gap-2 rounded-xl border px-2.5 py-1.5 ${
+              isTet
+                ? "border-[var(--border-strong)] bg-[var(--bg-input)]"
+                : "border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
+            }`}
+          >
             <Search className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
             <input
               type="search"
@@ -572,8 +578,10 @@ export function ChatView({
                 }}
                 className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition ${
                   active
-                    ? "bg-[var(--accent-amber-soft)] border border-[var(--border-amber)]"
-                    : "hover:bg-[var(--bg-elevated)] border border-transparent"
+                    ? isTet
+                      ? "border border-[var(--border-amber)] bg-[linear-gradient(90deg,rgba(255,209,102,0.22)_0%,rgba(255,209,102,0.08)_100%)] shadow-[0_0_16px_rgba(255,209,102,0.12),inset_0_1px_0_rgba(255,244,208,0.18)]"
+                      : "border border-[var(--border-amber)] bg-[var(--accent-amber-soft)]"
+                    : "border border-transparent hover:bg-[var(--bg-elevated)]"
                 }`}
               >
                 {sanitizeTrustedMediaUrl(conv.peerProfile?.profilePictureUrl) ? (
@@ -632,8 +640,10 @@ export function ChatView({
                     }}
                     className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition ${
                       selected
-                        ? "bg-[var(--accent-amber-soft)] border border-[var(--border-amber)]"
-                        : "hover:bg-[var(--bg-elevated)] border border-transparent"
+                        ? isTet
+                          ? "border border-[var(--border-amber)] bg-[linear-gradient(90deg,rgba(255,209,102,0.22)_0%,rgba(255,209,102,0.08)_100%)]"
+                          : "border border-[var(--border-amber)] bg-[var(--accent-amber-soft)]"
+                        : "border border-transparent hover:bg-[var(--bg-elevated)]"
                     }`}
                   >
                     {sanitizeTrustedMediaUrl(friend.profile?.profilePictureUrl) ? (
@@ -668,6 +678,7 @@ export function ChatView({
 
       {/* Right Chat Stream */}
       <div className="relative flex min-h-0 flex-col overflow-hidden bg-[var(--bg-canvas)]">
+        {isTet ? <TetBlossomCorner /> : null}
         {isTet && isActive ? <TetAmbientPetals /> : null}
         <div className="relative z-10 flex shrink-0 items-center justify-between overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/96 px-5 py-3">
           {isTet ? <TetBlossomCorner compact corners="top-right" /> : null}
@@ -678,7 +689,7 @@ export function ChatView({
                 alt={peerDisplayName}
                 referrerPolicy="no-referrer"
                 className={`h-8 w-8 shrink-0 rounded-full border object-cover ${
-                  isTet ? "border-[rgba(255,201,77,0.34)]" : "border-[var(--border-hairline)]"
+                  isTet ? "border-[rgba(255,209,102,0.45)]" : "border-[var(--border-hairline)]"
                 }`}
               />
             ) : activePeerUid ? (
@@ -796,12 +807,12 @@ export function ChatView({
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-[11px] font-medium tabular-nums ${
                           isTet
-                            ? "border-[rgba(255,201,77,0.2)] bg-[var(--bg-surface)]/90 text-[#ffe9b3]"
+                            ? "border-[rgba(255,209,102,0.32)] bg-[var(--bg-elevated)]/92 text-[var(--accent-amber)]"
                             : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)]"
                         }`}
                       >
                         {isTet ? (
-                          <TetBlossomMark className="h-2.5 w-2.5 text-[#ffd97a]/80" />
+                          <TetBlossomMark className="h-2.5 w-2.5 text-[var(--accent-amber)]" />
                         ) : null}
                         <span>{formatChatDayDivider(msg.createdAt)}</span>
                       </span>
@@ -814,8 +825,12 @@ export function ChatView({
                         isOptimistic ? "opacity-70" : "opacity-100"
                       } ${
                         msg.isMe
-                          ? "bg-[var(--accent-amber)] font-medium text-[var(--accent-ink)]"
-                          : "border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
+                          ? isTet
+                            ? "bg-[linear-gradient(135deg,#FFE28A_0%,#FFD166_55%,#F2B84B_100%)] font-semibold text-[#1F060A] shadow-[0_6px_18px_rgba(255,209,102,0.18)]"
+                            : "bg-[var(--accent-amber)] font-medium text-[var(--accent-ink)]"
+                          : isTet
+                            ? "border border-[rgba(255,209,102,0.26)] bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[0_4px_14px_rgba(12,1,4,0.45)]"
+                            : "border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
                       }`}
                     >
                       {safeThumb ? (
@@ -923,7 +938,7 @@ export function ChatView({
               placeholder={activePeerUid ? `Nhắn cho ${peerDisplayName}...` : "Chọn hội thoại..."}
               className={`min-w-0 flex-1 rounded-xl border bg-[var(--bg-input)] px-3.5 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-amber)] focus:outline-none ${
                 isTet
-                  ? "border-[rgba(255,201,77,0.24)] shadow-[inset_0_1px_0_rgba(255,232,214,0.12)]"
+                  ? "border-[rgba(255,209,102,0.34)] shadow-[inset_0_1px_0_rgba(255,236,185,0.1)]"
                   : "border-[var(--border-strong)]"
               }`}
             />
@@ -932,7 +947,11 @@ export function ChatView({
             type="submit"
             aria-label="Gửi tin nhắn"
             disabled={!activePeerUid || !draftText.trim()}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-amber)] px-4 py-2 text-xs font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-amber-hover)] disabled:cursor-not-allowed disabled:bg-[var(--bg-elevated)] disabled:text-[var(--text-muted)]"
+            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:bg-[var(--bg-elevated)] disabled:text-[var(--text-muted)] disabled:shadow-none ${
+              isTet
+                ? "bg-[linear-gradient(180deg,#FFE28A_0%,#FFD166_100%)] text-[#1F060A] shadow-[0_4px_14px_rgba(255,209,102,0.22)] hover:brightness-105"
+                : "bg-[var(--accent-amber)] text-[var(--accent-ink)] hover:bg-[var(--accent-amber-hover)]"
+            }`}
           >
             <Send className="h-3.5 w-3.5" />
             <span>Gửi</span>
@@ -958,7 +977,7 @@ export function ChatView({
               type="button"
               onClick={() => setPreviewImageUrl(null)}
               aria-label="Đóng ảnh"
-              className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[var(--bg-surface)] text-white shadow-lg hover:border-[var(--accent-amber)]"
+              className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-lg hover:border-[var(--accent-amber)]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -966,7 +985,7 @@ export function ChatView({
               src={sanitizeTrustedMediaUrl(previewImageUrl) ?? ""}
               alt="Moment phóng to"
               referrerPolicy="no-referrer"
-              className="max-h-[85vh] max-w-[85vw] rounded-2xl border border-white/15 object-contain shadow-2xl"
+              className="max-h-[85vh] max-w-[85vw] rounded-2xl border border-[var(--border-strong)] object-contain shadow-2xl"
               loading="lazy"
               decoding="async"
             />

@@ -43,6 +43,7 @@ import {
   TetBlossomCorner,
   TetBlossomMark,
   TetCardConfetti,
+  TetFiligreeCorners,
 } from "../components/TetDecorations.tsx";
 import { useToast } from "../components/ToastProvider.tsx";
 import { type FeedLayoutMode, useLocket } from "../lib/client-context.tsx";
@@ -227,7 +228,7 @@ function MomentMediaFrame({
 
   const frame = (
     <div
-      className={`relative z-10 mx-auto aspect-square w-full ${maxWidthClass} overflow-hidden rounded-[var(--radius-frame)] bg-black ring-1 ring-white/15 shadow-[0_22px_54px_rgba(0,0,0,0.68)]`}
+      className={`relative z-10 mx-auto aspect-square w-full ${maxWidthClass} overflow-hidden rounded-[var(--radius-frame)] bg-[var(--bg-media-stage)] ring-1 ring-[var(--border-strong)] shadow-[0_22px_54px_rgba(0,0,0,0.68)]`}
     >
       {safeVideoUrl ? (
         <video
@@ -366,7 +367,7 @@ function MomentMediaFrame({
   }
 
   return (
-    <div className="relative flex w-full items-center justify-center overflow-hidden rounded-2xl bg-[#070709] p-3.5 sm:p-5 lg:h-full">
+    <div className="relative flex w-full items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-media-stage)] p-3.5 sm:p-5 lg:h-full">
       {backdropUrl ? (
         <SmartMediaImage
           src={backdropUrl}
@@ -378,7 +379,7 @@ function MomentMediaFrame({
       ) : null}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_32%,rgba(7,7,9,0.78)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_32%,var(--media-vignette)_100%)]"
       />
       {frame}
     </div>
@@ -700,8 +701,8 @@ function MomentDetailPanel({
                   aria-label={`Thả cảm xúc ${emoji}`}
                   className={`flex ${compact ? "h-9 text-base" : "h-10 text-lg"} items-center justify-center rounded-xl border transition active:scale-95 ${
                     selected
-                      ? "border-[var(--border-amber)] bg-[var(--accent-amber-soft)] shadow-[0_0_0_1px_rgba(255,184,0,0.35)]"
-                      : "border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)]"
+                      ? "border-[var(--border-amber)] bg-[var(--accent-amber-soft)] shadow-[0_0_0_1px_rgba(255,209,102,0.38)]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:-translate-y-0.5 hover:border-[var(--border-amber)] hover:bg-[var(--bg-hover)]"
                   }`}
                 >
                   {emoji}
@@ -1343,7 +1344,9 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
                 className={`flex h-full w-full items-center justify-center rounded-full transition ${
                   selectedFriendUid === null
                     ? "bg-[var(--accent-amber)] text-[var(--accent-ink)] ring-2 ring-[var(--accent-amber)] ring-offset-2 ring-offset-[var(--bg-canvas)] shadow-[0_6px_18px_rgba(255,184,0,0.22)]"
-                    : "bg-[var(--bg-elevated)] text-[var(--text-secondary)] ring-1 ring-white/12 ring-offset-2 ring-offset-[var(--bg-canvas)] group-hover:text-[var(--text-primary)] group-hover:ring-white/30"
+                    : isTet
+                      ? "bg-[var(--bg-elevated)] text-[var(--text-secondary)] ring-1 ring-[rgba(255,209,102,0.34)] ring-offset-2 ring-offset-[var(--bg-canvas)] group-hover:text-[var(--text-primary)] group-hover:ring-[var(--accent-amber)]"
+                      : "bg-[var(--bg-elevated)] text-[var(--text-secondary)] ring-1 ring-white/12 ring-offset-2 ring-offset-[var(--bg-canvas)] group-hover:text-[var(--text-primary)] group-hover:ring-white/30"
                 }`}
               >
                 <Users className="h-[18px] w-[18px]" />
@@ -1380,7 +1383,9 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
                       className={`flex h-11 w-11 items-center justify-center overflow-hidden rounded-full transition duration-150 group-hover:scale-105 ${
                         active
                           ? "ring-2 ring-[var(--accent-amber)] ring-offset-2 ring-offset-[var(--bg-canvas)]"
-                          : "ring-1 ring-white/14 ring-offset-2 ring-offset-[var(--bg-canvas)] group-hover:ring-white/35"
+                          : isTet
+                            ? "ring-1 ring-[rgba(255,209,102,0.36)] ring-offset-2 ring-offset-[var(--bg-canvas)] group-hover:ring-[var(--accent-amber)]"
+                            : "ring-1 ring-white/14 ring-offset-2 ring-offset-[var(--bg-canvas)] group-hover:ring-white/35"
                       }`}
                     >
                       {safeSelfAvatar ? (
@@ -1430,8 +1435,12 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
                     active
                       ? "ring-2 ring-[var(--accent-amber)] ring-offset-2 ring-offset-[var(--bg-canvas)]"
                       : hasRecent
-                        ? "ring-[1.5px] ring-[var(--accent-amber)]/85 ring-offset-2 ring-offset-[var(--bg-canvas)]"
-                        : "ring-1 ring-white/12 ring-offset-2 ring-offset-[var(--bg-canvas)] group-hover:ring-white/30"
+                        ? isTet
+                          ? "ring-2 ring-[var(--accent-amber)]/90 ring-offset-2 ring-offset-[var(--bg-canvas)] shadow-[0_0_12px_rgba(255,209,102,0.2)]"
+                          : "ring-[1.5px] ring-[var(--accent-amber)]/85 ring-offset-2 ring-offset-[var(--bg-canvas)]"
+                        : isTet
+                          ? "ring-1 ring-[rgba(255,209,102,0.28)] ring-offset-2 ring-offset-[var(--bg-canvas)] group-hover:ring-[rgba(255,209,102,0.62)]"
+                          : "ring-1 ring-white/12 ring-offset-2 ring-offset-[var(--bg-canvas)] group-hover:ring-white/30"
                   }`}
                 >
                   {safeFriendAvatar ? (
@@ -1472,7 +1481,7 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
               type="button"
               onClick={() => scrollFilterBy(-320)}
               aria-label="Cuộn danh sách bạn bè sang trái"
-              className="pointer-events-auto absolute left-0.5 top-[28px] flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[var(--bg-floating)]/96 text-[var(--text-primary)] opacity-90 shadow-lg transition hover:scale-105 hover:border-[var(--border-amber)] hover:text-[var(--accent-amber)] hover:opacity-100"
+              className="pointer-events-auto absolute left-0.5 top-[28px] flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-floating)]/96 text-[var(--text-primary)] opacity-90 shadow-lg transition hover:scale-105 hover:border-[var(--border-amber)] hover:text-[var(--accent-amber)] hover:opacity-100"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -1486,7 +1495,7 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
               type="button"
               onClick={() => scrollFilterBy(320)}
               aria-label="Cuộn danh sách bạn bè sang phải"
-              className="pointer-events-auto absolute right-0.5 top-[28px] flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[var(--bg-floating)]/96 text-[var(--text-primary)] opacity-92 shadow-lg transition hover:scale-105 hover:border-[var(--border-amber)] hover:text-[var(--accent-amber)] hover:opacity-100"
+              className="pointer-events-auto absolute right-0.5 top-[28px] flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-floating)]/96 text-[var(--text-primary)] opacity-92 shadow-lg transition hover:scale-105 hover:border-[var(--border-amber)] hover:text-[var(--accent-amber)] hover:opacity-100"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -1501,7 +1510,11 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
               disabled={exportingZip}
               onClick={() => void handleBulkExportZip()}
               title="Sao lưu toàn bộ ảnh & video đang lọc thành gói .zip lưu kỷ niệm"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-amber)] hover:text-[var(--accent-amber)] disabled:cursor-wait disabled:opacity-65"
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-amber)] hover:text-[var(--accent-amber)] disabled:cursor-wait disabled:opacity-65 ${
+                isTet
+                  ? "border-[rgba(255,209,102,0.42)] bg-[var(--bg-elevated)] shadow-[inset_0_1px_0_rgba(255,240,196,0.16)]"
+                  : "border-[var(--border-strong)] bg-[var(--bg-surface)]"
+              }`}
             >
               <FileArchive className="h-3.5 w-3.5 shrink-0 text-[var(--accent-amber)]" />
               <span className="tabular-nums">
@@ -1565,7 +1578,7 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex flex-1 items-center gap-2">
                     {isTet ? (
-                      <TetBlossomMark className="h-3 w-3 shrink-0 text-[#ffe9b3]/80" />
+                      <TetBlossomMark className="h-3.5 w-3.5 shrink-0 text-[var(--accent-amber)]" />
                     ) : null}
                     <h2 className="font-display text-xs font-bold text-[var(--text-primary)]">
                       {section.label}
@@ -1576,7 +1589,7 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
                     {isTet ? (
                       <span
                         aria-hidden="true"
-                        className="ml-1 h-px flex-1 bg-gradient-to-r from-[rgba(255,201,77,0.16)] to-transparent"
+                        className="ml-1 h-px flex-1 bg-gradient-to-r from-[rgba(255,209,102,0.28)] to-transparent"
                       />
                     ) : null}
                   </div>
@@ -1616,8 +1629,17 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
 
           {/* Right Pinned Inspector with Ambient Backlit Glow */}
           {activeMoment ? (
-            <aside className="kf-surface relative hidden min-h-0 min-w-0 flex-col overflow-y-auto rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-panel)] p-4 lg:flex">
-              {isTet ? <TetBlossomCorner /> : null}
+            <aside
+              className={`kf-surface relative hidden min-h-0 min-w-0 flex-col overflow-y-auto rounded-[var(--radius-card)] border bg-[var(--bg-panel)] p-4 lg:flex ${
+                isTet ? "border-[rgba(255,209,102,0.36)]" : "border-[var(--border-hairline)]"
+              }`}
+            >
+              {isTet ? (
+                <>
+                  <TetFiligreeCorners />
+                  <TetBlossomCorner />
+                </>
+              ) : null}
               <div className="relative z-10 flex flex-1 flex-col gap-4">
                 <MomentMediaFrame
                   moment={activeMoment}
@@ -1675,7 +1697,9 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
           {groupedSections.map((section) => (
             <section key={section.label} className="space-y-2.5">
               <div className="flex items-center gap-2">
-                {isTet ? <TetBlossomMark className="h-3 w-3 shrink-0 text-[#ffe9b3]/80" /> : null}
+                {isTet ? (
+                  <TetBlossomMark className="h-3.5 w-3.5 shrink-0 text-[var(--accent-amber)]" />
+                ) : null}
                 <h2 className="font-display text-xs font-bold text-[var(--text-primary)]">
                   {section.label}
                 </h2>
@@ -1685,7 +1709,7 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
                 {isTet ? (
                   <span
                     aria-hidden="true"
-                    className="ml-1 h-px flex-1 bg-gradient-to-r from-[rgba(255,201,77,0.16)] to-transparent"
+                    className="ml-1 h-px flex-1 bg-gradient-to-r from-[rgba(255,209,102,0.28)] to-transparent"
                   />
                 ) : null}
               </div>
@@ -1746,8 +1770,17 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
                 opacity={0.92}
               />
             ) : null}
-            <div className="kf-floating relative grid max-h-[82vh] w-full grid-cols-1 overflow-y-auto rounded-3xl border border-white/15 bg-[var(--bg-panel)] lg:grid-cols-[460px_minmax(0,1fr)] lg:overflow-hidden">
-              {isTet ? <TetBlossomCorner /> : null}
+            <div
+              className={`kf-floating relative grid max-h-[82vh] w-full grid-cols-1 overflow-y-auto rounded-3xl border bg-[var(--bg-panel)] lg:grid-cols-[460px_minmax(0,1fr)] lg:overflow-hidden ${
+                isTet ? "border-[rgba(255,209,102,0.42)]" : "border-[var(--border-strong)]"
+              }`}
+            >
+              {isTet ? (
+                <>
+                  <TetFiligreeCorners />
+                  <TetBlossomCorner />
+                </>
+              ) : null}
               <div className="relative z-10 flex min-w-0 items-center justify-center border-b border-[var(--border-hairline)] lg:border-b-0 lg:border-r">
                 <MomentMediaFrame
                   moment={activeMoment}
@@ -1802,7 +1835,7 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
             <div
               className={`locket-modal-in relative z-10 flex max-w-[940px] items-center gap-1.5 overflow-x-auto rounded-2xl border px-3 py-2 backdrop-blur-xl kf-no-scrollbar ${
                 isTet
-                  ? "border-[rgba(255,201,77,0.22)] bg-[#1c0d10]/82"
+                  ? "border-[rgba(255,209,102,0.34)] bg-[#2B070F]/90"
                   : "border-white/12 bg-black/75"
               }`}
             >
@@ -1824,7 +1857,9 @@ export function FeedView({ initialFriendUid = null, isActive = true }: FeedViewP
                       className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border transition ${
                         isCur
                           ? "scale-105 border-[var(--accent-amber)] ring-2 ring-[var(--accent-amber)]/50"
-                          : "border-white/10 opacity-60 hover:opacity-100"
+                          : isTet
+                            ? "border-[rgba(255,209,102,0.22)] opacity-65 hover:opacity-100"
+                            : "border-white/10 opacity-60 hover:opacity-100"
                       }`}
                     >
                       {thumb ? (

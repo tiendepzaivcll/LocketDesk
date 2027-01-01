@@ -45,10 +45,10 @@ interface CommandEntry {
 }
 
 const THEME_LABELS: Record<AppThemePreset, string> = {
-  tet: "Chúc Mừng Năm Mới 2027 (Đỏ & Vàng)",
   obsidian: "Obsidian (Đen chuẩn)",
   graphite: "Graphite Warm (Xám than ấm)",
   midnight: "Midnight Amber (Đen OLED)",
+  tet: "Tết 2027 (Đỏ sơn mài & Vàng kim)",
 };
 
 export function CommandPalette({
@@ -175,8 +175,8 @@ export function CommandPalette({
           "theme giao dien mau obsidian graphite midnight tet xuan têt lunar new year chuc mung nam moi 2027",
         icon: <Palette className="h-4 w-4" />,
         run: () => {
-          const order: AppThemePreset[] = ["tet", "obsidian", "graphite", "midnight"];
-          const next = order[(order.indexOf(settings.appTheme) + 1) % order.length] ?? "tet";
+          const order: AppThemePreset[] = ["obsidian", "graphite", "midnight", "tet"];
+          const next = order[(order.indexOf(settings.appTheme) + 1) % order.length] ?? "obsidian";
           updateSettings({ appTheme: next });
           toast.info(`Đã chuyển sang giao diện ${THEME_LABELS[next]}`);
         },
@@ -395,7 +395,7 @@ export function CommandPalette({
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Xóa từ khóa"
-                className="rounded-lg p-1 text-[var(--text-muted)] transition hover:bg-white/10 hover:text-[var(--text-primary)]"
+                className="rounded-lg p-1 text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -478,7 +478,7 @@ export function CommandPalette({
           {/* Footer Hints */}
           <div className="relative z-10 flex items-center justify-between border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 px-4 py-2 text-[11px] text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1.5">
-              {isTet ? <TetBlossomMark className="h-3 w-3 text-[#ffe9b3]/80" /> : null}
+              {isTet ? <TetBlossomMark className="h-3 w-3 text-[var(--accent-amber)]" /> : null}
               <span>↑ / ↓ di chuyển · Enter chọn</span>
             </span>
             <span className="font-mono-code">Ctrl + K</span>
