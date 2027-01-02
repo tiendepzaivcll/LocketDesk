@@ -390,62 +390,116 @@ export function TetLanternLights({ collapsed = false }: { collapsed?: boolean })
 }
 
 /**
- * Shaded crimson-and-gold festival cap for the logo corner:
- * crimson silk crown with metallic gold trim band and golden coin tassel charm.
+ * Shaded imperial-crimson & metallic-gold Bao Lì Xì (Lucky Red Envelope) badge for logo & avatar corners:
+ * portrait red silk envelope with gold border, curved envelope flap, central gold coin clasp, and hoa mai motif.
  */
-export function TetFestivalCap({ className = "h-6 w-7" }: { className?: string }) {
+export function TetLuckyEnvelope({ className = "h-6 w-5" }: { className?: string }) {
   const uid = useId();
-  const silkId = `kf-tet-cap-silk-${uid}`;
-  const goldId = `kf-tet-cap-gold-${uid}`;
+  const bodyId = `kf-tet-lixi-body-${uid}`;
+  const flapId = `kf-tet-lixi-flap-${uid}`;
+  const goldId = `kf-tet-lixi-gold-${uid}`;
 
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 64 52"
+      viewBox="0 0 44 54"
       fill="none"
-      className={`pointer-events-none drop-shadow-[0_3px_5px_rgba(0,0,0,0.5)] ${className}`}
+      className={`pointer-events-none drop-shadow-[0_3px_6px_rgba(0,0,0,0.52)] ${className}`}
     >
       <defs>
-        <linearGradient id={silkId} x1="12" y1="6" x2="48" y2="38" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FF6B6B" />
-          <stop offset="55%" stopColor="#E02E38" />
-          <stop offset="100%" stopColor="#8F111A" />
+        <linearGradient id={bodyId} x1="8" y1="4" x2="36" y2="48" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FF575C" />
+          <stop offset="52%" stopColor="#D81D2A" />
+          <stop offset="100%" stopColor="#8C0D16" />
         </linearGradient>
-        <linearGradient id={goldId} x1="6" y1="26" x2="46" y2="44" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFF0A8" />
-          <stop offset="55%" stopColor="#FFD166" />
-          <stop offset="100%" stopColor="#C88A19" />
+        <linearGradient id={flapId} x1="10" y1="4" x2="34" y2="22" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FF7074" />
+          <stop offset="65%" stopColor="#E42835" />
+          <stop offset="100%" stopColor="#A9141F" />
+        </linearGradient>
+        <linearGradient id={goldId} x1="6" y1="4" x2="38" y2="48" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFF2B2" />
+          <stop offset="50%" stopColor="#FFD166" />
+          <stop offset="100%" stopColor="#C88818" />
         </linearGradient>
       </defs>
 
-      {/* Silk crown */}
-      <path
-        d="M9 32 C11 16, 23 5, 38 7 C48 8.4, 54 16.5, 55.5 26 C50.5 21.5, 45.5 20.5, 41 23 C42.5 28, 43.5 32.5, 44 37 Z"
-        fill={`url(#${silkId})`}
+      {/* Main red envelope body */}
+      <rect
+        x="6"
+        y="4"
+        width="32"
+        height="46"
+        rx="6"
+        fill={`url(#${bodyId})`}
+        stroke={`url(#${goldId})`}
+        strokeWidth="1.9"
       />
-      {/* Specular silk highlight */}
-      <path
-        d="M15 26 C18 15, 26 9.5, 36.5 9.5 C31 11.5, 23.5 17.5, 20.5 27.5 Z"
-        fill="#FFD6D6"
-        opacity="0.28"
+
+      {/* Inner gold hairline frame */}
+      <rect
+        x="9.2"
+        y="7.2"
+        width="25.6"
+        height="39.6"
+        rx="3.8"
+        stroke="rgba(255,226,150,0.36)"
+        strokeWidth="0.85"
       />
-      {/* Gold trim band hugging the corner */}
+
+      {/* Top curved envelope flap */}
       <path
-        d="M5 32.2 C10.5 28.8, 17 28, 24.5 29 C32.5 30, 39.5 32.6, 45.2 36.4 C47.8 38.1, 47.2 42.3, 44.2 43.2 C38.5 40.1, 31.8 37.6, 24 36.6 C16.8 35.7, 11 36.6, 7 39.1 C3.9 40.3, 2.5 33.9, 5 32.2 Z"
-        fill={`url(#${goldId})`}
+        d="M6.8 9.2 C6.8 6.3, 9.1 4.8, 12 4.8 H32 C34.9 4.8, 37.2 6.3, 37.2 9.2 V11.5 C32.2 20.2, 11.8 20.2, 6.8 11.5 Z"
+        fill={`url(#${flapId})`}
       />
-      {/* Trim crease */}
       <path
-        d="M7.5 37.6 C17.5 34, 32 35.6, 43.8 41.8"
-        stroke="rgba(128,78,8,0.45)"
-        strokeWidth="1.1"
+        d="M6.8 11.4 C12 20.2, 32 20.2, 37.2 11.4"
+        stroke={`url(#${goldId})`}
+        strokeWidth="1.65"
         strokeLinecap="round"
       />
-      {/* Golden coin tassel knot */}
-      <circle cx="55.5" cy="27.2" r="4.4" fill="#FFD166" />
-      <circle cx="54.2" cy="25.8" r="1.3" fill="#FFF4C2" opacity="0.88" />
-      <circle cx="55.5" cy="27.2" r="2.1" fill="#E02E38" />
-      <rect x="54.7" y="26.4" width="1.6" height="1.6" fill="#FFD166" rx="0.2" />
+
+      {/* Soft silk specular sheen */}
+      <path d="M10.5 7.5 H25.5 C20.5 10.2, 14.8 12.2, 10.5 13.4 Z" fill="#FFE2E2" opacity="0.26" />
+
+      {/* Central metallic gold coin seal at flap clasp */}
+      <circle
+        cx="22"
+        cy="19.2"
+        r="6.3"
+        fill={`url(#${goldId})`}
+        stroke="#8C0D16"
+        strokeWidth="0.7"
+      />
+      <circle cx="22" cy="19.2" r="4.9" stroke="rgba(140,13,22,0.35)" strokeWidth="0.55" />
+      <rect
+        x="19.9"
+        y="17.1"
+        width="4.2"
+        height="4.2"
+        rx="0.75"
+        fill="#A5141F"
+        stroke="#FFF2B2"
+        strokeWidth="0.65"
+      />
+
+      {/* Lower golden apricot blossom (Hoa Mai) emblem */}
+      <g transform="translate(22 35.5)">
+        {[0, 72, 144, 216, 288].map((a) => (
+          <ellipse
+            key={a}
+            cx="0"
+            cy="-3.5"
+            rx="1.65"
+            ry="2.55"
+            fill="#FFD166"
+            opacity="0.92"
+            transform={`rotate(${a})`}
+          />
+        ))}
+        <circle cx="0" cy="0" r="1.5" fill="#FFF4C2" />
+        <circle cx="0" cy="0" r="0.75" fill="#B81D28" />
+      </g>
     </svg>
   );
 }

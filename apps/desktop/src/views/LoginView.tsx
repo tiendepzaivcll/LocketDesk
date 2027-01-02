@@ -12,8 +12,8 @@ import { KeepframeLogo } from "../components/KeepframeLogo.tsx";
 import {
   TetBlossomCorner,
   TetCardConfetti,
-  TetFestivalCap,
   TetFiligreeCorners,
+  TetLuckyEnvelope,
 } from "../components/TetDecorations.tsx";
 import { useLocket } from "../lib/client-context.tsx";
 import { pickAndExtractFirebaseKeyFromApk } from "../lib/runtime.ts";
@@ -145,7 +145,7 @@ export function LoginView({ variant = "initial", onCancel, onSuccess }: LoginVie
             <div className="relative shrink-0">
               <KeepframeLogo className="h-12 w-12 drop-shadow-md" />
               {isTet ? (
-                <TetFestivalCap className="absolute -right-[7px] -top-[10px] h-7 w-8 rotate-[14deg]" />
+                <TetLuckyEnvelope className="absolute -right-[7px] -top-[8px] h-[28px] w-[23px] rotate-[15deg]" />
               ) : null}
             </div>
             <div>

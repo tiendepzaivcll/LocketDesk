@@ -30,8 +30,8 @@ import { type FormEvent, useCallback, useEffect, useRef, useState } from "react"
 import {
   TetBlossomCorner,
   TetCardConfetti,
-  TetFestivalCap,
   TetFiligreeCorners,
+  TetLuckyEnvelope,
 } from "../components/TetDecorations.tsx";
 import { useToast } from "../components/ToastProvider.tsx";
 import {
@@ -276,7 +276,7 @@ function ThemePreviewThumbnail({
                 />
               </span>
               {isTetCard ? (
-                <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[#E63946] ring-1 ring-[#FFD166]" />
+                <span className="absolute -right-1 -top-1 h-2.5 w-2 rotate-[14deg] rounded-[1.5px] bg-[#E63946] ring-[0.8px] ring-[#FFD166]" />
               ) : null}
             </div>
 
@@ -730,7 +730,7 @@ export function SettingsView() {
                         </div>
                       )}
                       {isTet ? (
-                        <TetFestivalCap className="absolute right-[2px] -top-[16px] h-[32px] w-[39px] rotate-[12deg]" />
+                        <TetLuckyEnvelope className="absolute -right-[4px] -top-[8px] h-[30px] w-[25px] rotate-[14deg]" />
                       ) : null}
                       <input
                         ref={avatarInputRef}
@@ -1547,7 +1547,7 @@ export function SettingsView() {
                       Cập nhật Keepframe tự động
                     </span>
                     <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono-code text-xs text-[var(--text-secondary)]">
-                      v{updateInfo?.currentVersion ?? "2.4.0"}
+                      v{updateInfo?.currentVersion ?? "2.4.1"}
                     </span>
                     {updateInfo?.hasUpdate ? (
                       <span className="rounded-full border border-[var(--border-amber)] bg-[var(--accent-amber-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--accent-amber)]">

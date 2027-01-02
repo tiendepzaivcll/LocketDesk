@@ -26,7 +26,7 @@ import {
   TetBlossomCorner,
   TetBlossomMark,
   TetCardConfetti,
-  TetFestivalCap,
+  TetLuckyEnvelope,
   TetWidgetCornerGlow,
   TetWidgetLights,
 } from "../components/TetDecorations.tsx";
@@ -528,7 +528,7 @@ export function WidgetView() {
                   <div className="relative">
                     <KeepframeLogo className="h-11 w-11 drop-shadow-md" />
                     {isTet ? (
-                      <TetFestivalCap className="absolute -right-[8px] -top-[10px] h-6 w-7 rotate-[15deg]" />
+                      <TetLuckyEnvelope className="absolute -right-[7px] -top-[8px] h-[25px] w-[20px] rotate-[15deg]" />
                     ) : null}
                   </div>
                   <p className="text-xs font-medium text-[var(--text-secondary)]">
@@ -650,7 +650,7 @@ export function WidgetView() {
                       className={`h-9 w-9 ${feedLoading ? "kf-aperture-pulse" : ""}`}
                     />
                     {isTet ? (
-                      <TetFestivalCap className="absolute -right-[7px] -top-[9px] h-5 w-6 rotate-[15deg]" />
+                      <TetLuckyEnvelope className="absolute -right-[6px] -top-[7px] h-[21px] w-[17px] rotate-[15deg]" />
                     ) : null}
                   </div>
                   <span>{feedLoading ? "Đang tải Locket..." : "Chưa có khoảnh khắc"}</span>
@@ -739,7 +739,7 @@ export function WidgetView() {
                         </span>
                       ) : null}
                       {isTet ? (
-                        <TetFestivalCap className="absolute right-0 -top-[7px] h-[16px] w-[20px] rotate-[12deg]" />
+                        <TetLuckyEnvelope className="absolute -right-[4px] -top-[5px] h-[15px] w-[12px] rotate-[14deg]" />
                       ) : null}
                     </div>
 
@@ -1004,7 +1004,7 @@ export function WidgetView() {
                       </div>
                     )}
                     {isTet ? (
-                      <TetFestivalCap className="absolute right-0 -top-[5.5px] h-[13px] w-[16px] rotate-[12deg]" />
+                      <TetLuckyEnvelope className="absolute -right-[3.5px] -top-[4.5px] h-[13px] w-[10.5px] rotate-[14deg]" />
                     ) : null}
                   </div>
                   <div className="min-w-0 flex-1 leading-tight">

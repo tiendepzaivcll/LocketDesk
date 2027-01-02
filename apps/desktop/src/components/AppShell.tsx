@@ -25,9 +25,9 @@ import { KeepframeLogo } from "./KeepframeLogo.tsx";
 import {
   TetBlossomCorner,
   TetButtonConfetti,
-  TetFestivalCap,
   TetHeaderPetals,
   TetLanternLights,
+  TetLuckyEnvelope,
   TetSidebarPetals,
 } from "./TetDecorations.tsx";
 import { useToast } from "./ToastProvider.tsx";
@@ -133,7 +133,7 @@ export function AppShell({
               <div className="relative shrink-0">
                 <KeepframeLogo className="h-9 w-9 drop-shadow-sm" />
                 {isTet ? (
-                  <TetFestivalCap className="absolute -right-[6px] -top-[9px] h-[23px] w-[27px] rotate-[14deg]" />
+                  <TetLuckyEnvelope className="absolute -right-[6px] -top-[7px] h-[22px] w-[18px] rotate-[15deg]" />
                 ) : null}
               </div>
               {!collapsed ? (
@@ -150,7 +150,7 @@ export function AppShell({
                       isTet ? "font-medium text-[#F6DFA4]" : "text-[var(--text-muted)]"
                     }`}
                   >
-                    {tetSubtitle ?? "Desktop v2.4"}
+                    {tetSubtitle ?? "Desktop v2.4.1"}
                   </div>
                 </div>
               ) : null}
